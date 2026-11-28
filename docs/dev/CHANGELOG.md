@@ -2,6 +2,8 @@
 
 ## Features
 
+- Added settings to customize sea creature catch alert titles/subtitles (own/party, normal and double hook, cocoons).
+
 ## Bugfixes
 
 - Fixed setting toggle not being respected for Personal cap alert.
