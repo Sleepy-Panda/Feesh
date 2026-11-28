@@ -519,7 +519,7 @@ Hidden if you have no fishing rod in your hotbar!""".trimIndent())
 
     var fishingHookTimerOverlay by boolean(false) {
         this.name = Translated("Fishing hook timer")
-        this.description = Translated("Displays the timer of your fishing hook, as well as the sign when a fish arrived and can be reeled in. For this to work, please enable ${YELLOW}Skyblock Settings -> Personal -> Fishing Settings -> Fishing Timer")
+        this.description = Translated("Displays the timer of your fishing hook, as well as the sign when a fish arrived and can be reeled in. For this to work, please enable ${YELLOW}Skyblock Settings -> Personal -> Fishing Settings -> Fishing Timer & Fishing Status Holograms (requires swapping a lobby)")
     }
 
     var fishingHookTimerMode by enum(FishingHookTimerMode.UNTIL_REEL_IN) {
