@@ -32,53 +32,6 @@ object Chat : CategoryKt("Chat") {
 
     init {
         separator {
-            this.title = "${AQUA}${BOLD}Compact catch messages"
-        }
-    }
-
-    var compactSeaCreaturesMessages by boolean(false) {
-        this.name = Translated("Compact sea creature catch messages")
-        this.description = Translated("Shortens double hook message and catch message that says what sea creature you caught. So, instead of 'It's a Double Hook! Woot Woot! What is this creature!?' you will see 'DOUBLE HOOK! A Yeti has spawned!' in your chat.")
-    }
-
-    var compactSeaCreaturesMessagesUseGradientColors by boolean(false) {
-        this.name = Translated("Gradient for sea creature rarity")
-        this.description = Translated("Colors the sea creature name in your custom message with a gradient instead of the default solid color.")
-        this.searchTerms = listOf(ModVersionConstants.VERSION_1_11_0)
-    }
-
-    var compactDoubleHookMessageTemplate by strings(CompactCatchMessages.DEFAULT_DOUBLE_HOOK_TEMPLATE) {
-        this.name = Translated("Double hook message template")
-        this.description = Translated("${GRAY}Custom text prefix shown before catch message when you get a double hook. Leave empty to use default.")
-    }
-
-    var compactCatchMessageTemplate by strings(CompactCatchMessages.DEFAULT_CATCH_TEMPLATE) {
-        this.name = Translated("Sea creature catch message template")
-        this.description = Translated("${GRAY}Custom text for the sea creature catch message. Leave empty to use default. Placeholders: ${WHITE}{article}${GRAY} - a/an (lowercase); ${WHITE}{Article}${GRAY} - A/An (capitalized); ${WHITE}{sc}${GRAY} - sea creature name (always has rarity color).")
-    }
-
-    init {
-        button {
-            title = "Colors & formatting guide"
-            description = "For using custom text templates above, please explore the guide explaining color codes and formatting codes."
-            text = "Click to open"
-            onClick {
-                openUriCompat("https://github.com/Sleepy-Panda/Feesh/blob/develop/docs/Colors%20and%20formatting%20guide.md")
-            }
-        }
-
-        button {
-            title = "Send test sea creature catch message"
-            description = "Sends a sample compact catch message to your chat using your current settings, so you can preview it."
-            text = "Click to send"
-            onClick {
-                CompactCatchMessages.sendTestChatMessage()
-            }
-        }
-    }
-
-    init {
-        separator {
             this.title = "${AQUA}${BOLD}Sea creatures"
         }
     }
@@ -144,6 +97,53 @@ ${YELLOW}Make sure to enable ${YELLOW}Skyblock Settings -> Personal -> Fishing S
     var includeMagicFindIntoRareDropMessage by boolean(true) {
         this.name = Translated("Include Magic Find")
         this.description = Translated("Send the drop's ✯ Magic Find value as part of the party chat message.")
+    }
+
+    init {
+        separator {
+            this.title = "${AQUA}${BOLD}Compact catch messages"
+        }
+    }
+
+    var compactSeaCreaturesMessages by boolean(false) {
+        this.name = Translated("Compact sea creature catch messages")
+        this.description = Translated("Shortens double hook message and catch message that says what sea creature you caught. So, instead of 'It's a Double Hook! Woot Woot! What is this creature!?' you will see 'DOUBLE HOOK! A Yeti has spawned!' in your chat.")
+    }
+
+    var compactSeaCreaturesMessagesUseGradientColors by boolean(false) {
+        this.name = Translated("Gradient for sea creature rarity")
+        this.description = Translated("Colors the sea creature name in your custom message with a gradient instead of the default solid color.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_11_0)
+    }
+
+    var compactDoubleHookMessageTemplate by strings(CompactCatchMessages.DEFAULT_DOUBLE_HOOK_TEMPLATE) {
+        this.name = Translated("Double hook message template")
+        this.description = Translated("${GRAY}Custom text prefix shown before catch message when you get a double hook. Leave empty to use default.")
+    }
+
+    var compactCatchMessageTemplate by strings(CompactCatchMessages.DEFAULT_CATCH_TEMPLATE) {
+        this.name = Translated("Sea creature catch message template")
+        this.description = Translated("${GRAY}Custom text for the sea creature catch message. Leave empty to use default. Placeholders: ${WHITE}{article}${GRAY} - a/an (lowercase); ${WHITE}{Article}${GRAY} - A/An (capitalized); ${WHITE}{sc}${GRAY} - sea creature name (always has rarity color).")
+    }
+
+    init {
+        button {
+            title = "Colors & formatting guide"
+            description = "For using custom text templates above, please explore the guide explaining color codes and formatting codes."
+            text = "Click to open"
+            onClick {
+                openUriCompat("https://github.com/Sleepy-Panda/Feesh/blob/develop/docs/Colors%20and%20formatting%20guide.md")
+            }
+        }
+
+        button {
+            title = "Send test sea creature catch message"
+            description = "Sends a sample compact catch message to your chat using your current settings, so you can preview it."
+            text = "Click to send"
+            onClick {
+                CompactCatchMessages.sendTestChatMessage()
+            }
+        }
     }
   
     init {

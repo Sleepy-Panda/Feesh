@@ -12,21 +12,29 @@ import com.github.sleepypanda.feesh.utils.ChatUtils.removeFormatting
 import com.github.sleepypanda.feesh.settings.categories.AlertSource
 import com.github.sleepypanda.feesh.settings.categories.Alerts
 import com.github.sleepypanda.feesh.settings.categories.General
-import com.github.sleepypanda.feesh.settings.categories.SeaCreatureAlertTemplateSettings
 import com.github.sleepypanda.feesh.settings.categories.SoundMode
 import com.github.sleepypanda.feesh.utils.AlertUtils
 import com.github.sleepypanda.feesh.utils.CommonUtils
 import com.github.sleepypanda.feesh.utils.PlayerUtils
 import com.github.sleepypanda.feesh.utils.WorldUtils
 import com.github.sleepypanda.feesh.utils.data.CustomSoundsManager
+import com.github.sleepypanda.feesh.utils.enums.ColorCodes.RED
+import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.BOLD
+import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.RESET
 
 object RareCatchAlert {
-    const val DEFAULT_TITLE = "{scRarityColor}§l{scName}§r"
-    const val DEFAULT_SUBTITLE = "{playerName}"
-    const val DEFAULT_TITLE_DOUBLE_HOOK = "{scRarityColor}§l{scName}§r §c§lX2§r"
-    const val DEFAULT_SUBTITLE_DOUBLE_HOOK = "{playerName}"
-    const val DEFAULT_TITLE_COCOON = "{scRarityColor}§l{scName} §ccocooned"
-    const val DEFAULT_SUBTITLE_COCOON = "{playerName}"
+    val DEFAULT_TITLE_OWN = "{scRarityColor}$BOLD{scName}$RESET"
+    val DEFAULT_SUBTITLE_OWN = "{playerName}"
+    val DEFAULT_TITLE_OWN_DOUBLE_HOOK = "{scRarityColor}$BOLD{scName}$RESET $RED${BOLD}X2$RESET"
+    val DEFAULT_SUBTITLE_OWN_DOUBLE_HOOK = "{playerName}"
+    val DEFAULT_TITLE_OWN_COCOON = "{scRarityColor}$BOLD{scName} ${RED}cocooned"
+    val DEFAULT_SUBTITLE_OWN_COCOON = "{playerName}"
+    val DEFAULT_TITLE_PARTY = "{scRarityColor}$BOLD{scName}$RESET"
+    val DEFAULT_SUBTITLE_PARTY = "{playerName}"
+    val DEFAULT_TITLE_PARTY_DOUBLE_HOOK = "{scRarityColor}$BOLD{scName}$RESET $RED${BOLD}X2$RESET"
+    val DEFAULT_SUBTITLE_PARTY_DOUBLE_HOOK = "{playerName}"
+    val DEFAULT_TITLE_PARTY_COCOON = "{scRarityColor}$BOLD{scName} ${RED}cocooned"
+    val DEFAULT_SUBTITLE_PARTY_COCOON = "{playerName}"
     const val DEFAULT_DURATION_TICKS = 50 // 2.5 seconds
 
     // §9Party §8> §b[MVP§d+§b] DeadlyMetal§f: --> A YETI has spawned <--
@@ -115,16 +123,22 @@ object RareCatchAlert {
 
     private fun showCaughtAlert(seaCreatureName: String, isDoubleHook: Boolean, playerName: String, isOwn: Boolean) {
         val seaCreatureInfo = findEnabledSeaCreature(seaCreatureName) ?: return
+        val settings = if (isOwn) Alerts.ownSeaCreatureAlertTemplates else Alerts.partySeaCreatureAlertTemplates
 
-        val template = when {
-            isOwn && isDoubleHook -> Alerts.rareCatchOwnDoubleHookAlertTemplate
-            isOwn && !isDoubleHook -> Alerts.rareCatchOwnAlertTemplate
-            !isOwn && isDoubleHook -> Alerts.rareCatchPartyDoubleHookAlertTemplate
-            !isOwn && !isDoubleHook -> Alerts.rareCatchPartyAlertTemplate
-            else -> return
+        val titleTemplate = if (isDoubleHook) settings.doubleHookTitleTemplate else settings.catchTitleTemplate
+        val subtitleTemplate = if (isDoubleHook) settings.doubleHookSubtitleTemplate else settings.catchSubtitleTemplate
+        val defaultTitle = when {
+            isOwn && isDoubleHook -> DEFAULT_TITLE_OWN_DOUBLE_HOOK
+            isOwn -> DEFAULT_TITLE_OWN
+            isDoubleHook -> DEFAULT_TITLE_PARTY_DOUBLE_HOOK
+            else -> DEFAULT_TITLE_PARTY
         }
-        val defaultTitle = if (isDoubleHook) DEFAULT_TITLE_DOUBLE_HOOK else DEFAULT_TITLE
-        val defaultSubtitle = if (isDoubleHook) DEFAULT_SUBTITLE_DOUBLE_HOOK else DEFAULT_SUBTITLE
+        val defaultSubtitle = when {
+            isOwn && isDoubleHook -> DEFAULT_SUBTITLE_OWN_DOUBLE_HOOK
+            isOwn -> DEFAULT_SUBTITLE_OWN
+            isDoubleHook -> DEFAULT_SUBTITLE_PARTY_DOUBLE_HOOK
+            else -> DEFAULT_SUBTITLE_PARTY
+        }
 
         val soundFileName = CustomSoundsManager.getCatchSoundData(seaCreatureInfo.name)?.source
         val sound = when (General.soundMode) {
@@ -137,16 +151,22 @@ object RareCatchAlert {
             SeaCreatureNames.GIANT_ISOPOD -> ChatUtils.sendLocalChatWithCommand("Click to warp to Torrhus Springs!", "warp springs", true)
         }
 
-        showAlertFromTemplates(template, defaultTitle, defaultSubtitle, seaCreatureInfo, playerName, sound)
+        showAlertFromTemplates(
+            titleTemplate, defaultTitle,
+            subtitleTemplate, defaultSubtitle,
+            seaCreatureInfo, playerName, sound,
+        )
     }
 
     private fun showCocoonAlert(seaCreatureName: String, playerName: String, isOwn: Boolean) {
         val seaCreatureInfo = findEnabledSeaCreature(seaCreatureName) ?: return
-        val template = if (isOwn) Alerts.rareCatchOwnCocoonAlertTemplate else Alerts.rareCatchPartyCocoonAlertTemplate
+        val settings = if (isOwn) Alerts.ownSeaCreatureAlertTemplates else Alerts.partySeaCreatureAlertTemplates
+
         showAlertFromTemplates(
-            template,
-            DEFAULT_TITLE_COCOON,
-            DEFAULT_SUBTITLE_COCOON,
+            settings.cocoonTitleTemplate,
+            if (isOwn) DEFAULT_TITLE_OWN_COCOON else DEFAULT_TITLE_PARTY_COCOON,
+            settings.cocoonSubtitleTemplate,
+            if (isOwn) DEFAULT_SUBTITLE_OWN_COCOON else DEFAULT_SUBTITLE_PARTY_COCOON,
             seaCreatureInfo,
             playerName,
             AlertUtils.SoundConfig.McSound(),
@@ -160,8 +180,9 @@ object RareCatchAlert {
     }
 
     private fun showAlertFromTemplates(
-        template: SeaCreatureAlertTemplateSettings,
+        titleTemplate: Array<out String>,
         defaultTitle: String,
+        subtitleTemplate: Array<out String>,
         defaultSubtitle: String,
         seaCreatureInfo: SeaCreatureInfo,
         playerName: String,
@@ -169,9 +190,9 @@ object RareCatchAlert {
     ) {
         AlertUtils.alert(
             title = AlertUtils.TitleConfig(
-                title = buildStringFromTemplate(template.titleTemplate, defaultTitle, seaCreatureInfo, playerName),
-                subtitle = buildStringFromTemplate(template.subtitleTemplate, defaultSubtitle, seaCreatureInfo, playerName),
-                stay = Alerts.rareCatchAlertDurationTicks,
+                title = buildStringFromTemplate(titleTemplate, defaultTitle, seaCreatureInfo, playerName),
+                subtitle = buildStringFromTemplate(subtitleTemplate, defaultSubtitle, seaCreatureInfo, playerName),
+                stay = Alerts.seaCreatureAlertDurationTicks,
             ),
             sound = sound,
             priority = AlertUtils.AlertPriority.HIGH,
@@ -179,7 +200,7 @@ object RareCatchAlert {
     }
 
     private fun buildStringFromTemplate(
-        templateLines: Array<String>,
+        templateLines: Array<out String>,
         defaultTemplate: String,
         seaCreatureInfo: SeaCreatureInfo,
         playerName: String,

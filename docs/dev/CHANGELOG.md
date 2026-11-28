@@ -2,7 +2,7 @@
 
 ## Features
 
-- Added setting to customize sea creature catch alert titles/subtitles.
+- Added settings to customize sea creature catch alert titles/subtitles (own/party, normal and double hook, cocoons).
 
 ## Bugfixes
 
