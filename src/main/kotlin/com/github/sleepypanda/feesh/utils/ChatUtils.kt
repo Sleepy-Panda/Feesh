@@ -195,7 +195,8 @@ object ChatUtils {
      */
     private fun Style.getFormatting() = buildString {
         val color = this@getFormatting.color
-        if (color != null) append("§").append(getColorChar(color))
+        // Custom RGB colors have no legacy char (§)
+        if (color != null) getColorChar(color)?.let { append("§").append(it) }
 
         val formatting = when {
             this@getFormatting.isBold -> BOLD.code
