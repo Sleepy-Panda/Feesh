@@ -7,6 +7,7 @@
 ## Bugfixes
 
 - Fixed setting toggle not being respected for Personal cap alert.
+- (hopefully) Fixed Dye-related features not working for lootshared Dyes, because of them having new message.
 
 ## Other
 
