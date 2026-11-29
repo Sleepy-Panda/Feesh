@@ -27,7 +27,7 @@ object RareDropsPublisher {
     val DYE_DROP_PATTERN = Regex("^§d§lWOW! (?<playerAndRank>.+?) §6found (a|an) (?<dyeName>.+?)( §8#\\d+)?§6!.*$")
 
     // TODO: I don't have example of the formatted message yet, so matching against the unformatted one.
-    // SUPER WOW! [MVP+] Gorlode lootshared an Iceberg Dye!
+    // SUPER WOW! [MVP+] MoonTheSadFisher lootshared an Iceberg Dye!
     val DYE_LOOTSHARE_PATTERN = Regex("^SUPER WOW! (?<playerAndRank>.+?) lootshared( (a|an))? (?<dyeName>.+?)( #\\d+)?!$")
 
     // Get color codes between the article and the dye name in the formatted message.
@@ -35,7 +35,7 @@ object RareDropsPublisher {
 
     // Wow! [MVP+] MoonTheSadFisher found a Phoenix pet!
     // §eWow! §b[MVP§r§c+§r§b] §bMoonTheSadFisher§f §efound a §cPhoenix §epet!
-    val PHOENIX_PET_DROP_PATTERN = Regex("^§eWow\\! (?<playerAndRank>.+?) §efound a §cPhoenix §epet\\!.*")
+    val PHOENIX_PET_DROP_PATTERN = Regex("^§eWow! (?<playerAndRank>.+?) §efound a §cPhoenix §epet!.*")
 
     // §6⛃ §6§lGREAT CATCH! §fYou caught a §7[Lvl 1] §9Squid§f!
     // §d⛃ §d§lOUTSTANDING CATCH! §fYou caught a §7[Lvl 1] §6Squid§f!
@@ -58,23 +58,23 @@ object RareDropsPublisher {
 
             val rareDropBookMatch = RARE_DROP_BOOK_PATTERN.matchEntire(event.formattedText)
             if (rareDropBookMatch != null) {
-                val item = rareDropBookMatch.groups.get("bookName")?.value ?: return@onChat
-                val magicFind = rareDropBookMatch.groups.get("mf")?.value?.removeFormatting()?.toIntOrNull()
+                val item = rareDropBookMatch.groups["bookName"]?.value ?: return@onChat
+                val magicFind = rareDropBookMatch.groups["mf"]?.value?.removeFormatting()?.toIntOrNull()
                 EventBus.publish(RareDropEvent(item.removeFormatting(), item, magicFind))
                 return@onChat
             }
             
             val rareDropMatch = RARE_DROP_PATTERN.matchEntire(event.formattedText)
             if (rareDropMatch != null) {
-                val item = rareDropMatch.groups.get("item")?.value ?: return@onChat
-                val magicFind = rareDropMatch.groups.get("mf")?.value?.removeFormatting()?.toIntOrNull()
+                val item = rareDropMatch.groups["item"]?.value ?: return@onChat
+                val magicFind = rareDropMatch.groups["mf"]?.value?.removeFormatting()?.toIntOrNull()
                 EventBus.publish(RareDropEvent(item.removeFormatting(), item, magicFind))
                 return@onChat
             }
             
             val petDropMatch = PET_DROP_PATTERN.matchEntire(event.formattedText)
             if (petDropMatch != null) {
-                val petDisplayName = petDropMatch.groups.get("pet")?.value ?: return@onChat
+                val petDisplayName = petDropMatch.groups["pet"]?.value ?: return@onChat
                 val rarityStr = CommonUtils.getRarityDescription(petDisplayName.substring(0, 2))
                 val petName = "${petDisplayName.removeFormatting()} ($rarityStr)"
                 EventBus.publish(RareDropEvent(petName, petDisplayName, null))
@@ -102,10 +102,10 @@ object RareDropsPublisher {
             if (event.unformattedText.contains("WOW!") && event.unformattedText.contains("Dye")) {
                 val dyeMatch = DYE_DROP_PATTERN.matchEntire(event.formattedText)
                 if (dyeMatch != null) {
-                    val playerAndRank = dyeMatch.groups.get("playerAndRank")?.value ?: return@onChat
+                    val playerAndRank = dyeMatch.groups["playerAndRank"]?.value ?: return@onChat
                     val playerAndRankUnformatted = playerAndRank.removeFormatting()
                     if (playerAndRankUnformatted.contains(playerName, ignoreCase = false)) {
-                        val dyeName = dyeMatch.groups.get("dyeName")?.value ?: return@onChat
+                        val dyeName = dyeMatch.groups["dyeName"]?.value ?: return@onChat
                         EventBus.publish(RareDropEvent(dyeName.removeFormatting(), dyeName, null))
                     }
                     return@onChat
@@ -113,12 +113,15 @@ object RareDropsPublisher {
     
                 val dyeLootshareMatch = DYE_LOOTSHARE_PATTERN.matchEntire(event.unformattedText)
                 if (dyeLootshareMatch != null) {
-                    val dyeName = dyeLootshareMatch.groups.get("dyeName")?.value ?: return@onChat
-                    val formatting = DYE_LOOTSHARE_FORMATTING_PATTERN.find(event.formattedText)?.groups?.get("formatting")?.value ?: ""
-                    EventBus.publish(RareDropEvent(dyeName, formatting + dyeName, null))
+                    val playerAndRankUnformatted = dyeLootshareMatch.groups["playerAndRank"]?.value ?: return@onChat
+                    if (playerAndRankUnformatted.contains(playerName, ignoreCase = false)) {
+                        val dyeName = dyeLootshareMatch.groups["dyeName"]?.value ?: return@onChat
+                        val formatting = DYE_LOOTSHARE_FORMATTING_PATTERN.find(event.formattedText)?.groups?.get("formatting")?.value ?: ""
+                        EventBus.publish(RareDropEvent(dyeName, formatting + dyeName, null))
+                    }
                     return@onChat
                 }    
-            }          
+            }         
         }
     }
 }
