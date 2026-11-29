@@ -1,7 +1,7 @@
 package com.github.sleepypanda.feesh.features.alerts
 
 import com.github.sleepypanda.feesh.events.EventBus
-import com.github.sleepypanda.feesh.events.models.RareDropEvent
+import com.github.sleepypanda.feesh.events.models.RareDropCountedEvent
 import com.github.sleepypanda.feesh.constants.RareDropTypes
 import com.github.sleepypanda.feesh.constants.RareDrops
 import com.github.sleepypanda.feesh.constants.RareDrops.Companion.RareDropInfo
@@ -16,18 +16,15 @@ import com.github.sleepypanda.feesh.utils.PlayerUtils
 import com.github.sleepypanda.feesh.utils.WorldUtils
 import com.github.sleepypanda.feesh.utils.PriceUtils
 import com.github.sleepypanda.feesh.utils.data.CustomSoundsManager
-import com.github.sleepypanda.feesh.utils.enums.ColorCodes.GRAY
-import com.github.sleepypanda.feesh.utils.enums.ColorCodes.GREEN
-import com.github.sleepypanda.feesh.utils.enums.ColorCodes.GOLD
-import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.BOLD
-import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.RESET
+import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
+import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.*
 import com.github.sleepypanda.feesh.utils.enums.PricingModeWithNpc
 import com.github.sleepypanda.feesh.utils.ChatUtils.removeFormatting
 
 object RareDropAlert {
-    val DEFAULT_TITLE_OWN = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}(${GREEN}+${GOLD}{price}${GRAY})"
+    val DEFAULT_TITLE_OWN = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber} ${GRAY}(${GREEN}+${GOLD}{price}${GRAY})"
     val DEFAULT_SUBTITLE_OWN = "{playerName}"
-    val DEFAULT_TITLE_PARTY = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}(${GREEN}+${GOLD}{price}${GRAY})"
+    val DEFAULT_TITLE_PARTY = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber}"
     val DEFAULT_SUBTITLE_PARTY = "{playerName}"
     const val DEFAULT_DURATION_TICKS = 50 // 2.5 seconds
 
@@ -35,20 +32,21 @@ object RareDropAlert {
     // §9Party §8> §6[MVP§3++§6] vadim31§f: --> A Deep Sea Orb has dropped (#10, +365✯ Magic Find) <--
     val FEESH_PCHAT_PATTERN = Regex("^--> (?:A|An) (?<itemName>.+?) has dropped(?: \\((?<metadata>[^)]*)\\))? <--$")
     private val MAGIC_FIND_PATTERN = Regex("\\+(?<mf>\\d+)\\S* Magic Find") // +365✯ Magic Find
+    private val DROP_NUMBER_PATTERN = Regex("#(?<num>\\d+)") // #10
 
     fun init() {
-        EventBus.subscribe(RareDropEvent::class, ::onOwnDrop)
+        EventBus.subscribe(RareDropCountedEvent::class, ::onOwnDrop)
         EventBus.subscribe(PartyChatEvent::class, ::onPartyChatDrop)
     }
 
-    private fun onOwnDrop(event: RareDropEvent) {
+    private fun onOwnDrop(event: RareDropCountedEvent) {
         if (!WorldUtils.isInSkyblock() || !Alerts.alertOnRareDrops) return
 
         CommonUtils.runWithCatching("Failed to show Own Rare Drop alert") {
             val itemName = event.itemName
             val playerName = PlayerUtils.getFormattedNameWithoutPrefix() ?: return@onOwnDrop
 
-            showAlert(itemName, playerName, isOwnDrop = true, magicFind = event.magicFind)
+            showAlert(itemName, playerName, isOwnDrop = true, magicFind = event.magicFind, dropNumber = event.dropNumber.toString())
         }
     }
 
@@ -61,17 +59,18 @@ object RareDropAlert {
             val itemName = match.groups.get("itemName")?.value ?: return@onPartyChatDrop
             val metadata = match.groups.get("metadata")?.value
             val magicFind = metadata?.let { MAGIC_FIND_PATTERN.find(it)?.groups?.get("mf")?.value?.toIntOrNull() }
+            val dropNumber = metadata?.let { DROP_NUMBER_PATTERN.find(it)?.groups?.get("num")?.value }
 
             val me = PlayerUtils.getUnformattedName()
             if (me.isNullOrEmpty()) return@onPartyChatDrop
             val playerName = PlayerUtils.getFormattedPlayerNameFromPartyChat(event.rankAndPlayer) ?: return@onPartyChatDrop
             if (!playerName.isEmpty() && playerName.removeFormatting().contains(me)) return@onPartyChatDrop
 
-            showAlert(itemName, playerName, isOwnDrop = false, magicFind = magicFind)
+            showAlert(itemName, playerName, isOwnDrop = false, magicFind = magicFind, dropNumber = dropNumber)
         }
     }
 
-    private fun showAlert(itemName: String, playerName: String, isOwnDrop: Boolean, magicFind: Int?) {
+    private fun showAlert(itemName: String, playerName: String, isOwnDrop: Boolean, magicFind: Int?, dropNumber: String? = null) {
         val dropInfo = RareDrops.rareDrops.find { it.itemName == itemName || it.alternateNames.contains(itemName) } ?: return
         val type = RareDropTypes.values().find { it.displayName == dropInfo.itemName } ?: return // Rare drop not supported by the mod
 
@@ -86,6 +85,7 @@ object RareDropAlert {
 
         val price = if ("{price}" in titleTemplate || "{price}" in subtitleTemplate) getPrice(dropInfo.id, dropInfo.npcPrice) else 0.0
         val priceStr = CommonUtils.toShortNumber(price) ?: "0"
+        val dropNumberStr = dropNumber ?: "?"
 
         val soundFileName = CustomSoundsManager.getDropSoundData(dropInfo.id)?.source
         val sound = when {
@@ -96,8 +96,8 @@ object RareDropAlert {
 
         AlertUtils.alert(
             title = AlertUtils.TitleConfig(
-                title = buildStringFromTemplate(titleTemplate, dropInfo, playerName, priceStr, magicFind?.toString() ?: "0"),
-                subtitle = buildStringFromTemplate(subtitleTemplate, dropInfo, playerName, priceStr, magicFind?.toString() ?: "0"),
+                title = buildStringFromTemplate(titleTemplate, dropInfo, playerName, priceStr, magicFind?.toString() ?: "0", dropNumberStr),
+                subtitle = buildStringFromTemplate(subtitleTemplate, dropInfo, playerName, priceStr, magicFind?.toString() ?: "0", dropNumberStr),
                 stay = Alerts.rareDropAlertDurationTicks,
             ),
             sound = sound,
@@ -105,13 +105,14 @@ object RareDropAlert {
         )
     }
 
-    private fun buildStringFromTemplate(template: String, dropInfo: RareDropInfo, playerName: String, price: String, magicFind: String): String =
+    private fun buildStringFromTemplate(template: String, dropInfo: RareDropInfo, playerName: String, price: String, magicFind: String, dropNumber: String): String =
         template
             .replace("{playerName}", playerName)
             .replace("{dropName}", dropInfo.itemName.substringBefore(" (")) // Flying Fish (Legendary) -> Flying Fish
             .replace("{dropRarityColor}", dropInfo.rarityColorCode)
             .replace("{price}", price)
             .replace("{magicFind}", magicFind)
+            .replace("{dropNumber}", dropNumber)
 
     // TODO: Move this into PriceUtils and reuse
     private fun getPrice(itemId: String, npcPrice: Int?): Double {
