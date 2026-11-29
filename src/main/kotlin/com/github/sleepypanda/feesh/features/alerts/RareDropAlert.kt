@@ -32,7 +32,8 @@ object RareDropAlert {
 
     // §9Компания §8> §b[MVP] PivoTheSadFisher§f: --> A Deep Sea Orb has dropped <--
     // §9Party §8> §6[MVP§3++§6] vadim31§f: --> A Deep Sea Orb has dropped (#10, +365✯ Magic Find) <--
-    val FEESH_PCHAT_PATTERN = Regex("^--> (?:A|An) (?<itemName>.+?) has dropped(?: \\([^)]*\\))? <--$")
+    val FEESH_PCHAT_PATTERN = Regex("^--> (?:A|An) (?<itemName>.+?) has dropped(?: \\((?<metadata>[^)]*)\\))? <--$")
+    private val MAGIC_FIND_PATTERN = Regex("\\+(?<mf>\\d+)\\S* Magic Find") // +365✯ Magic Find
 
     fun init() {
         EventBus.subscribe(RareDropEvent::class, ::onOwnDrop)
@@ -46,28 +47,30 @@ object RareDropAlert {
             val itemName = event.itemName
             val playerName = PlayerUtils.getFormattedNameWithoutPrefix() ?: return@onOwnDrop
 
-            showAlert(itemName, playerName, isOwnDrop = true)
+            showAlert(itemName, playerName, isOwnDrop = true, magicFind = event.magicFind)
         }
     }
 
     private fun onPartyChatDrop(event: PartyChatEvent) {
         if (!WorldUtils.isInSkyblock() || !Alerts.alertOnRareDrops || Alerts.alertOnRareDropsSource != AlertSource.OWN_AND_PARTY) return
 
-        CommonUtils.runWithCatching("Failed to show Party Chat Rare Drop alert") {
+        CommonUtils.runWithCatching("Failed to show Party Rare Drop alert") {
             val message = event.messagePayload.removeFormatting()
             val match = FEESH_PCHAT_PATTERN.matchEntire(message) ?: return@onPartyChatDrop
             val itemName = match.groups.get("itemName")?.value ?: return@onPartyChatDrop
-    
+            val metadata = match.groups.get("metadata")?.value
+            val magicFind = metadata?.let { MAGIC_FIND_PATTERN.find(it)?.groups?.get("mf")?.value?.toIntOrNull() }
+
             val me = PlayerUtils.getUnformattedName()
             if (me.isNullOrEmpty()) return@onPartyChatDrop
             val playerName = PlayerUtils.getFormattedPlayerNameFromPartyChat(event.rankAndPlayer) ?: return@onPartyChatDrop
             if (!playerName.isEmpty() && playerName.removeFormatting().contains(me)) return@onPartyChatDrop
-    
-            showAlert(itemName, playerName, isOwnDrop = false)
+
+            showAlert(itemName, playerName, isOwnDrop = false, magicFind = magicFind)
         }
     }
 
-    private fun showAlert(itemName: String, playerName: String, isOwnDrop: Boolean) {
+    private fun showAlert(itemName: String, playerName: String, isOwnDrop: Boolean, magicFind: Int?) {
         val dropInfo = RareDrops.rareDrops.find { it.itemName == itemName || it.alternateNames.contains(itemName) } ?: return
         val type = RareDropTypes.values().find { it.displayName == dropInfo.itemName } ?: return // Rare drop not supported by the mod
 
@@ -92,20 +95,21 @@ object RareDropAlert {
 
         AlertUtils.alert(
             title = AlertUtils.TitleConfig(
-                title = buildStringFromTemplate(titleTemplate, dropInfo, playerName, priceStr),
-                subtitle = buildStringFromTemplate(subtitleTemplate, dropInfo, playerName, priceStr),
+                title = buildStringFromTemplate(titleTemplate, dropInfo, playerName, priceStr, magicFind?.toString() ?: "0"),
+                subtitle = buildStringFromTemplate(subtitleTemplate, dropInfo, playerName, priceStr, magicFind?.toString() ?: "0"),
             ),
             sound = sound,
             priority = AlertUtils.AlertPriority.HIGH,
         )
     }
 
-    private fun buildStringFromTemplate(template: String, dropInfo: RareDropInfo, playerName: String, price: String): String =
+    private fun buildStringFromTemplate(template: String, dropInfo: RareDropInfo, playerName: String, price: String, magicFind: String): String =
         template
             .replace("{playerName}", playerName)
             .replace("{dropName}", dropInfo.itemName.substringBefore(" (")) // Flying Fish (Legendary) -> Flying Fish
             .replace("{dropRarityColor}", dropInfo.rarityColorCode)
             .replace("{price}", price)
+            .replace("{magicFind}", magicFind)
 
     // TODO: Move this into PriceUtils and reuse
     private fun getPrice(itemId: String, npcPrice: Int?): Double {

@@ -64,7 +64,7 @@ object Alerts : CategoryKt("Alerts") {
     }
 
     private val seaCreatureAlertPlaceholders =
-        "${WHITE}{playerName}${GRAY} - colored player name; ${WHITE}{scName}${GRAY} - sea creature name, ${WHITE}{scRarityColor}${GRAY} - sea creature's rarity color."
+        "${WHITE}{scName}${GRAY} - sea creature name, ${WHITE}{scRarityColor}${GRAY} - sea creature's rarity color; ${WHITE}{playerName}${GRAY} - colored player name."
 
     val ownSeaCreatureAlertTemplates by obj(SeaCreatureAlertTemplateSettings(
         catchTitle = RareCatchAlert.DEFAULT_TITLE_OWN,
@@ -149,7 +149,7 @@ object Alerts : CategoryKt("Alerts") {
     }
 
     private val rareDropAlertPlaceholders =
-        "${WHITE}{playerName}${GRAY} - colored player name; ${WHITE}{dropName}${GRAY} - dropped item name; ${WHITE}{dropRarityColor}${GRAY} - item's rarity color; ${WHITE}{price}${GRAY} - formatted item price, 0 if unknown."
+        "${WHITE}{dropName}${GRAY} - dropped item name; ${WHITE}{dropRarityColor}${GRAY} - item's rarity color; ${WHITE}{playerName}${GRAY} - colored player name; ${WHITE}{price}${GRAY} - item price, 0 if unknown; ${WHITE}{magicFind}${GRAY} - magic find of the drop, 0 if unknown."
 
     val ownRareDropAlertTemplates by obj(RareDropAlertTemplateSettings(
         dropTitle = RareDropAlert.DEFAULT_TITLE_OWN,
