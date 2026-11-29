@@ -8,6 +8,7 @@
 
 - Fixed setting toggle not being respected for Personal cap alert.
 - (hopefully) Fixed Dye-related features not working for lootshared Dyes, because of them having new message.
+- (hopefully) Fixed parsing of player name shown in the alerts when conflicting with "New SB Level Colours" from NopoMod.
 
 ## Other
 

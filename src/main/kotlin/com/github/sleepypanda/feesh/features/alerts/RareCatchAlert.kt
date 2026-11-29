@@ -57,10 +57,9 @@ object RareCatchAlert {
         if (!WorldUtils.isInSkyblock() || !Alerts.alertOnRareSeaCreatures) return
 
         CommonUtils.runWithCatching("Failed to show own sea creature caught alert") {
-            val playerName = PlayerUtils.getFormattedNameWithoutPrefix() ?: return
-            val seaCreatureName = event.seaCreatureName
-            val isDoubleHook = event.isDoubleHook
-            showCaughtAlert(seaCreatureName, isDoubleHook, playerName, isOwn = true)
+            showCaughtAlert(event.seaCreatureName, event.isDoubleHook, isOwn = true) {
+                PlayerUtils.getFormattedNameWithoutPrefix()
+            }
         }
     }
 
@@ -68,8 +67,9 @@ object RareCatchAlert {
         if (!WorldUtils.isInSkyblock() || !Alerts.alertOnRareSeaCreatures || !Alerts.alertOnSeaCreaturesIncludeCocooned) return
 
         CommonUtils.runWithCatching("Failed to show own sea creature cocooned alert") {
-            val playerName = PlayerUtils.getFormattedNameWithoutPrefix() ?: return
-            showCocoonAlert(event.seaCreatureName, playerName, isOwn = true)
+            showCocoonAlert(event.seaCreatureName, isOwn = true) {
+                PlayerUtils.getFormattedNameWithoutPrefix()
+            }
         }
     }
 
@@ -87,30 +87,30 @@ object RareCatchAlert {
     
             FEESH_PCHAT_PATTERN.matchEntire(message)?.let { match ->
                 val seaCreatureName = match.groups["uppercaseScName"]?.value ?: return
-                showCaughtAlert(seaCreatureName, false, playerName, isOwn = false)
+                showCaughtAlert(seaCreatureName, false, isOwn = false) { playerName }
                 return
             }
             FEESH_PCHAT_DH_PATTERN.matchEntire(message)?.let { match ->
                 val seaCreatureName = match.groups["uppercaseScName"]?.value ?: return
-                showCaughtAlert(seaCreatureName, true, playerName, isOwn = false)
+                showCaughtAlert(seaCreatureName, true, isOwn = false) { playerName }
                 return
             }
             FEESH_PCHAT_COCOON_PATTERN.matchEntire(message)?.let { match ->
                 if (!Alerts.alertOnSeaCreaturesIncludeCocooned) return
                 val seaCreatureName = match.groups["uppercaseScName"]?.value ?: return
-                showCocoonAlert(seaCreatureName, playerName, isOwn = false)
+                showCocoonAlert(seaCreatureName, isOwn = false) { playerName }
                 return
             }
             SH_PCHAT_PATTERN.matchEntire(message)?.let { match ->
                 val dh = match.groups["dh"]?.value ?: return
                 val scName = getSkyHanniScName(match) ?: return
-                showCaughtAlert(scName, dh.isNotEmpty(), playerName, isOwn = false)
+                showCaughtAlert(scName, dh.isNotEmpty(), isOwn = false) { playerName }
                 return
             }
             SH_COCOON_PCHAT_PATTERN.matchEntire(message)?.let { match ->
                 if (!Alerts.alertOnSeaCreaturesIncludeCocooned) return
                 val scName = getSkyHanniScName(match) ?: return
-                showCocoonAlert(scName, playerName, isOwn = false)
+                showCocoonAlert(scName, isOwn = false) { playerName }
                 return
             }
         }
@@ -133,8 +133,9 @@ object RareCatchAlert {
         return buildStringFromTemplate(titleTemplate, defaultTitle, seaCreatureInfo, playerName)
     }
 
-    private fun showCaughtAlert(seaCreatureName: String, isDoubleHook: Boolean, playerName: String, isOwn: Boolean) {
+    private fun showCaughtAlert(seaCreatureName: String, isDoubleHook: Boolean, isOwn: Boolean, getPlayerNameFunc: () -> String?) {
         val seaCreatureInfo = findEnabledSeaCreature(seaCreatureName) ?: return
+        val playerName = getPlayerNameFunc() ?: return
         val settings = if (isOwn) Alerts.ownSeaCreatureAlertTemplates else Alerts.partySeaCreatureAlertTemplates
 
         val subtitleTemplate = if (isDoubleHook) settings.doubleHookSubtitleTemplate else settings.catchSubtitleTemplate
@@ -167,8 +168,9 @@ object RareCatchAlert {
         )
     }
 
-    private fun showCocoonAlert(seaCreatureName: String, playerName: String, isOwn: Boolean) {
+    private fun showCocoonAlert(seaCreatureName: String, isOwn: Boolean, getPlayerNameFunc: () -> String?) {
         val seaCreatureInfo = findEnabledSeaCreature(seaCreatureName) ?: return
+        val playerName = getPlayerNameFunc() ?: return
         val settings = if (isOwn) Alerts.ownSeaCreatureAlertTemplates else Alerts.partySeaCreatureAlertTemplates
 
         showAlertFromTemplates(
