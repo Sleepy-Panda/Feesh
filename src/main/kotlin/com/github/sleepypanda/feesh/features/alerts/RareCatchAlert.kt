@@ -121,18 +121,23 @@ object RareCatchAlert {
         return if (name == "The Sea Emperor") SeaCreatureNames.THE_LOCH_EMPEROR else name
     }
 
-    private fun showCaughtAlert(seaCreatureName: String, isDoubleHook: Boolean, playerName: String, isOwn: Boolean) {
-        val seaCreatureInfo = findEnabledSeaCreature(seaCreatureName) ?: return
+    fun getCatchTitle(seaCreatureInfo: SeaCreatureInfo, isDoubleHook: Boolean, playerName: String, isOwn: Boolean): String {
         val settings = if (isOwn) Alerts.ownSeaCreatureAlertTemplates else Alerts.partySeaCreatureAlertTemplates
-
         val titleTemplate = if (isDoubleHook) settings.doubleHookTitleTemplate else settings.catchTitleTemplate
-        val subtitleTemplate = if (isDoubleHook) settings.doubleHookSubtitleTemplate else settings.catchSubtitleTemplate
         val defaultTitle = when {
             isOwn && isDoubleHook -> DEFAULT_TITLE_OWN_DOUBLE_HOOK
             isOwn -> DEFAULT_TITLE_OWN
             isDoubleHook -> DEFAULT_TITLE_PARTY_DOUBLE_HOOK
             else -> DEFAULT_TITLE_PARTY
         }
+        return buildStringFromTemplate(titleTemplate, defaultTitle, seaCreatureInfo, playerName)
+    }
+
+    private fun showCaughtAlert(seaCreatureName: String, isDoubleHook: Boolean, playerName: String, isOwn: Boolean) {
+        val seaCreatureInfo = findEnabledSeaCreature(seaCreatureName) ?: return
+        val settings = if (isOwn) Alerts.ownSeaCreatureAlertTemplates else Alerts.partySeaCreatureAlertTemplates
+
+        val subtitleTemplate = if (isDoubleHook) settings.doubleHookSubtitleTemplate else settings.catchSubtitleTemplate
         val defaultSubtitle = when {
             isOwn && isDoubleHook -> DEFAULT_SUBTITLE_OWN_DOUBLE_HOOK
             isOwn -> DEFAULT_SUBTITLE_OWN
@@ -151,10 +156,14 @@ object RareCatchAlert {
             SeaCreatureNames.GIANT_ISOPOD -> ChatUtils.sendLocalChatWithCommand("Click to warp to Torrhus Springs!", "warp springs", true)
         }
 
-        showAlertFromTemplates(
-            titleTemplate, defaultTitle,
-            subtitleTemplate, defaultSubtitle,
-            seaCreatureInfo, playerName, sound,
+        AlertUtils.alert(
+            title = AlertUtils.TitleConfig(
+                title = getCatchTitle(seaCreatureInfo, isDoubleHook, playerName, isOwn),
+                subtitle = buildStringFromTemplate(subtitleTemplate, defaultSubtitle, seaCreatureInfo, playerName),
+                stay = Alerts.seaCreatureAlertDurationTicks,
+            ),
+            sound = sound,
+            priority = AlertUtils.AlertPriority.HIGH,
         )
     }
 
