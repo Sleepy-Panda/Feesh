@@ -32,3 +32,5 @@ enum class ColorCodes(val code: String) {
 
     override fun toString(): String = code
 }
+
+val COLOR_CODE_REGEX = Regex("§[0-9a-fA-F]")
