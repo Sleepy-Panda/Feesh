@@ -26,6 +26,13 @@ object RareDropsPublisher {
     // §d§lWOW! §b[MVP§r§c+§r§b] §bMoonTheSadFisher§f §6found an §bAquamarine Dye §8#95§6!
     val DYE_DROP_PATTERN = Regex("^§d§lWOW! (?<playerAndRank>.+?) §6found (a|an) (?<dyeName>.+?)( §8#\\d+)?§6!.*$")
 
+    // TODO: I don't have example of the formatted message yet, so matching against the unformatted one.
+    // SUPER WOW! [MVP+] Gorlode lootshared an Iceberg Dye!
+    val DYE_LOOTSHARE_PATTERN = Regex("^SUPER WOW! (?<playerAndRank>.+?) lootshared( (a|an))? (?<dyeName>.+?)( #\\d+)?!$")
+
+    // Get color codes between the article and the dye name in the formatted message.
+    val DYE_LOOTSHARE_FORMATTING_PATTERN = Regex("lootshared( (a|an))? (?<formatting>(§.)+)")
+
     // Wow! [MVP+] MoonTheSadFisher found a Phoenix pet!
     // §eWow! §b[MVP§r§c+§r§b] §bMoonTheSadFisher§f §efound a §cPhoenix §epet!
     val PHOENIX_PET_DROP_PATTERN = Regex("^§eWow\\! (?<playerAndRank>.+?) §efound a §cPhoenix §epet\\!.*")
@@ -91,17 +98,27 @@ object RareDropsPublisher {
                 }
                 return@onChat
             }
-            
-            val dyeMatch = DYE_DROP_PATTERN.matchEntire(event.formattedText)
-            if (dyeMatch != null) {
-                val playerAndRank = dyeMatch.groups.get("playerAndRank")?.value ?: return@onChat
-                val playerAndRankUnformatted = playerAndRank.removeFormatting()
-                if (playerAndRankUnformatted.contains(playerName, ignoreCase = false)) {
-                    val dyeName = dyeMatch.groups.get("dyeName")?.value ?: return@onChat
-                    EventBus.publish(RareDropEvent(dyeName.removeFormatting(), dyeName, null))
+
+            if (event.unformattedText.contains("WOW!") && event.unformattedText.contains("Dye")) {
+                val dyeMatch = DYE_DROP_PATTERN.matchEntire(event.formattedText)
+                if (dyeMatch != null) {
+                    val playerAndRank = dyeMatch.groups.get("playerAndRank")?.value ?: return@onChat
+                    val playerAndRankUnformatted = playerAndRank.removeFormatting()
+                    if (playerAndRankUnformatted.contains(playerName, ignoreCase = false)) {
+                        val dyeName = dyeMatch.groups.get("dyeName")?.value ?: return@onChat
+                        EventBus.publish(RareDropEvent(dyeName.removeFormatting(), dyeName, null))
+                    }
+                    return@onChat
                 }
-                return@onChat
-            }
+    
+                val dyeLootshareMatch = DYE_LOOTSHARE_PATTERN.matchEntire(event.unformattedText)
+                if (dyeLootshareMatch != null) {
+                    val dyeName = dyeLootshareMatch.groups.get("dyeName")?.value ?: return@onChat
+                    val formatting = DYE_LOOTSHARE_FORMATTING_PATTERN.find(event.formattedText)?.groups?.get("formatting")?.value ?: ""
+                    EventBus.publish(RareDropEvent(dyeName, formatting + dyeName, null))
+                    return@onChat
+                }    
+            }          
         }
     }
 }
