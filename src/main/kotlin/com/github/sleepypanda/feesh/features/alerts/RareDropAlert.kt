@@ -29,6 +29,7 @@ object RareDropAlert {
     val DEFAULT_SUBTITLE_OWN = "{playerName}"
     val DEFAULT_TITLE_PARTY = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}(${GREEN}+${GOLD}{price}${GRAY})"
     val DEFAULT_SUBTITLE_PARTY = "{playerName}"
+    const val DEFAULT_DURATION_TICKS = 50 // 2.5 seconds
 
     // §9Компания §8> §b[MVP] PivoTheSadFisher§f: --> A Deep Sea Orb has dropped <--
     // §9Party §8> §6[MVP§3++§6] vadim31§f: --> A Deep Sea Orb has dropped (#10, +365✯ Magic Find) <--
@@ -97,6 +98,7 @@ object RareDropAlert {
             title = AlertUtils.TitleConfig(
                 title = buildStringFromTemplate(titleTemplate, dropInfo, playerName, priceStr, magicFind?.toString() ?: "0"),
                 subtitle = buildStringFromTemplate(subtitleTemplate, dropInfo, playerName, priceStr, magicFind?.toString() ?: "0"),
+                stay = Alerts.rareDropAlertDurationTicks,
             ),
             sound = sound,
             priority = AlertUtils.AlertPriority.HIGH,

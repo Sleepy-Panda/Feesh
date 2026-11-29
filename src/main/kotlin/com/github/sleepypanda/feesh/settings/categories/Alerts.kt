@@ -173,6 +173,14 @@ object Alerts : CategoryKt("Alerts") {
         this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
     }
 
+    var rareDropAlertDurationTicks by int(RareDropAlert.DEFAULT_DURATION_TICKS) {
+        this.name = Translated("Duration (ticks)")
+        this.description = Translated("How long the rare drop title stays on screen. 20 ticks = 1 second.")
+        this.range = 1..200
+        this.slider = true
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
+    }
+
     init {
         button {
             title = "Colors & formatting guide"
