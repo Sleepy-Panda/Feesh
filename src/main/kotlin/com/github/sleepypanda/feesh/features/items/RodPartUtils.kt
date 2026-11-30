@@ -3,6 +3,7 @@ package com.github.sleepypanda.feesh.features.items
 import com.github.sleepypanda.feesh.settings.models.RodPartTypes
 import com.github.sleepypanda.feesh.utils.ChatUtils.removeFormatting
 import com.github.sleepypanda.feesh.utils.ItemUtils
+import com.github.sleepypanda.feesh.utils.enums.COLOR_CODE_REGEX
 import com.github.sleepypanda.feesh.utils.enums.HexColorCodes
 import net.minecraft.world.item.ItemStack
 
@@ -11,7 +12,6 @@ object RodPartUtils {
     private val ROD_PART_NAME_REGEX = Regex(
         """^(ථ|ꨃ|࿉) (Hook NONE|Line NONE|Sinker NONE|.+ Hook|.+ Line|.+ Sinker)$"""
     )
-    private val COLOR_CODE_REGEX = Regex("§[0-9a-fA-F]")
     private val LEADING_ICON_REGEX = Regex("^(?:§.)*\\s*(?:ථ|ꨃ|࿉)")
 
     data class RodPart(

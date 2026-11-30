@@ -44,7 +44,9 @@ Newly released - https://hypixel.net/threads/hypixel-skyblock-0-24-5-assorted-qo
 
 ## Latest issues & feedback
 
-- Both compacted and original loot arrives as sacks message and counts twice.
+- Player name being displayed wrongly for RP disabler
+- Alerts from Rfu pchat messages same as for SH
+- Phoenix to be added to profit tracker?
 - Display bait price as craft costs (optionally - selection between sell offer, insta sell, craft cost)
 - Pchat commands: since <drop>
 - NPC sell prices change https://hypixel.net/threads/october-29-accessory-bag-revamp-economy-changes.6165308/
@@ -61,6 +63,7 @@ Newly released - https://hypixel.net/threads/hypixel-skyblock-0-24-5-assorted-qo
 - Custom msg in catch message which can be shown in title (e.g. I KILL OWN)
 - Editing the format of feesh titles (summoned creature name, dropped rare item, price of an item, name of the player who did it etc) to change their order, color, duration, location(on title or subtitle) or to add some custom texts in it and so on.
 - Mod name is copied as [ Feesh]
+- Customize mod prefix/gradient
 - Spooky features
 - Toggle for PBs, rework trackPersonalBestFishingFestival
 - Max MF PB

@@ -1,6 +1,32 @@
+# 1.19.0
+
+## Features
+
+- Added settings to customize sea creature catch alert titles/subtitles (own/party, normal and double hook, cocoons).
+
+## Bugfixes
+
+- Fixed setting toggle not being respected for Personal cap alert.
+- (hopefully) Fixed Dye-related features not working for lootshared Dyes, because of them having new message.
+- (hopefully) Fixed parsing of player name shown in the alerts when conflicting with "New SB Level Colours" from NopoMod.
+
+## Other
+
+- Updated Gradle to the latest version (9.9.2).
+- Replaced Deftu (DGT) in gradle build flow.
+- Replaced a couple of Regex usages with more lightweight checks.
+
 # 1.18.3
 
 ## Bugfixes
+
+- Fixed drops counted twice in Fishing profit tracker because of Compactor changing item type.
+- Removed "Rare drop" chat message for Torn Cloth, as there is one from Hypixel now.
+- Fixed double whitespace in Obfuscated trophies for Fishing profit tracker.
+
+## Features
+
+- Removed alert when sack fishing drops go into inventory. It seems not needed anymore with new Compactors system.
 
 ## Other
 
