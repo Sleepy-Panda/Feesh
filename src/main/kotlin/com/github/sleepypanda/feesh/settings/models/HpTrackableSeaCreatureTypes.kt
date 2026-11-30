@@ -7,7 +7,7 @@ import com.github.sleepypanda.feesh.constants.SeaCreatureNames
 enum class HpTrackableSeaCreatureTypes(val displayName: String, val isEnabledByDefault: Boolean) {
     ABYSSAL_MINER(SeaCreatureNames.ABYSSAL_MINER, true),
     AGARIMOO(SeaCreatureNames.AGARIMOO, false),
-    ALLIGATOR(SeaCreatureNames.ALLIGATOR, false),
+    ALLIGATOR(SeaCreatureNames.ALLIGATOR, true),
     ATOLL_CROAKER(SeaCreatureNames.ATOLL_CROAKER, false),
     BANSHEE(SeaCreatureNames.BANSHEE, false),
     BAYOU_SLUDGE(SeaCreatureNames.BAYOU_SLUDGE, false),

@@ -11,7 +11,7 @@ enum class AlertableSeaCreatureTypes(
 ) {
     ABYSSAL_MINER(SeaCreatureNames.ABYSSAL_MINER, isAlertEnabledByDefault = true, isChatShareEnabledByDefault = true),
     AGARIMOO(SeaCreatureNames.AGARIMOO, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false),
-    ALLIGATOR(SeaCreatureNames.ALLIGATOR, isAlertEnabledByDefault = true, isChatShareEnabledByDefault = false),
+    ALLIGATOR(SeaCreatureNames.ALLIGATOR, isAlertEnabledByDefault = true, isChatShareEnabledByDefault = true),
     ATOLL_CROAKER(SeaCreatureNames.ATOLL_CROAKER, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false),
     BANSHEE(SeaCreatureNames.BANSHEE, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false),
     BAYOU_SLUDGE(SeaCreatureNames.BAYOU_SLUDGE, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false),
