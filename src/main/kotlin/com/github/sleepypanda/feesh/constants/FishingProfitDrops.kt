@@ -244,21 +244,21 @@ class FishingProfitDrops {
                 itemId = "SPONGE",
                 itemName = "Sponge",
                 itemDisplayName = "${COMMON}Sponge",
-                npcPrice = 50.0,
+                npcPrice = 20.0,
                 compactedItemName = "Enchanted Sponge",
             ),
             FishingProfitDropInfo(
                 itemId = "ENCHANTED_SPONGE",
                 itemName = "Enchanted Sponge",
                 itemDisplayName = "${UNCOMMON}Enchanted Sponge",
-                npcPrice = 2_000.0,
+                npcPrice = 3_200.0,
                 compactedItemName = "Enchanted Wet Sponge",
             ),
             FishingProfitDropInfo(
                 itemId = "ENCHANTED_WET_SPONGE",
                 itemName = "Enchanted Wet Sponge",
                 itemDisplayName = "${RARE}Enchanted Wet Sponge",
-                npcPrice = 80_000.0,
+                npcPrice = 512_000.0,
             ),
             FishingProfitDropInfo(
                 itemId = "CLAY_BALL",
@@ -1485,6 +1485,44 @@ class FishingProfitDrops {
                 itemName = "[Lvl 1] Flying Fish (LEGENDARY)",
                 itemDisplayName = "${GRAY}[Lvl 1] ${LEGENDARY}Flying Fish",
                 npcPrice = 250_000.0,
+            ),
+
+            // Hub
+            FishingProfitDropInfo(
+                itemId = "WALKER_SCUTE",
+                itemName = "Walker Scute",
+                itemDisplayName = "${COMMON}Walker Scute",
+                npcPrice = 1_000.0,
+            ),
+            FishingProfitDropInfo(
+                itemId = "SOGGY_SKULL",
+                itemName = "Soggy Skull",
+                itemDisplayName = "${UNCOMMON}Soggy Skull",
+                npcPrice = 2_500.0,
+            ),
+            FishingProfitDropInfo(
+                itemId = "LEECH_SUCKER",
+                itemName = "Leech Sucker",
+                itemDisplayName = "${RARE}Leech Sucker",
+                npcPrice = 5_000.0,
+            ),
+            FishingProfitDropInfo(
+                itemId = "ENDSTONE_ROSE",
+                itemName = "Wilted Rose",
+                itemDisplayName = "${EPIC}Wilted Rose",
+                npcPrice = 10_000.0,
+            ),
+            FishingProfitDropInfo(
+                itemId = "GLISTENING_SCALE",
+                itemName = "Glistening Scale",
+                itemDisplayName = "${LEGENDARY}Glistening Scale",
+                npcPrice = 25_000.0,
+            ),
+            FishingProfitDropInfo(
+                itemId = "HYDRA_HEART",
+                itemName = "Hydra Heart",
+                itemDisplayName = "${MYTHIC}Hydra Heart",
+                npcPrice = 50_000.0,
             ),
 
             // Bayou

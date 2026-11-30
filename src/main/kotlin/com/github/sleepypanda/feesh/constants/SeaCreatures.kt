@@ -17,7 +17,7 @@ object SeaCreatureNames {
     const val SEA_WALKER = "Sea Walker"
     const val SEA_ARCHER = "Sea Archer"
     const val SEA_LEECH = "Sea Leech"
-    const val DEEP_SEA_PROTECTOR = "Deep Sea Protector"
+    const val OUTPOST_PROTECTOR = "Outpost Protector"
     const val HUB_GUARDIAN = "Hub Guardian"
     const val WATER_HYDRA = "Water Hydra"
 
@@ -137,7 +137,7 @@ object SeaCreatureMessages {
     const val SEA_WALKER_MESSAGE = "You caught a Sea Walker."
     const val SEA_ARCHER_MESSAGE = "You reeled in a Sea Archer."
     const val SEA_LEECH_MESSAGE = "Gross! A Sea Leech!"
-    const val DEEP_SEA_PROTECTOR_MESSAGE = "You have awoken the Deep Sea Protector, prepare for a battle!"
+    const val OUTPOST_PROTECTOR_MESSAGE = "You have awoken the Outpost Protector, prepare for a battle!"
     const val HUB_GUARDIAN_MESSAGE = "You've discovered a Hub Guardian of the sea."
     const val WATER_HYDRA_MESSAGE = "The Water Hydra has come to test your strength."
 
@@ -324,9 +324,9 @@ class SeaCreatures {
                 worlds = listOf(WorldUtils.HUB),
             ),
             SeaCreatureInfo(
-                SeaCreatureNames.DEEP_SEA_PROTECTOR,
+                SeaCreatureNames.OUTPOST_PROTECTOR,
                 EPIC.code,
-                SeaCreatureMessages.DEEP_SEA_PROTECTOR_MESSAGE,
+                SeaCreatureMessages.OUTPOST_PROTECTOR_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.HUB),
             ),

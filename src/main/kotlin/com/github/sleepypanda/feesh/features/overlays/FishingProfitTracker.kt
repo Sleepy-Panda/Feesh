@@ -47,6 +47,7 @@ import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.*
 import com.github.sleepypanda.feesh.utils.SoundUtils
 import com.github.sleepypanda.feesh.utils.ItemUtils
+import com.github.sleepypanda.feesh.utils.BaitUtils
 import com.github.sleepypanda.feesh.features.overlays.base.IResettableViewModeTracker
 import com.github.sleepypanda.feesh.features.overlays.base.TrackerViewMode
 import net.minecraft.network.chat.Component
@@ -493,6 +494,17 @@ object FishingProfitTracker : IResettableViewModeTracker {
             totalItemCost = existing?.totalItemCost ?: 0.0
         )
         saveData()
+    }
+
+    fun migrateLegacyBaitCostItemNames() {
+        listOf(data.session, data.total).forEach { source ->
+            source.costItems.forEach { (itemId, entry) ->
+                val modernName = BaitUtils.LEGACY_BAIT_TO_MODERN_NAMES[itemId] ?: return@forEach
+                if (entry.itemName != modernName) {
+                    entry.itemName = modernName
+                }
+            }
+        }
     }
 
     private fun onBaitConsumed(event: BaitConsumedEvent) {
@@ -1161,7 +1173,7 @@ object FishingProfitTracker : IResettableViewModeTracker {
         val elapsedHours = sourceObj.elapsedSeconds / 3600.0
         val profitPerHour = if (elapsedHours > 0) sourceObj.totalProfit / elapsedHours else 0.0
         val costEntries = sourceObj.costItems.values.map { v ->
-            CostEntryData(v.itemId, v.itemName, v.amount, v.totalItemCost)
+            CostEntryData(v.itemId, BaitUtils.resolveModernBaitName(v.itemId, v.itemName), v.amount, v.totalItemCost)
         }.sortedByDescending { it.cost }
         val netProfit = sourceObj.totalProfit - sourceObj.totalCost
         val netProfitPerHour = if (elapsedHours > 0) netProfit / elapsedHours else 0.0
