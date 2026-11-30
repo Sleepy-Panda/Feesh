@@ -43,10 +43,9 @@ object RareDropAlert {
         if (!WorldUtils.isInSkyblock() || !Alerts.alertOnRareDrops) return
 
         CommonUtils.runWithCatching("Failed to show Own Rare Drop alert") {
-            val itemName = event.itemName
-            val playerName = PlayerUtils.getFormattedNameWithoutPrefix() ?: return@onOwnDrop
-
-            showAlert(itemName, playerName, isOwnDrop = true, magicFind = event.magicFind, dropNumber = event.dropNumber.toString())
+            showAlert(event.itemName, isOwnDrop = true, magicFind = event.magicFind, dropNumber = event.dropNumber.toString()) {
+                PlayerUtils.getFormattedNameWithoutPrefix()
+            }
         }
     }
 
@@ -66,15 +65,16 @@ object RareDropAlert {
             val playerName = PlayerUtils.getFormattedPlayerNameFromPartyChat(event.rankAndPlayer) ?: return@onPartyChatDrop
             if (!playerName.isEmpty() && playerName.removeFormatting().contains(me)) return@onPartyChatDrop
 
-            showAlert(itemName, playerName, isOwnDrop = false, magicFind = magicFind, dropNumber = dropNumber)
+            showAlert(itemName, isOwnDrop = false, magicFind = magicFind, dropNumber = dropNumber) { playerName }
         }
     }
 
-    private fun showAlert(itemName: String, playerName: String, isOwnDrop: Boolean, magicFind: Int?, dropNumber: String? = null) {
+    private fun showAlert(itemName: String, isOwnDrop: Boolean, magicFind: Int?, dropNumber: String? = null, getPlayerNameFunc: () -> String?) {
         val dropInfo = RareDrops.rareDrops.find { it.itemName == itemName || it.alternateNames.contains(itemName) } ?: return
         val type = RareDropTypes.values().find { it.displayName == dropInfo.itemName } ?: return // Rare drop not supported by the mod
 
         if (!Alerts.alertOnRareDropTypes.contains(RareDropTypes.ALL) && !Alerts.alertOnRareDropTypes.contains(type)) return
+        val playerName = getPlayerNameFunc() ?: return
 
         val settings = if (isOwnDrop) Alerts.ownRareDropAlertTemplates else Alerts.partyRareDropAlertTemplates
         val defaultTitle = if (isOwnDrop) DEFAULT_TITLE_OWN else DEFAULT_TITLE_PARTY
