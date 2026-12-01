@@ -22,11 +22,11 @@ import com.github.sleepypanda.feesh.utils.enums.PricingModeWithNpc
 import com.github.sleepypanda.feesh.utils.ChatUtils.removeFormatting
 
 object RareDropAlert {
-    val DEFAULT_TITLE_OWN = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber} ${GRAY}(${GREEN}+${GOLD}{price}${GRAY})"
-    val DEFAULT_SUBTITLE_OWN = "{playerName}"
-    val DEFAULT_TITLE_PARTY = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber}"
-    val DEFAULT_SUBTITLE_PARTY = "{playerName}"
-    const val DEFAULT_DURATION_TICKS = 50 // 2.5 seconds
+    val DEFAULT_TITLE_OWN = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber} ${GRAY}(${GREEN}+${GOLD}{price}${GRAY})$RESET"
+    val DEFAULT_SUBTITLE_OWN = "{playerName}$RESET"
+    val DEFAULT_TITLE_PARTY = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber}$RESET"
+    val DEFAULT_SUBTITLE_PARTY = "{playerName}$RESET"
+    const val DEFAULT_DURATION_TICKS = 80 // 4 seconds
 
     // §9Компания §8> §b[MVP] PivoTheSadFisher§f: --> A Deep Sea Orb has dropped <--
     // §9Party §8> §6[MVP§3++§6] vadim31§f: --> A Deep Sea Orb has dropped (#10, +365✯ Magic Find) <--
@@ -105,7 +105,14 @@ object RareDropAlert {
         )
     }
 
-    private fun buildStringFromTemplate(template: String, dropInfo: RareDropInfo, playerName: String, price: String, magicFind: String, dropNumber: String): String =
+    private fun buildStringFromTemplate(
+        template: String,
+        dropInfo: RareDropInfo,
+        playerName: String,
+        price: String,
+        magicFind: String,
+        dropNumber: String
+    ): String =
         template
             .replace("{playerName}", playerName)
             .replace("{dropName}", dropInfo.itemName.substringBefore(" (")) // Flying Fish (Legendary) -> Flying Fish

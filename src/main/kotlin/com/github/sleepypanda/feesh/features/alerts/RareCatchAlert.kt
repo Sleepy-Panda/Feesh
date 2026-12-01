@@ -24,17 +24,17 @@ import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.RESET
 
 object RareCatchAlert {
     val DEFAULT_TITLE_OWN = "{scRarityColor}$BOLD{scName}$RESET"
-    val DEFAULT_SUBTITLE_OWN = "{playerName}"
+    val DEFAULT_SUBTITLE_OWN = "{playerName}$RESET"
     val DEFAULT_TITLE_OWN_DOUBLE_HOOK = "{scRarityColor}$BOLD{scName}$RESET $RED${BOLD}X2$RESET"
-    val DEFAULT_SUBTITLE_OWN_DOUBLE_HOOK = "{playerName}"
-    val DEFAULT_TITLE_OWN_COCOON = "{scRarityColor}$BOLD{scName} ${RED}cocooned"
-    val DEFAULT_SUBTITLE_OWN_COCOON = "{playerName}"
+    val DEFAULT_SUBTITLE_OWN_DOUBLE_HOOK = "{playerName}$RESET"
+    val DEFAULT_TITLE_OWN_COCOON = "{scRarityColor}$BOLD{scName} ${RED}cocooned$RESET"
+    val DEFAULT_SUBTITLE_OWN_COCOON = "{playerName}$RESET"
     val DEFAULT_TITLE_PARTY = "{scRarityColor}$BOLD{scName}$RESET"
-    val DEFAULT_SUBTITLE_PARTY = "{playerName}"
+    val DEFAULT_SUBTITLE_PARTY = "{playerName}$RESET"
     val DEFAULT_TITLE_PARTY_DOUBLE_HOOK = "{scRarityColor}$BOLD{scName}$RESET $RED${BOLD}X2$RESET"
-    val DEFAULT_SUBTITLE_PARTY_DOUBLE_HOOK = "{playerName}"
-    val DEFAULT_TITLE_PARTY_COCOON = "{scRarityColor}$BOLD{scName} ${RED}cocooned"
-    val DEFAULT_SUBTITLE_PARTY_COCOON = "{playerName}"
+    val DEFAULT_SUBTITLE_PARTY_DOUBLE_HOOK = "{playerName}$RESET"
+    val DEFAULT_TITLE_PARTY_COCOON = "{scRarityColor}$BOLD{scName} ${RED}cocooned$RESET"
+    val DEFAULT_SUBTITLE_PARTY_COCOON = "{playerName}$RESET"
     const val DEFAULT_DURATION_TICKS = 50 // 2.5 seconds
 
     // §9Party §8> §b[MVP§d+§b] DeadlyMetal§f: --> A YETI has spawned <--

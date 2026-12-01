@@ -64,7 +64,7 @@ object Alerts : CategoryKt("Alerts") {
     }
 
     private val seaCreatureAlertPlaceholders =
-        "${WHITE}{scName}${GRAY} - sea creature name, ${WHITE}{scRarityColor}${GRAY} - sea creature's rarity color; ${WHITE}{playerName}${GRAY} - colored player name."
+        "${WHITE}{scName}${GRAY} - sea creature name, ${WHITE}{scRarityColor}${GRAY} - sea creature's rarity color; ${WHITE}{playerName}${GRAY} - player name (own or party member)."
 
     val ownSeaCreatureAlertTemplates by obj(SeaCreatureAlertTemplateSettings(
         catchTitle = RareCatchAlert.DEFAULT_TITLE_OWN,
@@ -77,7 +77,7 @@ object Alerts : CategoryKt("Alerts") {
         editTitleKey = "feesh.config.alerts.editSeaCreatureOwnAlertTemplates",
     )) {
         this.name = Translated("Sea creature alert - Own")
-        this.description = Translated("Title and subtitle for your own sea creature alerts. Has no effect if own alerts are disabled.")
+        this.description = Translated("Title and subtitle for your own sea creature alerts. Has no effect if alerts are disabled.")
         this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
     }
 
@@ -132,7 +132,7 @@ object Alerts : CategoryKt("Alerts") {
         this.searchTerms = RareDropTypes.entries.map { it.displayName }.toList()
     }
 
-    var alertOnRareDropsSource by enum(AlertSource.OWN_AND_PARTY) {
+    var alertOnRareDropsSource by enum(AlertSource.OWN) {
         this.name = Translated("Alert source")
         this.description = Translated("\"Own and party\" = your drops and party members' drops; \"Own\" = only your drops.")
     }
@@ -149,7 +149,7 @@ object Alerts : CategoryKt("Alerts") {
     }
 
     private val rareDropAlertPlaceholders =
-        "${WHITE}{dropName}${GRAY} - dropped item name; ${WHITE}{dropRarityColor}${GRAY} - item's rarity color; ${WHITE}{playerName}${GRAY} - colored player name; ${WHITE}{price}${GRAY} - item price, 0 if unknown; ${WHITE}{magicFind}${GRAY} - magic find of the drop, 0 if unknown; ${WHITE}{dropNumber}${GRAY} - drop's ordinal number in this session, ? if unknown."
+        "${WHITE}{dropName}${GRAY} - dropped item name; ${WHITE}{dropRarityColor}${GRAY} - item's rarity color; ${WHITE}{playerName}${GRAY} - player name player name (own or party member); ${WHITE}{price}${GRAY} - item price, 0 if unknown; ${WHITE}{magicFind}${GRAY} - magic find, 0 if unknown; ${WHITE}{dropNumber}${GRAY} - drop's ordinal number in this session, ? if unknown."
 
     val ownRareDropAlertTemplates by obj(RareDropAlertTemplateSettings(
         dropTitle = RareDropAlert.DEFAULT_TITLE_OWN,
@@ -158,7 +158,7 @@ object Alerts : CategoryKt("Alerts") {
         editTitleKey = "feesh.config.alerts.editRareDropOwnAlertTemplates",
     )) {
         this.name = Translated("Rare drop alert - Own")
-        this.description = Translated("Title and subtitle for your own rare drop alerts. Has no effect if own alerts are disabled.")
+        this.description = Translated("Title and subtitle for your own rare drop alerts. Has no effect if alerts are disabled.")
         this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
     }
 

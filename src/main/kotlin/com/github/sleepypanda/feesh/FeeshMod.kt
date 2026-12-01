@@ -83,7 +83,6 @@ class FeeshMod : ClientModInitializer {
         CatchPublisher.init()
         SeaCreaturesCocoonPublisher.init()
         RareDropsPublisher.init()
-        RareDropCounter.init()
         PartyChatPublisher.init()
         TrophyCatchPublisher.init()
         PetLevelUpPublisher.init()
@@ -104,6 +103,9 @@ class FeeshMod : ClientModInitializer {
         RareMobHighlight.init()
         HidePlayersNearBobber.init()
         HideTadgangNametags.init()
+
+        // Shared
+        RareDropCounter.init()
 
         // Alerts
         RareCatchAlert.init()
