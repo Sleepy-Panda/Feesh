@@ -85,6 +85,7 @@ object RareDropAlert {
 
         val price = if ("{price}" in titleTemplate || "{price}" in subtitleTemplate) getPrice(dropInfo.id, dropInfo.npcPrice) else 0.0
         val priceStr = CommonUtils.toShortNumber(price) ?: "0"
+        val magicFindStr = magicFind?.toString() ?: "?"
         val dropNumberStr = dropNumber ?: "?"
 
         val soundFileName = CustomSoundsManager.getDropSoundData(dropInfo.id)?.source
@@ -96,8 +97,8 @@ object RareDropAlert {
 
         AlertUtils.alert(
             title = AlertUtils.TitleConfig(
-                title = buildStringFromTemplate(titleTemplate, dropInfo, playerName, priceStr, magicFind?.toString() ?: "0", dropNumberStr),
-                subtitle = buildStringFromTemplate(subtitleTemplate, dropInfo, playerName, priceStr, magicFind?.toString() ?: "0", dropNumberStr),
+                title = buildStringFromTemplate(titleTemplate, dropInfo, playerName, priceStr, magicFindStr, dropNumberStr),
+                subtitle = buildStringFromTemplate(subtitleTemplate, dropInfo, playerName, priceStr, magicFindStr, dropNumberStr),
                 stay = Alerts.rareDropAlertDurationTicks,
             ),
             sound = sound,
