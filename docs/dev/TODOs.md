@@ -7,6 +7,7 @@
 ## Fishing outpost revamp
 
 https://hypixel.net/threads/november-18-sven-packmaster-tier-5-fishing-outpost-revamp-alpha-testing.6172091/#-%E2%96%BA-fishing-outpost-revamp
+https://hypixel.net/threads/december-1-pet-luck-revamp-clover-helmet-rework-alpha-testing.6177821/
 
 - Added 50,000 Coin NPC Sell Price to Water Hydra Helmet
 RARE DROP! Clump of Cod (+160 Magic Find) - rare, 150k, ENCHANTED_COOKED_FISH
@@ -23,6 +24,37 @@ Bait IDs to check, is craftable (for out of bait alert)
 Minnow Bait -> Basic Bait
 Reworked Dark Bait into Epic Bait
 Reworked Light Bait into Legendary Bait
+
+- Iron ingot npc price change?
+
+Exp Boost renamed; Epic Fishing Growth Boost
+e.g Combat Exp Boost (COMMON) → Common Combat Growth Boost
+
+COMMON Megalodon, COMMON Flying Fish
+
+RARE DROP! Flying Fish Pet (+183 Magic Find)
+ GREAT CATCH! You caught a [Lvl 1] COMMON Squid!
+
+JACKPOT! You just DOUBLED a [Lvl 1] Flying Fish!
+WOMP WOMP! You just DELETED a Enchanted Mangrove Log!
+JACKPOT! You just DOUBLED a Loch Emperor Shard x3!
+JACKPOT! You just DOUBLED a Enchanted Mangrove Log!
+WOMP WOMP! You just DELETED a Loch Emperor Shard x3!
+WOMP WOMP! You just DELETED a Emperor's Skull!
+
+RARE DROP! Isopod Husk (+184 Magic Find)
+WOMP WOMP! You just DELETED a Isopod Husk!
+
+JACKPOT! You just DOUBLED a Matcha Dye!
+WOMP WOMP! You just DELETED a Matcha Dye!
+WOW! [MVP+] MoonTheSadFisher found a Matcha Dye!
+Miraculously, this item was DOUBLED by their High Class Archfiend Helmet!
+Tragically, this item was DELETED by their High Class Archfiend Helmet!
+
+JACKPOT! message follows rare drop (if its present)
+But it's before Dye message
+
+maybe works in special way for shards? charm msg seems to have adjusted amount, so no need to rely on Jackpot msg
 
 ## 0.24.5
 
