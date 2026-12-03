@@ -17,6 +17,7 @@ Newly released - https://hypixel.net/threads/hypixel-skyblock-0-24-5-assorted-qo
 
 ## Latest issues & feedback
 
+- Decouple any reindrake alert from templates
 - Player name being displayed wrongly for RP disabler
 - Alerts from Rfu pchat messages same as for SH
 - Phoenix to be added to profit tracker?
