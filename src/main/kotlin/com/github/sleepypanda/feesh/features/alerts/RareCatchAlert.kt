@@ -124,13 +124,7 @@ object RareCatchAlert {
     fun getCatchTitle(seaCreatureInfo: SeaCreatureInfo, isDoubleHook: Boolean, playerName: String, isOwn: Boolean): String {
         val settings = if (isOwn) Alerts.ownSeaCreatureAlertTemplates else Alerts.partySeaCreatureAlertTemplates
         val titleTemplate = if (isDoubleHook) settings.doubleHookTitleTemplate else settings.catchTitleTemplate
-        val defaultTitle = when {
-            isOwn && isDoubleHook -> DEFAULT_TITLE_OWN_DOUBLE_HOOK
-            isOwn -> DEFAULT_TITLE_OWN
-            isDoubleHook -> DEFAULT_TITLE_PARTY_DOUBLE_HOOK
-            else -> DEFAULT_TITLE_PARTY
-        }
-        return buildStringFromTemplate(titleTemplate, defaultTitle, seaCreatureInfo, playerName)
+        return buildStringFromTemplate(titleTemplate, seaCreatureInfo, playerName)
     }
 
     private fun showCaughtAlert(seaCreatureName: String, isDoubleHook: Boolean, isOwn: Boolean, getPlayerNameFunc: () -> String?) {
@@ -139,12 +133,6 @@ object RareCatchAlert {
         val settings = if (isOwn) Alerts.ownSeaCreatureAlertTemplates else Alerts.partySeaCreatureAlertTemplates
 
         val subtitleTemplate = if (isDoubleHook) settings.doubleHookSubtitleTemplate else settings.catchSubtitleTemplate
-        val defaultSubtitle = when {
-            isOwn && isDoubleHook -> DEFAULT_SUBTITLE_OWN_DOUBLE_HOOK
-            isOwn -> DEFAULT_SUBTITLE_OWN
-            isDoubleHook -> DEFAULT_SUBTITLE_PARTY_DOUBLE_HOOK
-            else -> DEFAULT_SUBTITLE_PARTY
-        }
 
         val soundFileName = CustomSoundsManager.getCatchSoundData(seaCreatureInfo.name)?.source
         val sound = when (General.soundMode) {
@@ -160,7 +148,7 @@ object RareCatchAlert {
         AlertUtils.alert(
             title = AlertUtils.TitleConfig(
                 title = getCatchTitle(seaCreatureInfo, isDoubleHook, playerName, isOwn),
-                subtitle = buildStringFromTemplate(subtitleTemplate, defaultSubtitle, seaCreatureInfo, playerName),
+                subtitle = buildStringFromTemplate(subtitleTemplate, seaCreatureInfo, playerName),
                 stay = Alerts.seaCreatureAlertDurationTicks,
             ),
             sound = sound,
@@ -175,9 +163,7 @@ object RareCatchAlert {
 
         showAlertFromTemplates(
             settings.cocoonTitleTemplate,
-            if (isOwn) DEFAULT_TITLE_OWN_COCOON else DEFAULT_TITLE_PARTY_COCOON,
             settings.cocoonSubtitleTemplate,
-            if (isOwn) DEFAULT_SUBTITLE_OWN_COCOON else DEFAULT_SUBTITLE_PARTY_COCOON,
             seaCreatureInfo,
             playerName,
             AlertUtils.SoundConfig.McSound(),
@@ -192,17 +178,15 @@ object RareCatchAlert {
 
     private fun showAlertFromTemplates(
         titleTemplate: Array<out String>,
-        defaultTitle: String,
         subtitleTemplate: Array<out String>,
-        defaultSubtitle: String,
         seaCreatureInfo: SeaCreatureInfo,
         playerName: String,
         sound: AlertUtils.SoundConfig?,
     ) {
         AlertUtils.alert(
             title = AlertUtils.TitleConfig(
-                title = buildStringFromTemplate(titleTemplate, defaultTitle, seaCreatureInfo, playerName),
-                subtitle = buildStringFromTemplate(subtitleTemplate, defaultSubtitle, seaCreatureInfo, playerName),
+                title = buildStringFromTemplate(titleTemplate, seaCreatureInfo, playerName),
+                subtitle = buildStringFromTemplate(subtitleTemplate, seaCreatureInfo, playerName),
                 stay = Alerts.seaCreatureAlertDurationTicks,
             ),
             sound = sound,
@@ -212,11 +196,10 @@ object RareCatchAlert {
 
     private fun buildStringFromTemplate(
         templateLines: Array<out String>,
-        defaultTemplate: String,
         seaCreatureInfo: SeaCreatureInfo,
         playerName: String,
     ): String {
-        val template = (templateLines.firstOrNull() ?: "").ifEmpty { defaultTemplate }
+        val template = templateLines.firstOrNull() ?: ""
         return template
             .replace("{playerName}", playerName)
             .replace("{scName}", seaCreatureInfo.name)

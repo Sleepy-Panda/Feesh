@@ -531,6 +531,7 @@ object Alerts : CategoryKt("Alerts") {
     }
 }
 
+// Shows as a separate modal window with all those settings
 class SeaCreatureAlertTemplateSettings(
     catchTitle: String,
     catchSubtitle: String,
@@ -546,35 +547,36 @@ class SeaCreatureAlertTemplateSettings(
 
     var catchTitleTemplate by strings(catchTitle) {
         this.name = Translated("Catch title")
-        this.description = Translated("${GRAY}Reset or leave empty to use default. Placeholders: $placeholders")
+        this.description = Translated("${GRAY}Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
     }
 
     var catchSubtitleTemplate by strings(catchSubtitle) {
         this.name = Translated("Catch subtitle")
-        this.description = Translated("${GRAY}Reset or leave empty to use default. Placeholders: $placeholders")
+        this.description = Translated("${GRAY}Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
     }
 
     var doubleHookTitleTemplate by strings(doubleHookTitle) {
         this.name = Translated("Double hook catch title")
-        this.description = Translated("${GRAY}Reset or leave empty to use default. Placeholders: $placeholders")
+        this.description = Translated("${GRAY}Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
     }
 
     var doubleHookSubtitleTemplate by strings(doubleHookSubtitle) {
         this.name = Translated("Double hook catch subtitle")
-        this.description = Translated("${GRAY}Reset or leave empty to use default. Placeholders: $placeholders")
+        this.description = Translated("${GRAY}Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
     }
 
     var cocoonTitleTemplate by strings(cocoonTitle) {
         this.name = Translated("Cocooned title")
-        this.description = Translated("${GRAY}Reset or leave empty to use default. Placeholders: $placeholders")
+        this.description = Translated("${GRAY}Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
     }
 
     var cocoonSubtitleTemplate by strings(cocoonSubtitle) {
         this.name = Translated("Cocooned subtitle")
-        this.description = Translated("${GRAY}Reset or leave empty to use default. Placeholders: $placeholders")
+        this.description = Translated("${GRAY}Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
     }
 }
 
+// Shows as a separate modal window with all those settings
 class RareDropAlertTemplateSettings(
     dropTitle: String,
     dropSubtitle: String,
@@ -586,11 +588,11 @@ class RareDropAlertTemplateSettings(
 
     var dropTitleTemplate by strings(dropTitle) {
         this.name = Translated("Drop title")
-        this.description = Translated("${GRAY}Reset or leave empty to use default. Placeholders: $placeholders")
+        this.description = Translated("${GRAY}Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
     }
 
     var dropSubtitleTemplate by strings(dropSubtitle) {
         this.name = Translated("Drop subtitle")
-        this.description = Translated("${GRAY}Reset or leave empty to use default. Placeholders: $placeholders")
+        this.description = Translated("${GRAY}Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
     }
 }

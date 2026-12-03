@@ -22,7 +22,7 @@ import com.github.sleepypanda.feesh.utils.enums.PricingModeWithNpc
 import com.github.sleepypanda.feesh.utils.ChatUtils.removeFormatting
 
 object RareDropAlert {
-    val DEFAULT_TITLE_OWN = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber} ${GRAY}(${GREEN}+${GOLD}{price}${GRAY})$RESET"
+    val DEFAULT_TITLE_OWN = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber} ${GRAY}(${GREEN}+${GOLD}{price} ${GOLD}coins${GRAY})$RESET"
     val DEFAULT_SUBTITLE_OWN = "{playerName}$RESET"
     val DEFAULT_TITLE_PARTY = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber}$RESET"
     val DEFAULT_SUBTITLE_PARTY = "{playerName}$RESET"
@@ -77,11 +77,9 @@ object RareDropAlert {
         val playerName = getPlayerNameFunc() ?: return
 
         val settings = if (isOwnDrop) Alerts.ownRareDropAlertTemplates else Alerts.partyRareDropAlertTemplates
-        val defaultTitle = if (isOwnDrop) DEFAULT_TITLE_OWN else DEFAULT_TITLE_PARTY
-        val defaultSubtitle = if (isOwnDrop) DEFAULT_SUBTITLE_OWN else DEFAULT_SUBTITLE_PARTY
 
-        val titleTemplate = (settings.dropTitleTemplate.firstOrNull() ?: "").ifEmpty { defaultTitle }
-        val subtitleTemplate = (settings.dropSubtitleTemplate.firstOrNull() ?: "").ifEmpty { defaultSubtitle }
+        val titleTemplate = settings.dropTitleTemplate.firstOrNull() ?: ""
+        val subtitleTemplate = settings.dropSubtitleTemplate.firstOrNull() ?: ""
 
         val price = if ("{price}" in titleTemplate || "{price}" in subtitleTemplate) getPrice(dropInfo.id, dropInfo.npcPrice) else 0.0
         val priceStr = CommonUtils.toShortNumber(price) ?: "0"
@@ -119,8 +117,8 @@ object RareDropAlert {
             .replace("{dropName}", dropInfo.itemName.substringBefore(" (")) // Flying Fish (Legendary) -> Flying Fish
             .replace("{dropRarityColor}", dropInfo.rarityColorCode)
             .replace("{price}", price)
-            .replace("{magicFind}", magicFind)
-            .replace("{dropNumber}", dropNumber)
+            .replace("{magicFind}", magicFind) // Can be not applicable (pets) or not reported by the party member in pchat message
+            .replace("{dropNumber}", dropNumber) // Can be not reported by the party member in pchat message
 
     // TODO: Move this into PriceUtils and reuse
     private fun getPrice(itemId: String, npcPrice: Int?): Double {
