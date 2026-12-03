@@ -6,6 +6,7 @@ import com.github.sleepypanda.feesh.settings.models.AlertableSeaCreatureTypes
 import com.github.sleepypanda.feesh.constants.ModVersionConstants
 import com.github.sleepypanda.feesh.constants.RareDropTypes
 import com.github.sleepypanda.feesh.features.alerts.RareCatchAlert
+import com.github.sleepypanda.feesh.features.alerts.RareDropAlert
 import com.github.sleepypanda.feesh.utils.enums.DeployableTypes
 import com.github.sleepypanda.feesh.utils.enums.PricingModeWithNpc
 import com.github.sleepypanda.feesh.utils.enums.WeatherEventTypes
@@ -18,14 +19,6 @@ import com.teamresourceful.resourcefulconfig.api.types.options.TranslatableValue
 enum class AlertSource(val displayName: String) {
     OWN_AND_PARTY("Own and party"),
     OWN("Own");
-
-    override fun toString(): String = displayName
-}
-
-enum class RareDropPriceScope(val displayName: String) {
-    OWN("Own"),
-    OWN_AND_PARTY("Own and party"),
-    OFF("Off");
 
     override fun toString(): String = displayName
 }
@@ -71,7 +64,7 @@ object Alerts : CategoryKt("Alerts") {
     }
 
     private val seaCreatureAlertPlaceholders =
-        "${WHITE}{playerName}${GRAY} - colored player name; ${WHITE}{scName}${GRAY} - sea creature name, ${WHITE}{scRarityColor}${GRAY} - sea creature's rarity color."
+        "${WHITE}{scName}${GRAY} - sea creature name, ${WHITE}{scRarityColor}${GRAY} - sea creature's rarity color; ${WHITE}{playerName}${GRAY} - player name (own or party member)."
 
     val ownSeaCreatureAlertTemplates by obj(SeaCreatureAlertTemplateSettings(
         catchTitle = RareCatchAlert.DEFAULT_TITLE_OWN,
@@ -84,7 +77,7 @@ object Alerts : CategoryKt("Alerts") {
         editTitleKey = "feesh.config.alerts.editSeaCreatureOwnAlertTemplates",
     )) {
         this.name = Translated("Sea creature alert - Own")
-        this.description = Translated("Title and subtitle for your own sea creature alerts. Has no effect if own alerts are disabled.")
+        this.description = Translated("Title and subtitle for your own sea creature alerts. Has no effect if alerts are disabled.")
         this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
     }
 
@@ -139,19 +132,64 @@ object Alerts : CategoryKt("Alerts") {
         this.searchTerms = RareDropTypes.entries.map { it.displayName }.toList()
     }
 
-    var alertOnRareDropsSource by enum(AlertSource.OWN_AND_PARTY) {
+    var alertOnRareDropsSource by enum(AlertSource.OWN) {
         this.name = Translated("Alert source")
         this.description = Translated("\"Own and party\" = your drops and party members' drops; \"Own\" = only your drops.")
-    }
-
-    var rareDropAlertShowPriceFor by enum(RareDropPriceScope.OWN_AND_PARTY) {
-        this.name = Translated("Show dropped item price in the title")
-        this.description = Translated("Show the price of the dropped item in the alert. \"Own\" = only for your drops; \"Own and party\" = for your drops and party members' drops; \"Off\" = don't show price.")
     }
 
     var alertOnRareDropsPriceMode by enum(PricingModeWithNpc.SELL_OFFER) {
         this.name = Translated("Rare drop price mode")
         this.description = Translated("Defines how to calculate price for the dropped item.")
+    }
+
+    init {
+        separator {
+            this.title = "${AQUA}${BOLD}Rare drops alert customization"
+        }
+    }
+
+    private val rareDropAlertPlaceholders =
+        "${WHITE}{dropName}${GRAY} - dropped item name; ${WHITE}{dropRarityColor}${GRAY} - item's rarity color; ${WHITE}{playerName}${GRAY} - player name player name (own or party member); ${WHITE}{price}${GRAY} - item price, 0 if unknown; ${WHITE}{magicFind}${GRAY} - magic find, ? if unknown; ${WHITE}{dropNumber}${GRAY} - drop's ordinal number in this session, ? if unknown."
+
+    val ownRareDropAlertTemplates by obj(RareDropAlertTemplateSettings(
+        dropTitle = RareDropAlert.DEFAULT_TITLE_OWN,
+        dropSubtitle = RareDropAlert.DEFAULT_SUBTITLE_OWN,
+        placeholders = rareDropAlertPlaceholders,
+        editTitleKey = "feesh.config.alerts.editRareDropOwnAlertTemplates",
+    )) {
+        this.name = Translated("Rare drop alert - Own")
+        this.description = Translated("Title and subtitle for your own rare drop alerts. Has no effect if alerts are disabled.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
+    }
+
+    val partyRareDropAlertTemplates by obj(RareDropAlertTemplateSettings(
+        dropTitle = RareDropAlert.DEFAULT_TITLE_PARTY,
+        dropSubtitle = RareDropAlert.DEFAULT_SUBTITLE_PARTY,
+        placeholders = rareDropAlertPlaceholders,
+        editTitleKey = "feesh.config.alerts.editRareDropPartyAlertTemplates",
+    )) {
+        this.name = Translated("Rare drop alert - Party")
+        this.description = Translated("Title and subtitle for a party member's rare drop alerts. Has no effect if party alerts are disabled.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
+    }
+
+    var rareDropAlertDurationTicks by int(RareDropAlert.DEFAULT_DURATION_TICKS) {
+        this.name = Translated("Duration (ticks)")
+        this.description = Translated("How long the rare drop title stays on screen. 20 ticks = 1 second.")
+        this.range = 1..200
+        this.slider = true
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
+    }
+
+    init {
+        button {
+            title = "Colors & formatting guide"
+            description = "For custom text templates above, please explore the guide explaining color codes and formatting codes."
+            text = "Click to open"
+            onClick {
+                openUriCompat("https://github.com/Sleepy-Panda/Feesh/blob/develop/docs/Colors%20and%20formatting%20guide.md")
+            }
+        }
     }
 
     init {
@@ -533,6 +571,26 @@ class SeaCreatureAlertTemplateSettings(
 
     var cocoonSubtitleTemplate by strings(cocoonSubtitle) {
         this.name = Translated("Cocooned subtitle")
+        this.description = Translated("${GRAY}Reset or leave empty to use default. Placeholders: $placeholders")
+    }
+}
+
+class RareDropAlertTemplateSettings(
+    dropTitle: String,
+    dropSubtitle: String,
+    placeholders: String,
+    private val editTitleKey: String,
+) : ObjectKt(), Translatable {
+
+    override fun getTranslationKey(): String = editTitleKey
+
+    var dropTitleTemplate by strings(dropTitle) {
+        this.name = Translated("Drop title")
+        this.description = Translated("${GRAY}Reset or leave empty to use default. Placeholders: $placeholders")
+    }
+
+    var dropSubtitleTemplate by strings(dropSubtitle) {
+        this.name = Translated("Drop subtitle")
         this.description = Translated("${GRAY}Reset or leave empty to use default. Placeholders: $placeholders")
     }
 }

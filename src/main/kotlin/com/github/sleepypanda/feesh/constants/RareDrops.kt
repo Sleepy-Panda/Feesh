@@ -69,12 +69,6 @@ class RareDrops {
         ) {
             val displayName: String get() = rarityColorCode + itemName
             val boldDisplayName: String get() = rarityColorCode + BOLD + itemName
-
-            fun getTitle(): String {
-                val baseTitle = this.boldDisplayName.substringBefore(" (") // Flying Fish (Legendary) -> Flying Fish
-                return if (this.isExtremelyRare) "${GOLD}${OBFUSCATED}x${RESET} ${baseTitle} ${GOLD}${OBFUSCATED}x${RESET}" 
-                else "${baseTitle}"
-            }
         }
 
         val rareDrops = listOf(

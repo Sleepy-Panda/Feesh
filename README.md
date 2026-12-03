@@ -62,7 +62,9 @@ Required Java version is 25+.
 ### Alerts
 
 - **Sea creatures** — Shows a title and plays a sound when a specific sea creature is caught/cocooned by you or your party members.
+  - Supports title/subtitle and sound customization.
 - **Rare drops** — Shows a title and plays a sound when a rare item drops. Supports price display and customizable drop types.
+  - Supports title/subtitle and sound customization.
 - **Any Reindrake** — Alerts when any Reindrake spawns in the lobby, even if caught not by your party. Offers option to warp to island spawn on click.
 - **Spirit Mask** — Alerts when Spirit Mask's Second Wind is activated and when it's back.
 - **Barn fishing timer** — Alerts when sea creatures are alive for 5+ minutes or when their count hits threshold (configurable per location).
@@ -95,6 +97,7 @@ Required Java version is 25+.
 ### Chat
 
 - **Party chat commands** — Lets your party explore data from your enabled trackers. Responds in party chat when someone sends !feesh commands.
+  - `/feeshPartyCommandsHelp` to see available commands.
 - **Compact sea creature messages** — Shortens double hook and catch messages in your chat.
 - **Share sea creatures** — Sends to PARTY chat when you catch/cocoon a specific sea creature.
 - **Share sea creatures location - ALL chat** — Sends to ALL chat with coordinates when you catch specific rare creatures (big bosses).
@@ -186,8 +189,8 @@ Also, each overlay has individual commands to reset or pause.
 
 Useful for mod developers only.
 
-- **feeshDebugLogSounds** — Print every sound played within 5 seconds to the logs.
-- **feeshDebugLogPartyChatMessages** — Toggle duplicating outgoing party chat message into local chat.
+- **/feeshDebugLogSounds** — Print every sound played within 5 seconds to the logs.
+- **/feeshDebugLogPartyChatMessages** — Toggle duplicating outgoing party chat message into local chat.
 
 ## Guides
 

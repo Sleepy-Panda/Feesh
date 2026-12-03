@@ -3,6 +3,8 @@
 ## Features
 
 - Added settings to customize sea creature catch alert titles/subtitles (own/party, normal and double hook, cocoons).
+- Added settings to customize rare drop alert titles/subtitles (own/party).
+- **For settings above, you may need to adjust the templates to hide excessive information that you don't want!** Some old settings toggles were dropped in favor of using templates.
 
 ## Bugfixes
 

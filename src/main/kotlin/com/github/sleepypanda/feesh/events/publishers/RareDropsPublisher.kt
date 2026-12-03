@@ -3,6 +3,7 @@ package com.github.sleepypanda.feesh.events.publishers
 import com.github.sleepypanda.feesh.events.EventBus
 import com.github.sleepypanda.feesh.events.models.ChatEvent
 import com.github.sleepypanda.feesh.events.models.RareDropEvent
+import com.github.sleepypanda.feesh.events.models.WorldChangedEvent
 import com.github.sleepypanda.feesh.utils.WorldUtils
 import com.github.sleepypanda.feesh.utils.PlayerUtils
 import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
@@ -30,6 +31,10 @@ object RareDropsPublisher {
     // SUPER WOW! [MVP+] MoonTheSadFisher lootshared an Iceberg Dye!
     val DYE_LOOTSHARE_PATTERN = Regex("^SUPER WOW! (?<playerAndRank>.+?) lootshared( (a|an))? (?<dyeName>.+?)( #\\d+)?!$")
 
+    // Magic Find for dyes is sent as a separate chat message after the dye message:
+    // An unbelievable 1/100k (0.001%) chance! (+137✯ Magic Find) - text can vary
+    val DYE_MAGIC_FIND_PATTERN = Regex("chance!.*\\+(?<mf>\\d+). Magic Find")
+
     // Get color codes between the article and the dye name in the formatted message.
     val DYE_LOOTSHARE_FORMATTING_PATTERN = Regex("lootshared( (a|an))? (?<formatting>(§.)+)")
 
@@ -45,16 +50,35 @@ object RareDropsPublisher {
     // §d⛃ §r§d§lOUTSTANDING CATCH! §r§fYou caught a §r§7[Lvl 1] §6§lLEGENDARY §6Squid§r§f!
     val PET_CATCH_PATTERN = Regex("^(§6. (§r)?§6§lGREAT CATCH!|§d. (§r)?§d§lOUTSTANDING CATCH!) (§r)?§fYou caught a (§r)?(§r)?§7\\[Lvl 1] (?<shRarity>(§6§lLEGENDARY |§5§lEPIC |§9§lRARE |§a§lUNCOMMON |§f§lCOMMON ))?+(?<pet>.+?)§f!$")
 
+    private data class PendingDyeDrop(val itemName: String, val itemDisplayName: String, val timestamp: Long)
+
+    private var pendingDyeDrop: PendingDyeDrop? = null
+
     fun init() {
         EventBus.subscribe(ChatEvent::class, ::onChat)
+        EventBus.subscribe(WorldChangedEvent::class, ::onWorldChanged)
+    }
+
+    private fun onWorldChanged(event: WorldChangedEvent) {
+        pendingDyeDrop = null
     }
 
     private fun onChat(event: ChatEvent) {
         if (!WorldUtils.isInSkyblock()) return
         
-        CommonUtils.runWithCatching("Failed to handle rare drop in publisher.") {
+        CommonUtils.runWithCatching("Failed to handle Rare Drop chat event in publisher.") {
             val playerName = PlayerUtils.getUnformattedName()
             if (playerName.isNullOrEmpty()) return@onChat
+
+            // Dye's Magic Find optionally arrives as the next chat message
+            // Later maybe will need to add checking for DELETED/DOUBLED because of Archfiend Dice Helmet ability
+            val dyeDrop = pendingDyeDrop
+            if (dyeDrop != null) {
+                pendingDyeDrop = null
+                val magicFind = DYE_MAGIC_FIND_PATTERN.find(event.unformattedText)?.groups?.get("mf")?.value?.toIntOrNull()
+                EventBus.publish(RareDropEvent(dyeDrop.itemName, dyeDrop.itemDisplayName, magicFind))
+                return@onChat
+            }
 
             val rareDropBookMatch = RARE_DROP_BOOK_PATTERN.matchEntire(event.formattedText)
             if (rareDropBookMatch != null) {
@@ -106,7 +130,7 @@ object RareDropsPublisher {
                     val playerAndRankUnformatted = playerAndRank.removeFormatting()
                     if (playerAndRankUnformatted.contains(playerName, ignoreCase = false)) {
                         val dyeName = dyeMatch.groups["dyeName"]?.value ?: return@onChat
-                        EventBus.publish(RareDropEvent(dyeName.removeFormatting(), dyeName, null))
+                        pendingDyeDrop = PendingDyeDrop(dyeName.removeFormatting(), dyeName, System.currentTimeMillis())
                     }
                     return@onChat
                 }
@@ -117,7 +141,7 @@ object RareDropsPublisher {
                     if (playerAndRankUnformatted.contains(playerName, ignoreCase = false)) {
                         val dyeName = dyeLootshareMatch.groups["dyeName"]?.value ?: return@onChat
                         val formatting = DYE_LOOTSHARE_FORMATTING_PATTERN.find(event.formattedText)?.groups?.get("formatting")?.value ?: ""
-                        EventBus.publish(RareDropEvent(dyeName, formatting + dyeName, null))
+                        pendingDyeDrop = PendingDyeDrop(dyeName, formatting + dyeName, System.currentTimeMillis())
                     }
                     return@onChat
                 }    
