@@ -8,6 +8,12 @@
 
 https://hypixel.net/threads/november-18-sven-packmaster-tier-5-fishing-outpost-revamp-alpha-testing.6172091/#-%E2%96%BA-fishing-outpost-revamp
 
+## Archfiend helmet
+
+- Patch to change users config, in order to append {gambling} variable to title
+- Check for pets, dyes, books
+- What to do with world-specific trackers if you dropped item but deleted it? Same for doubled.
+
 ## 0.24.5
 
 Newly released - https://hypixel.net/threads/hypixel-skyblock-0-24-5-assorted-qol-changes.6094244/

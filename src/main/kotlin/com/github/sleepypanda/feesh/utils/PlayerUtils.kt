@@ -31,6 +31,7 @@ object PlayerUtils {
     private var cachedEquippedArmorPieces: Array<EquippedArmorPiece>? = null
     private var cachedIsInTrophyArmor: Boolean = false
     private var cachedIsInFrozenBlaze: Boolean = false
+    private var cachedIsInHighClassArchfiendHelmet: Boolean = false
 
     private var tickCounter = 0
 
@@ -44,6 +45,8 @@ object PlayerUtils {
     private val FROZEN_BLAZE_ARMOR_IDS = listOf(
         "FROZEN_BLAZE_HELMET", "FROZEN_BLAZE_CHESTPLATE", "FROZEN_BLAZE_LEGGINGS", "FROZEN_BLAZE_BOOTS",
     )
+
+    private const val HIGH_CLASS_ARCHFIEND_HELMET_ID = "HIGH_CLASS_ARCHFIEND_HELMET"
 
     fun init() {
         EventBus.subscribe(ClientTickEvent::class, ::onClientTick)
@@ -61,6 +64,7 @@ object PlayerUtils {
             cachedEquippedArmorPieces = readEquippedArmorPieces()
             setIsInTrophyArmor(cachedEquippedArmorPieces)
             setIsInFrozenBlaze(cachedEquippedArmorPieces)
+            setIsInHighClassArchfiendHelmet(cachedEquippedArmorPieces)
         }
     }
 
@@ -71,6 +75,7 @@ object PlayerUtils {
         cachedEquippedArmorPieces = null
         cachedIsInTrophyArmor = false
         cachedIsInFrozenBlaze = false
+        cachedIsInHighClassArchfiendHelmet = false
         tickCounter = 0
     }
 
@@ -161,6 +166,11 @@ object PlayerUtils {
         return cachedIsInFrozenBlaze
     }
 
+    /** Whether the player is wearing a High Class Archfiend Helmet. */
+    fun isInHighClassArchfiendHelmet(): Boolean {
+        return cachedIsInHighClassArchfiendHelmet
+    }
+
     private fun setHasFishingRodInHotbar() {
         val player = FeeshMod.mc.player ?: run {
             cachedHasFishingRodInHotbar = false
@@ -246,5 +256,12 @@ object PlayerUtils {
                 itemName.contains("Frozen Blaze Leggings", ignoreCase = true) ||
                 itemName.contains("Frozen Blaze Boots", ignoreCase = true)
         } ?: false
+    }
+
+    private fun setIsInHighClassArchfiendHelmet(armorPieces: Array<EquippedArmorPiece>?) {
+        val helmet = armorPieces?.getOrNull(0)
+        cachedIsInHighClassArchfiendHelmet = helmet != null &&
+            (helmet.itemId == HIGH_CLASS_ARCHFIEND_HELMET_ID ||
+                helmet.itemName?.contains("High Class Archfiend Helmet", ignoreCase = true) == true)
     }
 }

@@ -2,6 +2,7 @@ package com.github.sleepypanda.feesh.features.chat
 
 import com.github.sleepypanda.feesh.events.EventBus
 import com.github.sleepypanda.feesh.events.models.RareDropCountedEvent
+import com.github.sleepypanda.feesh.events.models.RareDropGamblingOutcome
 import com.github.sleepypanda.feesh.constants.RareDropTypes
 import com.github.sleepypanda.feesh.constants.RareDrops
 import com.github.sleepypanda.feesh.settings.categories.Chat
@@ -24,6 +25,9 @@ object RareDropMessage {
             if (!Chat.messageOnRareDropTypes.contains(RareDropTypes.ALL) && !Chat.messageOnRareDropTypes.contains(type)) return
 
             var metadata = listOf<String>()
+            if (event.gamblingOutcome != RareDropGamblingOutcome.NORMAL) {
+                metadata += event.gamblingOutcome.name // DOUBLED or DELETED by High Class Archfiend Helmet
+            }
             if (event.dropNumber > 0 && Chat.includeDropNumberIntoDropMessage) {
                 metadata += "#${event.dropNumber}"
             }

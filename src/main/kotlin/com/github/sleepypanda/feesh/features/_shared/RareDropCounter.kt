@@ -46,7 +46,7 @@ object RareDropCounter {
             items[dropInfo.id] = RareDropNotificationItem(dropNumber)
             saveData()
 
-            EventBus.publish(RareDropCountedEvent(event.itemName, event.itemDisplayName, event.magicFind, dropNumber))
+            EventBus.publish(RareDropCountedEvent(event.itemName, event.itemDisplayName, event.magicFind, dropNumber, event.gamblingOutcome))
         }
     }
 

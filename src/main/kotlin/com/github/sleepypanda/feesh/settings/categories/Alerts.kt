@@ -149,7 +149,7 @@ object Alerts : CategoryKt("Alerts") {
     }
 
     private val rareDropAlertPlaceholders =
-        "${WHITE}{dropName}${GRAY} - dropped item name; ${WHITE}{dropRarityColor}${GRAY} - item's rarity color; ${WHITE}{playerName}${GRAY} - player name player name (own or party member); ${WHITE}{price}${GRAY} - item price, 0 if unknown; ${WHITE}{magicFind}${GRAY} - magic find, ? if unknown; ${WHITE}{dropNumber}${GRAY} - drop's ordinal number in this session, ? if unknown."
+        "${WHITE}{dropName}${GRAY} - dropped item name; ${WHITE}{dropRarityColor}${GRAY} - item's rarity color; ${WHITE}{playerName}${GRAY} - player name player name (own or party member); ${WHITE}{price}${GRAY} - item price with sign and color, 0 if unknown (doubled for DOUBLED outcome, red - for DELETED outcome); ${WHITE}{magicFind}${GRAY} - magic find, ? if unknown; ${WHITE}{dropNumber}${GRAY} - drop's ordinal number in this session, ? if unknown; ${WHITE}{highClassHelmetProc}${GRAY} - DOUBLED/DELETED outcome text from High Class Archfiend Helmet, empty for normal drops."
 
     val ownRareDropAlertTemplates by obj(RareDropAlertTemplateSettings(
         dropTitle = RareDropAlert.DEFAULT_TITLE_OWN,

@@ -10,6 +10,7 @@ import com.github.sleepypanda.feesh.events.models.ClientTickEvent
 import com.github.sleepypanda.feesh.events.models.GameClosedEvent
 import com.github.sleepypanda.feesh.events.models.OwnSeaCreatureCaughtEvent
 import com.github.sleepypanda.feesh.events.models.RareDropEvent
+import com.github.sleepypanda.feesh.events.models.RareDropGamblingOutcome
 import com.github.sleepypanda.feesh.events.models.WorldChangedEvent
 import com.github.sleepypanda.feesh.settings.categories.Overlays
 import com.github.sleepypanda.feesh.utils.ChatUtils
@@ -203,8 +204,15 @@ object MagmaCoreFishingTracker : IResettableViewModeTracker {
             if (!isTrackerVisible()) return // Allow counting with paused tracker while it's visible
             if (event.itemName != RareDropTypes.MAGMA_CORE.displayName) return
 
-            data.session.magmaCoresCount += 1
-            data.total.magmaCoresCount += 1
+            val amount = when (event.gamblingOutcome) { // High Class Archfiend Helmet can double or delete the drop
+                RareDropGamblingOutcome.DOUBLED -> 2
+                RareDropGamblingOutcome.DELETED -> 0
+                RareDropGamblingOutcome.NORMAL -> 1
+            }
+            if (amount == 0) return
+
+            data.session.magmaCoresCount += amount
+            data.total.magmaCoresCount += amount
 
             val now = Date()
             val previousDrop = lastMagmaCoreDroppedAt

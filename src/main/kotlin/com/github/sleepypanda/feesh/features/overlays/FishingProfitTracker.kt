@@ -14,6 +14,7 @@ import com.github.sleepypanda.feesh.events.models.PetLevelUpEvent
 import com.github.sleepypanda.feesh.events.models.BottleFullyChargedEvent
 import com.github.sleepypanda.feesh.events.models.SacksProfitItemsPickupEvent
 import com.github.sleepypanda.feesh.events.models.RareDropEvent
+import com.github.sleepypanda.feesh.events.models.RareDropGamblingOutcome
 import com.github.sleepypanda.feesh.events.models.ShardCaughtEvent
 import com.github.sleepypanda.feesh.events.models.PricesUpdatedEvent
 import com.github.sleepypanda.feesh.events.models.IceEssenceStatusBarEvent
@@ -608,7 +609,14 @@ object FishingProfitTracker : IResettableViewModeTracker {
             val dropInfo = FishingProfitDrops.getFishingProfitItemByName(event.itemName) ?: return@runWithCatching
             if (!dropInfo.pickupFromRareDropMessage) return@runWithCatching
 
-            addProfitTrackerItem(dropInfo.itemId, dropInfo.itemName, 1, null)
+            val amount = when (event.gamblingOutcome) {
+                RareDropGamblingOutcome.DOUBLED -> 2
+                RareDropGamblingOutcome.DELETED -> 0
+                RareDropGamblingOutcome.NORMAL -> 1
+            }
+            if (amount > 0) {
+                addProfitTrackerItem(dropInfo.itemId, dropInfo.itemName, amount, null)
+            }
         }
     }
 
