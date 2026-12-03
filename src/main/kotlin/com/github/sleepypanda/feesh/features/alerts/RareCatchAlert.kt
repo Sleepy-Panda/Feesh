@@ -24,11 +24,11 @@ import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.RESET
 
 object RareCatchAlert {
     val DEFAULT_TITLE_OWN = "{scRarityColor}$BOLD{scName}$RESET"
-    val DEFAULT_SUBTITLE_OWN = "{playerName}$RESET"
+    val DEFAULT_SUBTITLE_OWN = ""
     val DEFAULT_TITLE_OWN_DOUBLE_HOOK = "{scRarityColor}$BOLD{scName}$RESET $RED${BOLD}X2$RESET"
-    val DEFAULT_SUBTITLE_OWN_DOUBLE_HOOK = "{playerName}$RESET"
+    val DEFAULT_SUBTITLE_OWN_DOUBLE_HOOK = ""
     val DEFAULT_TITLE_OWN_COCOON = "{scRarityColor}$BOLD{scName} ${RED}cocooned$RESET"
-    val DEFAULT_SUBTITLE_OWN_COCOON = "{playerName}$RESET"
+    val DEFAULT_SUBTITLE_OWN_COCOON = ""
     val DEFAULT_TITLE_PARTY = "{scRarityColor}$BOLD{scName}$RESET"
     val DEFAULT_SUBTITLE_PARTY = "{playerName}$RESET"
     val DEFAULT_TITLE_PARTY_DOUBLE_HOOK = "{scRarityColor}$BOLD{scName}$RESET $RED${BOLD}X2$RESET"
