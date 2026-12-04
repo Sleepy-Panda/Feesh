@@ -2,6 +2,7 @@
 
 ## Features
 
+- Added new sea creatures and drops for upcoming Fishing Outpost update.
 - Added settings to customize sea creature catch alert titles/subtitles (own/party, normal and double hook, cocoons).
 - Added settings to customize rare drop alert titles/subtitles (own/party).
 - Adjusted text shown for the default title/subtitle (e.g. hidden own IGN for own catch/drops).

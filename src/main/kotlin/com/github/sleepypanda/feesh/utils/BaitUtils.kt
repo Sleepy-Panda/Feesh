@@ -26,6 +26,13 @@ object BaitUtils {
     private var lastBaitDisplayName = ""
     private var lastBaitRemaining = null as Int?
 
+    val LEGACY_BAIT_TO_MODERN_NAMES = mapOf(
+        "MINNOW_BAIT" to "Basic Bait",
+        "DARK_BAIT" to "Epic Bait",
+        "LIGHT_BAIT" to "Legendary Bait",
+    )
+    private val MODERN_BAIT_NAME_TO_LEGACY_ID = LEGACY_BAIT_TO_MODERN_NAMES.entries.associate { (id, name) -> name to id }
+
     fun init() {
         EventBus.subscribe(ClientTickEvent::class, ::onClientTick)
         EventBus.subscribe(WorldChangedEvent::class, ::onWorldChanged)
@@ -37,10 +44,14 @@ object BaitUtils {
 
     /**
      * Get the item ID by the bait item name.
+     * Example: Dark Bait -> DARK_BAIT (legacy name)
+     * Example: Epic Bait -> DARK_BAIT (modern name)
      * Example: Spooky Bait -> SPOOKY_BAIT
      * Example: Obfuscated-1 SILVER -> OBFUSCATED_FISH_1_SILVER
      */
     fun getBaitItemId(baitName: String): String {
+        MODERN_BAIT_NAME_TO_LEGACY_ID[baitName]?.let { return it }
+
         if (baitName.startsWith("Obfuscated-")) {
             return baitName.replace("Obfuscated-", "OBFUSCATED_FISH_").replace(" ", "_").uppercase()
         }

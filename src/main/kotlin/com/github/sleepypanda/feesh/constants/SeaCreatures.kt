@@ -15,9 +15,13 @@ object SeaCreatureNames {
     const val RIDER_OF_THE_DEEP = "Rider of the Deep"
     const val CATFISH = "Catfish"
     const val SEA_LEECH = "Sea Leech"
-    const val GUARDIAN_DEFENDER = "Guardian Defender"
-    const val DEEP_SEA_PROTECTOR = "Deep Sea Protector"
+    const val GUARDIAN_DEFENDER = "Guardian Defender" // To delete after Fishing Outpost
+    const val DEEP_SEA_PROTECTOR = "Deep Sea Protector" // To delete after Fishing Outpost
     const val AGARIMOO = "Agarimoo"
+
+    // HUB
+    const val OUTPOST_PROTECTOR = "Outpost Protector"
+    const val HUB_GUARDIAN = "Hub Guardian"
 
     // WATER HOTSPOTS
     const val INKLING = "Inkling"
@@ -136,6 +140,10 @@ object SeaCreatureMessages {
     const val GUARDIAN_DEFENDER_MESSAGE = "You've discovered a Guardian Defender of the sea."
     const val DEEP_SEA_PROTECTOR_MESSAGE = "You have awoken the Deep Sea Protector, prepare for a battle!"
     const val AGARIMOO_MESSAGE = "Your Chumcap Bucket trembles, it's an Agarimoo."
+
+    // HUB
+    const val OUTPOST_PROTECTOR_MESSAGE = "You have awoken the Outpost Protector, prepare for a battle!"
+    const val HUB_GUARDIAN_MESSAGE = "You've discovered a Hub Guardian of the sea."
 
     // WATER HOTSPOTS
     const val INKLING_MESSAGE = "You get an inkling that you've caught... an Inkling!"
@@ -332,6 +340,22 @@ class SeaCreatures {
                 RARE.code,
                 SeaCreatureMessages.AGARIMOO_MESSAGE,
                 false,
+            ),
+
+            // HUB
+            SeaCreatureInfo(
+                SeaCreatureNames.OUTPOST_PROTECTOR,
+                EPIC.code,
+                SeaCreatureMessages.OUTPOST_PROTECTOR_MESSAGE,
+                false,
+                worlds = listOf(WorldUtils.HUB),
+            ),
+            SeaCreatureInfo(
+                SeaCreatureNames.HUB_GUARDIAN,
+                LEGENDARY.code,
+                SeaCreatureMessages.HUB_GUARDIAN_MESSAGE,
+                true,
+                worlds = listOf(WorldUtils.HUB),
             ),
 
             // WATER HOTSPOTS

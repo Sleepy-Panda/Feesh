@@ -1431,6 +1431,7 @@ class FishingProfitDrops {
                 itemId = "PET_ITEM_FISHING_SKILL_BOOST_UNCOMMON",
                 itemName = "Fishing Exp Boost (UNCOMMON)",
                 itemDisplayName = "${UNCOMMON}Fishing Exp Boost +30%",
+                itemAlternateNames = listOf("Uncommon Fishing Growth Boost"),
                 npcPrice = null,
                 categories = listOf(PET_ITEM_CATEGORY),
             ),
@@ -1438,6 +1439,7 @@ class FishingProfitDrops {
                 itemId = "PET_ITEM_FISHING_SKILL_BOOST_RARE",
                 itemName = "Fishing Exp Boost (RARE)",
                 itemDisplayName = "${RARE}Fishing Exp Boost +40%",
+                itemAlternateNames = listOf("Rare Fishing Growth Boost"),
                 npcPrice = null,
                 categories = listOf(PET_ITEM_CATEGORY),
             ),
@@ -1445,6 +1447,7 @@ class FishingProfitDrops {
                 itemId = "PET_ITEM_FISHING_SKILL_BOOST_EPIC",
                 itemName = "Fishing Exp Boost (EPIC)",
                 itemDisplayName = "${EPIC}Fishing Exp Boost +50%",
+                itemAlternateNames = listOf("Epic Fishing Growth Boost"),
                 npcPrice = null,
                 categories = listOf(PET_ITEM_CATEGORY),
             ),
@@ -1493,6 +1496,44 @@ class FishingProfitDrops {
                 itemName = "[Lvl 1] Flying Fish (LEGENDARY)",
                 itemDisplayName = "${GRAY}[Lvl 1] ${LEGENDARY}Flying Fish",
                 npcPrice = 250_000.0,
+            ),
+
+            // Hub
+            FishingProfitDropInfo(
+                itemId = "WALKER_SCUTE",
+                itemName = "Walker Scute",
+                itemDisplayName = "${COMMON}Walker Scute",
+                npcPrice = 1_000.0,
+            ),
+            FishingProfitDropInfo(
+                itemId = "SOGGY_SKULL",
+                itemName = "Soggy Skull",
+                itemDisplayName = "${UNCOMMON}Soggy Skull",
+                npcPrice = 2_500.0,
+            ),
+            FishingProfitDropInfo(
+                itemId = "LEECH_SUCKER",
+                itemName = "Leech Sucker",
+                itemDisplayName = "${RARE}Leech Sucker",
+                npcPrice = 5_000.0,
+            ),
+            FishingProfitDropInfo(
+                itemId = "ENDSTONE_ROSE",
+                itemName = "Wilted Rose",
+                itemDisplayName = "${EPIC}Wilted Rose",
+                npcPrice = 10_000.0,
+            ),
+            FishingProfitDropInfo(
+                itemId = "GLISTENING_SCALE",
+                itemName = "Glistening Scale",
+                itemDisplayName = "${LEGENDARY}Glistening Scale",
+                npcPrice = 25_000.0,
+            ),
+            FishingProfitDropInfo(
+                itemId = "HYDRA_HEART",
+                itemName = "Hydra Heart",
+                itemDisplayName = "${MYTHIC}Hydra Heart",
+                npcPrice = 50_000.0,
             ),
 
             // Bayou
@@ -1744,6 +1785,7 @@ class FishingProfitDrops {
                 itemId = "PET_ITEM_FORAGING_SKILL_BOOST_UNCOMMON",
                 itemName = "Foraging Exp Boost (UNCOMMON)", // From Ent
                 itemDisplayName = "${UNCOMMON}Foraging Exp Boost +30%",
+                itemAlternateNames = listOf("Uncommon Foraging Growth Boost"),
                 npcPrice = null,
                 categories = listOf(PET_ITEM_CATEGORY),
             ),
@@ -1751,6 +1793,7 @@ class FishingProfitDrops {
                 itemId = "PET_ITEM_FORAGING_SKILL_BOOST_EPIC",
                 itemName = "Foraging Exp Boost (EPIC)", // From Ent
                 itemDisplayName = "${EPIC}Foraging Exp Boost +50%",
+                itemAlternateNames = listOf("Epic Foraging Growth Boost"),
                 npcPrice = null,
                 categories = listOf(PET_ITEM_CATEGORY),
             ),
@@ -2002,6 +2045,7 @@ class FishingProfitDrops {
                 itemId = "PET_ITEM_COMBAT_SKILL_BOOST_EPIC", // From Pyroclastic Worm
                 itemName = "Combat Exp Boost (EPIC)",
                 itemDisplayName = "${EPIC}Combat Exp Boost +50%",
+                itemAlternateNames = listOf("Epic Combat Growth Boost"),
                 npcPrice = null,
                 categories = listOf(PET_ITEM_CATEGORY),
             ),
