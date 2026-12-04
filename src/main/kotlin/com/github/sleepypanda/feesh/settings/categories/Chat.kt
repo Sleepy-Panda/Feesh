@@ -53,6 +53,11 @@ object Chat : CategoryKt("Chat") {
         this.description = Translated("Also sends a PARTY chat message when selected sea creatures are cocooned by you.")
     }
 
+    var includeSeaCreatureNumberIntoCatchMessage by boolean(true) {
+        this.name = Translated("Include sea creature number")
+        this.description = Translated("${GRAY}Send the sea creature's ordinal number for the current session in the party chat message.")
+    }
+
     var shareRareSeaCreaturesAllChat by boolean(false) {
         this.name = Translated("Share rare sea creatures location to the ALL chat")
         this.description = Translated("""

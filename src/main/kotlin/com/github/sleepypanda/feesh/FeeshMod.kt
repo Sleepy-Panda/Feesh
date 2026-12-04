@@ -106,6 +106,7 @@ class FeeshMod : ClientModInitializer {
 
         // Shared
         RareDropCounter.init()
+        SeaCreatureCounter.init()
 
         // Alerts
         RareCatchAlert.init()

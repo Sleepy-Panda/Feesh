@@ -13,6 +13,7 @@ import com.github.sleepypanda.feesh.features.overlays.ArchfiendDiceProfitTracker
 import com.github.sleepypanda.feesh.features.overlays.FishingProfitTracker
 import com.github.sleepypanda.feesh.features.overlays.MagmaCoreFishingTracker
 import com.github.sleepypanda.feesh.features.shared.RareDropCounter
+import com.github.sleepypanda.feesh.features.shared.SeaCreatureCounter
 
 data class FeeshData(
     var isWelcomeMessageShown: Boolean = false,
@@ -31,5 +32,6 @@ data class FeeshData(
     val fishingProfit: FishingProfitTracker.FishingProfitData = FishingProfitTracker.FishingProfitData(),
     val magmaCoreFishing: MagmaCoreFishingTracker.MagmaCoreFishingData = MagmaCoreFishingTracker.MagmaCoreFishingData(),
     val rareDropNotifications: RareDropCounter.RareDropNotificationsData = RareDropCounter.RareDropNotificationsData(),
+    val seaCreatureNotifications: SeaCreatureCounter.SeaCreatureNotificationsData = SeaCreatureCounter.SeaCreatureNotificationsData(),
     val personalBest: PersonalBestData = PersonalBestData(),
 )

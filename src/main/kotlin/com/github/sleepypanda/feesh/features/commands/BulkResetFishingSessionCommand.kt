@@ -1,6 +1,7 @@
 package com.github.sleepypanda.feesh.features.commands
 
 import com.github.sleepypanda.feesh.features.shared.RareDropCounter
+import com.github.sleepypanda.feesh.features.shared.SeaCreatureCounter
 import com.github.sleepypanda.feesh.settings.categories.Overlays
 import com.github.sleepypanda.feesh.settings.models.BulkResettableTrackerTypes
 import com.github.sleepypanda.feesh.utils.ChatUtils
@@ -32,8 +33,9 @@ object BulkResetFishingSessionCommand {
         val selectedTrackers = Overlays.bulkResetTrackersList
         val trackersToReset = selectedTrackers.filter { hasData(it) }
         val hasDropNumbers = RareDropCounter.hasData()
-        
-        if (trackersToReset.isEmpty() && !hasDropNumbers) {
+        val hasSeaCreatureNumbers = SeaCreatureCounter.hasData()
+
+        if (trackersToReset.isEmpty() && !hasDropNumbers && !hasSeaCreatureNumbers) {
             ChatUtils.sendLocalChat("The fishing session has no data to reset.", true)
             return
         }
@@ -54,6 +56,7 @@ object BulkResetFishingSessionCommand {
         CommonUtils.runWithCatching("Failed to reset fishing session") {
             trackersToReset.forEach { resetTracker(it) }
             RareDropCounter.reset()
+            SeaCreatureCounter.reset()
             ChatUtils.sendLocalChat("The fishing session data was reset.", true)
         }
     }

@@ -64,7 +64,7 @@ object Alerts : CategoryKt("Alerts") {
     }
 
     private val seaCreatureAlertPlaceholders =
-        "${WHITE}{scName}${GRAY} - sea creature name, ${WHITE}{scRarityColor}${GRAY} - sea creature's rarity color; ${WHITE}{playerName}${GRAY} - player name (own or party member)."
+        "${WHITE}{scName}${GRAY} - sea creature name, ${WHITE}{scRarityColor}${GRAY} - sea creature's rarity color; ${WHITE}{playerName}${GRAY} - player name (own or party member); ${WHITE}{scNumber}${GRAY} - sea creature's ordinal number for the current session (${WHITE}?${GRAY} if unknown, not applicable for cocoon alerts)."
 
     val ownSeaCreatureAlertTemplates by obj(SeaCreatureAlertTemplateSettings(
         catchTitle = RareCatchAlert.DEFAULT_TITLE_OWN,

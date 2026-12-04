@@ -4,7 +4,7 @@ import com.github.sleepypanda.feesh.constants.SeaCreatureNames
 import com.github.sleepypanda.feesh.constants.SeaCreatures
 import com.github.sleepypanda.feesh.constants.SeaCreatures.SeaCreatureInfo
 import com.github.sleepypanda.feesh.events.EventBus
-import com.github.sleepypanda.feesh.events.models.OwnSeaCreatureCaughtEvent
+import com.github.sleepypanda.feesh.events.models.SeaCreatureCountedEvent
 import com.github.sleepypanda.feesh.events.models.SeaCreatureCocoonedByYouEvent
 import com.github.sleepypanda.feesh.events.models.PartyChatEvent
 import com.github.sleepypanda.feesh.utils.ChatUtils
@@ -18,46 +18,50 @@ import com.github.sleepypanda.feesh.utils.CommonUtils
 import com.github.sleepypanda.feesh.utils.PlayerUtils
 import com.github.sleepypanda.feesh.utils.WorldUtils
 import com.github.sleepypanda.feesh.utils.data.CustomSoundsManager
+import com.github.sleepypanda.feesh.utils.enums.ColorCodes.GRAY
 import com.github.sleepypanda.feesh.utils.enums.ColorCodes.RED
+import com.github.sleepypanda.feesh.utils.enums.ColorCodes.WHITE
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.BOLD
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.RESET
 
 object RareCatchAlert {
-    val DEFAULT_TITLE_OWN = "{scRarityColor}$BOLD{scName}$RESET"
+    val DEFAULT_TITLE_OWN = "{scRarityColor}$BOLD{scName}$RESET ${GRAY}#${WHITE}{scNumber}$RESET"
     val DEFAULT_SUBTITLE_OWN = ""
-    val DEFAULT_TITLE_OWN_DOUBLE_HOOK = "{scRarityColor}$BOLD{scName}$RESET $RED${BOLD}X2$RESET"
+    val DEFAULT_TITLE_OWN_DOUBLE_HOOK = "{scRarityColor}$BOLD{scName}$RESET $RED${BOLD}X2$RESET ${GRAY}#${WHITE}{scNumber}$RESET"
     val DEFAULT_SUBTITLE_OWN_DOUBLE_HOOK = ""
     val DEFAULT_TITLE_OWN_COCOON = "{scRarityColor}$BOLD{scName} ${RED}cocooned$RESET"
     val DEFAULT_SUBTITLE_OWN_COCOON = ""
-    val DEFAULT_TITLE_PARTY = "{scRarityColor}$BOLD{scName}$RESET"
+    val DEFAULT_TITLE_PARTY = "{scRarityColor}$BOLD{scName}$RESET ${GRAY}#${WHITE}{scNumber}$RESET"
     val DEFAULT_SUBTITLE_PARTY = "{playerName}$RESET"
-    val DEFAULT_TITLE_PARTY_DOUBLE_HOOK = "{scRarityColor}$BOLD{scName}$RESET $RED${BOLD}X2$RESET"
+    val DEFAULT_TITLE_PARTY_DOUBLE_HOOK = "{scRarityColor}$BOLD{scName}$RESET $RED${BOLD}X2$RESET ${GRAY}#${WHITE}{scNumber}$RESET"
     val DEFAULT_SUBTITLE_PARTY_DOUBLE_HOOK = "{playerName}$RESET"
     val DEFAULT_TITLE_PARTY_COCOON = "{scRarityColor}$BOLD{scName} ${RED}cocooned$RESET"
     val DEFAULT_SUBTITLE_PARTY_COCOON = "{playerName}$RESET"
     const val DEFAULT_DURATION_TICKS = 50 // 2.5 seconds
 
     // §9Party §8> §b[MVP§d+§b] DeadlyMetal§f: --> A YETI has spawned <--
+    // §9Party §8> §b[MVP§d+§b] DeadlyMetal§f: --> A YETI has spawned (#10) <--
     // §9Party §8> §b[MVP§d+§b] DeadlyMetal§f: --> A YETI was cocooned <--
     // §9Компания §8> §b[MVP] PivoTheSadFisher§f: --> A Deep Sea Orb has dropped <--
     // §9Party §8> §6[MVP§3++§6] vadim31§f: --> A THE LOCH EMPEROR has spawned <--
-    val FEESH_PCHAT_PATTERN = Regex("^--> (A|An) (?<uppercaseScName>(.*)) has spawned (.*)<--$")
-    val FEESH_PCHAT_DH_PATTERN = Regex("^--> DOUBLE HOOK! Two (?<uppercaseScName>(.*))s have spawned (.*)<--$")
+    val FEESH_PCHAT_PATTERN = Regex("^--> (A|An) (?<uppercaseScName>.*) has spawned(?: \\((?<metadata>[^)]*)\\))? *<--$")
+    val FEESH_PCHAT_DH_PATTERN = Regex("^--> DOUBLE HOOK! Two (?<uppercaseScName>.*)s have spawned(?: \\((?<metadata>[^)]*)\\))? *<--$")
     val FEESH_PCHAT_COCOON_PATTERN = Regex("^--> (A|An) (?<uppercaseScName>(.*)) was cocooned (.*)<--$")
     val SH_PCHAT_PATTERN = Regex("^(?<dh>(DOUBLE HOOK: )?)I caught (a|an) (?<scName>(.*))!$")
     val SH_COCOON_PCHAT_PATTERN = Regex("^My (?<scName>(.*)) has been cocooned!$")
+    private val SC_NUMBER_PATTERN = Regex("#(?<num>\\d+)") // #10
 
     fun init() {
-        EventBus.subscribe(OwnSeaCreatureCaughtEvent::class, ::onOwnSeaCreature)
+        EventBus.subscribe(SeaCreatureCountedEvent::class, ::onOwnSeaCreature)
         EventBus.subscribe(PartyChatEvent::class, ::onPartyChatSeaCreature)
         EventBus.subscribe(SeaCreatureCocoonedByYouEvent::class, ::onSeaCreatureCocooned)
     }
 
-    private fun onOwnSeaCreature(event: OwnSeaCreatureCaughtEvent) {
+    private fun onOwnSeaCreature(event: SeaCreatureCountedEvent) {
         if (!WorldUtils.isInSkyblock() || !Alerts.alertOnRareSeaCreatures) return
 
         CommonUtils.runWithCatching("Failed to show own sea creature caught alert") {
-            showCaughtAlert(event.seaCreatureName, event.isDoubleHook, isOwn = true) {
+            showCaughtAlert(event.seaCreatureName, event.isDoubleHook, isOwn = true, scNumber = event.count.toString()) {
                 PlayerUtils.getFormattedNameWithoutPrefix()
             }
         }
@@ -87,12 +91,14 @@ object RareCatchAlert {
     
             FEESH_PCHAT_PATTERN.matchEntire(message)?.let { match ->
                 val seaCreatureName = match.groups["uppercaseScName"]?.value ?: return
-                showCaughtAlert(seaCreatureName, false, isOwn = false) { playerName }
+                val scNumber = getScNumberFromMetadata(match)
+                showCaughtAlert(seaCreatureName, false, isOwn = false, scNumber = scNumber) { playerName }
                 return
             }
             FEESH_PCHAT_DH_PATTERN.matchEntire(message)?.let { match ->
                 val seaCreatureName = match.groups["uppercaseScName"]?.value ?: return
-                showCaughtAlert(seaCreatureName, true, isOwn = false) { playerName }
+                val scNumber = getScNumberFromMetadata(match)
+                showCaughtAlert(seaCreatureName, true, isOwn = false, scNumber = scNumber) { playerName }
                 return
             }
             FEESH_PCHAT_COCOON_PATTERN.matchEntire(message)?.let { match ->
@@ -121,18 +127,24 @@ object RareCatchAlert {
         return if (name == "The Sea Emperor") SeaCreatureNames.THE_LOCH_EMPEROR else name
     }
 
-    fun getCatchTitle(seaCreatureInfo: SeaCreatureInfo, isDoubleHook: Boolean, playerName: String, isOwn: Boolean): String {
-        val settings = if (isOwn) Alerts.ownSeaCreatureAlertTemplates else Alerts.partySeaCreatureAlertTemplates
-        val titleTemplate = if (isDoubleHook) settings.doubleHookTitleTemplate else settings.catchTitleTemplate
-        return buildStringFromTemplate(titleTemplate, seaCreatureInfo, playerName)
+    private fun getScNumberFromMetadata(match: MatchResult): String? {
+        val metadata = match.groups["metadata"]?.value ?: return null
+        return SC_NUMBER_PATTERN.find(metadata)?.groups?.get("num")?.value
     }
 
-    private fun showCaughtAlert(seaCreatureName: String, isDoubleHook: Boolean, isOwn: Boolean, getPlayerNameFunc: () -> String?) {
+    fun getCatchTitle(seaCreatureInfo: SeaCreatureInfo, isDoubleHook: Boolean, playerName: String, isOwn: Boolean, scNumber: String = "?"): String {
+        val settings = if (isOwn) Alerts.ownSeaCreatureAlertTemplates else Alerts.partySeaCreatureAlertTemplates
+        val titleTemplate = if (isDoubleHook) settings.doubleHookTitleTemplate else settings.catchTitleTemplate
+        return buildStringFromTemplate(titleTemplate, seaCreatureInfo, playerName, scNumber)
+    }
+
+    private fun showCaughtAlert(seaCreatureName: String, isDoubleHook: Boolean, isOwn: Boolean, scNumber: String? = null, getPlayerNameFunc: () -> String?) {
         val seaCreatureInfo = findEnabledSeaCreature(seaCreatureName) ?: return
         val playerName = getPlayerNameFunc() ?: return
         val settings = if (isOwn) Alerts.ownSeaCreatureAlertTemplates else Alerts.partySeaCreatureAlertTemplates
 
         val subtitleTemplate = if (isDoubleHook) settings.doubleHookSubtitleTemplate else settings.catchSubtitleTemplate
+        val scNumberStr = scNumber ?: "?" // Can be not reported by the party member in pchat message
 
         val soundFileName = CustomSoundsManager.getCatchSoundData(seaCreatureInfo.name)?.source
         val sound = when (General.soundMode) {
@@ -147,8 +159,8 @@ object RareCatchAlert {
 
         AlertUtils.alert(
             title = AlertUtils.TitleConfig(
-                title = getCatchTitle(seaCreatureInfo, isDoubleHook, playerName, isOwn),
-                subtitle = buildStringFromTemplate(subtitleTemplate, seaCreatureInfo, playerName),
+                title = getCatchTitle(seaCreatureInfo, isDoubleHook, playerName, isOwn, scNumberStr),
+                subtitle = buildStringFromTemplate(subtitleTemplate, seaCreatureInfo, playerName, scNumberStr),
                 stay = Alerts.seaCreatureAlertDurationTicks,
             ),
             sound = sound,
@@ -198,11 +210,13 @@ object RareCatchAlert {
         templateLines: Array<out String>,
         seaCreatureInfo: SeaCreatureInfo,
         playerName: String,
+        scNumber: String = "?", // Can be not reported by the party member in pchat message. Not applicable for cocoon alerts.
     ): String {
         val template = templateLines.firstOrNull() ?: ""
         return template
             .replace("{playerName}", playerName)
             .replace("{scName}", seaCreatureInfo.name)
             .replace("{scRarityColor}", seaCreatureInfo.rarityColorCode)
+            .replace("{scNumber}", scNumber)
     }
 }
