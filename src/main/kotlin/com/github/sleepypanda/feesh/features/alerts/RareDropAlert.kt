@@ -23,7 +23,7 @@ import com.github.sleepypanda.feesh.utils.ChatUtils.removeFormatting
 
 object RareDropAlert {
     val DEFAULT_TITLE_OWN = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber}$RESET"
-    val DEFAULT_SUBTITLE_OWN = "${GREEN}+${GOLD}${BOLD}{price} ${GOLD}coins$RESET"
+    val DEFAULT_SUBTITLE_OWN = "${GREEN}+ ${GOLD}{price} ${WHITE}coins$RESET"
     val DEFAULT_TITLE_PARTY = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber}$RESET"
     val DEFAULT_SUBTITLE_PARTY = "{playerName}$RESET"
     const val DEFAULT_DURATION_TICKS = 80 // 4 seconds
