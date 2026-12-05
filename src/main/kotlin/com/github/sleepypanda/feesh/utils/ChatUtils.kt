@@ -76,7 +76,7 @@ object ChatUtils {
     }
    
     private fun addLocalChatMessage(message: Component) {
-        FeeshMod.mc.addClientChatMessageCompat(message)
+        FeeshMod.mc.gui.hud.getChat().addClientSystemMessage(message)
     }
 
     /**
@@ -211,33 +211,27 @@ object ChatUtils {
 
     private fun getColorChar(color: TextColor): Char? {
         val formatting = colorToChar[color] ?: return null
-        //#if MC >= 26.2
-        //$$ return legacyFormattingChars[formatting]
-        //#else
-        return formatting.char
-        //#endif
+        return legacyFormattingChars[formatting]
     }
 
-    //#if MC >= 26.2
-    //$$ private val legacyFormattingChars = mapOf(
-    //$$     ChatFormatting.BLACK to '0',
-    //$$     ChatFormatting.DARK_BLUE to '1',
-    //$$     ChatFormatting.DARK_GREEN to '2',
-    //$$     ChatFormatting.DARK_AQUA to '3',
-    //$$     ChatFormatting.DARK_RED to '4',
-    //$$     ChatFormatting.DARK_PURPLE to '5',
-    //$$     ChatFormatting.GOLD to '6',
-    //$$     ChatFormatting.GRAY to '7',
-    //$$     ChatFormatting.DARK_GRAY to '8',
-    //$$     ChatFormatting.BLUE to '9',
-    //$$     ChatFormatting.GREEN to 'a',
-    //$$     ChatFormatting.AQUA to 'b',
-    //$$     ChatFormatting.RED to 'c',
-    //$$     ChatFormatting.LIGHT_PURPLE to 'd',
-    //$$     ChatFormatting.YELLOW to 'e',
-    //$$     ChatFormatting.WHITE to 'f',
-    //$$ )
-    //#endif
+    private val legacyFormattingChars = mapOf(
+        ChatFormatting.BLACK to '0',
+        ChatFormatting.DARK_BLUE to '1',
+        ChatFormatting.DARK_GREEN to '2',
+        ChatFormatting.DARK_AQUA to '3',
+        ChatFormatting.DARK_RED to '4',
+        ChatFormatting.DARK_PURPLE to '5',
+        ChatFormatting.GOLD to '6',
+        ChatFormatting.GRAY to '7',
+        ChatFormatting.DARK_GRAY to '8',
+        ChatFormatting.BLUE to '9',
+        ChatFormatting.GREEN to 'a',
+        ChatFormatting.AQUA to 'b',
+        ChatFormatting.RED to 'c',
+        ChatFormatting.LIGHT_PURPLE to 'd',
+        ChatFormatting.YELLOW to 'e',
+        ChatFormatting.WHITE to 'f',
+    )
 
     private val colorToChar: Map<TextColor, ChatFormatting> = ChatFormatting.entries.mapNotNull { format ->
         TextColor.fromLegacyFormat(format)?.let { it to format }

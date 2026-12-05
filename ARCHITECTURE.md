@@ -6,7 +6,6 @@ Feesh is a client-only Fabric mod for Minecraft. It is built with Gradle, using 
 
 The project supports multiple Minecraft versions through a multi-module Gradle setup:
 
-- `26.1-fabric`
 - `26.2-fabric`
 - `26.3-fabric`
 

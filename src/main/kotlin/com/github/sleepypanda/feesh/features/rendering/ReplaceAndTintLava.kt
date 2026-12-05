@@ -54,11 +54,7 @@ object ReplaceAndTintLava {
                 isReplacementAppliedInWorld = false
                 return@schedule
             }
-            //#if MC >= 26.2
-            //$$ FeeshMod.mc.levelExtractor.allChanged()
-            //#else
-            FeeshMod.mc.levelRenderer.allChanged()
-            //#endif
+            FeeshMod.mc.levelExtractor.allChanged()
         }
     }
 
