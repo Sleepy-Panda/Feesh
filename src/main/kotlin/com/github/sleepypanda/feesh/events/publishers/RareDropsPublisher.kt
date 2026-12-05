@@ -13,11 +13,10 @@ import com.github.sleepypanda.feesh.utils.CommonUtils
 object RareDropsPublisher {
     // §6§lRARE DROP! §dRadioactive Vial §b(§b+178 Magic Find§b)
     // §6§lRARE DROP! §fBaby Yeti Pet §b(§b+193 Magic Find§b)
-    val RARE_DROP_PATTERN = Regex("^§6§lRARE DROP! (?<item>.+?)( §b\\(§b\\+(?<mf>\\d+). Magic Find§b\\))?$")
-
     // §6§lRARE DROP! §fEnchanted Book (Caster VI§f) §b(§b+162 Magic Find§b)
     // §6§lRARE DROP! §fEnchanted Book (§d§lFlash 1§f) §b(§b+162 Magic Find§b)
-    val RARE_DROP_BOOK_PATTERN = Regex("^§6§lRARE DROP! §fEnchanted Book \\((?<bookName>.+?)§f\\)( §b\\(§b\\+(?<mf>\\d+). Magic Find§b\\))?$")
+    val RARE_DROP_PATTERN = Regex("^§6§lRARE DROP! (?<item>.+?)( §b\\(§b\\+(?<mf>\\d+). Magic Find§b\\))?$")
+
 
     // §6§lPET DROP! §6Baby Yeti
     val PET_DROP_PATTERN = Regex("^§6§lPET DROP! (?<pet>.+)$")
@@ -81,33 +80,33 @@ object RareDropsPublisher {
             }
 
             if (event.unformattedText.startsWith("RARE DROP!")) {
-                val rareDropBookMatch = RARE_DROP_BOOK_PATTERN.matchEntire(event.formattedText)
-                if (rareDropBookMatch != null) {
-                    val item = rareDropBookMatch.groups["bookName"]?.value ?: return@onChat
-                    val magicFind = rareDropBookMatch.groups["mf"]?.value?.removeFormatting()?.toIntOrNull()
-                    EventBus.publish(RareDropEvent(item.removeFormatting(), item, magicFind))
-                    return@onChat
-                }
-                
                 val rareDropMatch = RARE_DROP_PATTERN.matchEntire(event.formattedText)
                 if (rareDropMatch != null) {
-                    val item = rareDropMatch.groups["item"]?.value ?: return@onChat
+                    val itemNameFormatted = rareDropMatch.groups["item"]?.value ?: return@onChat
+                    val itemNameUnformatted = itemNameFormatted.removeFormatting()
                     val magicFind = rareDropMatch.groups["mf"]?.value?.removeFormatting()?.toIntOrNull()
 
+                    if (itemNameUnformatted.startsWith("Enchanted Book")) {
+                        val bookDisplayName = itemNameFormatted.substringAfter("(").substringBeforeLast(")")
+                        EventBus.publish(RareDropEvent(bookDisplayName.removeFormatting(), bookDisplayName, magicFind))
+                        return@onChat
+                    }
+
                     // New Pet Drop format: §6§lRARE DROP! §dFlying Fish Pet §b(§b+183✯ Magic Find§b)
-                    if (item.removeFormatting().endsWith(" Pet")) {
-                        val petDisplayName = item.removeSuffix(" Pet")
+                    if (itemNameUnformatted.endsWith(" Pet")) {
+                        val petDisplayName = itemNameFormatted.removeSuffix(" Pet")
                         val rarityStr = CommonUtils.getRarityDescription(petDisplayName.substring(0, 2))
                         val petName = "${petDisplayName.removeFormatting()} ($rarityStr)"
                         EventBus.publish(RareDropEvent(petName, petDisplayName, magicFind))
                         return@onChat
                     }
 
-                    EventBus.publish(RareDropEvent(item.removeFormatting(), item, magicFind))
+                    EventBus.publish(RareDropEvent(itemNameUnformatted, itemNameFormatted, magicFind))
                     return@onChat
                 }
             }
 
+            // Will be not needed after Pet Luck rework
             val petDropMatch = PET_DROP_PATTERN.matchEntire(event.formattedText)
             if (petDropMatch != null) {
                 val petDisplayName = petDropMatch.groups["pet"]?.value ?: return@onChat
