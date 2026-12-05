@@ -16,8 +16,8 @@
 
 ## Other
 
-- Updated Gradle to the latest version (9.9.2).
-- Replaced Deftu (DGT) in gradle build flow.
+- Removed support of 26.1.
+- Refactored Gradle build flow, and updated Gradle to the latest version (9.9.2).
 - Replaced a couple of Regex usages with more lightweight checks.
 
 # 1.18.3
