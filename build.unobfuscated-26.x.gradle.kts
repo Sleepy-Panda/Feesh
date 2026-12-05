@@ -56,16 +56,6 @@ dependencies {
     add("implementation", "net.fabricmc:fabric-language-kotlin:${property("fabriclanguagekotlin.version")}")
 
     when (mcProject) {
-        "26.1-fabric" -> {
-            includeDependency(
-                "com.teamresourceful.resourcefulconfig:resourcefulconfig-fabric-26.1:${property("resourcefulconfig.version.26.1")}",
-                "implementation",
-            )
-            includeDependency(
-                "com.teamresourceful.resourcefulconfigkt:resourcefulconfigkt-26.1-rc-1:${property("resourcefulconfig-kt.version.26.1-rc-1")}",
-                "implementation",
-            )
-        }
         "26.2-fabric" -> {
             includeDependency(
                 "com.teamresourceful.resourcefulconfig:resourcefulconfig-fabric-26.2:${property("resourcefulconfig.version.26.2")}",
