@@ -1,5 +1,7 @@
 # 1.19.0
 
+Released on: 2026-12-06
+
 ## Features
 
 - Added new sea creatures and drops for upcoming Fishing Outpost update.
