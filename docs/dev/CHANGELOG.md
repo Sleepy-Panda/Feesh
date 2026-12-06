@@ -1,4 +1,14 @@
+# 1.20.0
+
+Released on: ???
+
+## Features
+
+## Bugfixes
+
 # 1.19.0
+
+Released on: 2026-12-06
 
 ## Features
 
@@ -23,6 +33,8 @@
 - Replaced a couple of Regex usages with more lightweight checks.
 
 # 1.18.3
+
+Released on: 2026-11-24
 
 ## Bugfixes
 
