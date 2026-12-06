@@ -9,8 +9,6 @@ preprocess {
     // so only comment preprocessing is needed, no name remapping between versions.
     val fabric_26_3 = createNode("26.3-fabric", 26_03_00, null)
     val fabric_26_2 = createNode("26.2-fabric", 26_02_00, null)
-    val fabric_26_1 = createNode("26.1-fabric", 26_01_00, null)
 
     fabric_26_3.link(fabric_26_2)
-    fabric_26_2.link(fabric_26_1)
 }
