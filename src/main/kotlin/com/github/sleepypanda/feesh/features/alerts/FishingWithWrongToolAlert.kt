@@ -14,11 +14,10 @@ import com.github.sleepypanda.feesh.events.EventBus
 import com.github.sleepypanda.feesh.events.models.ClientTickEvent
 import com.github.sleepypanda.feesh.events.models.WorldChangedEvent
 import java.util.Date
-import net.minecraft.world.item.ItemStack
 
 object FishingWithWrongToolAlert {
     private var tickCounter = 0
-    private var trackedHookId: Int? = null
+    private var submergedHookId: Int? = null
     private var submergedSince: Date? = null
     private var hasAlertedForCurrentCast = false
 
@@ -32,12 +31,6 @@ object FishingWithWrongToolAlert {
 
     private fun onWorldChanged(@Suppress("UNUSED_PARAMETER") event: WorldChangedEvent) {
         reset()
-    }
-
-    private fun reset() {
-        trackedHookId = null
-        submergedSince = null
-        hasAlertedForCurrentCast = false
     }
 
     private fun onClientTick(@Suppress("UNUSED_PARAMETER") event: ClientTickEvent) {
@@ -55,7 +48,7 @@ object FishingWithWrongToolAlert {
 
         CommonUtils.runWithCatching("Failed to check and alert on fishing with a wrong tool") {
             val player = FeeshMod.mc.player ?: return
-            val wrongToolName = getNonFishingToolName(player.mainHandItem) ?: run {
+            val wrongToolName = ItemUtils.isFishingRodLikeItem(player.mainHandItem) ?: run {
                 reset()
                 return
             }
@@ -65,8 +58,8 @@ object FishingWithWrongToolAlert {
                 return
             }
 
-            if (trackedHookId != fishingHook.id) {
-                trackedHookId = fishingHook.id
+            if (submergedHookId != fishingHook.id) { // New alert on recast
+                submergedHookId = fishingHook.id
                 submergedSince = null
                 hasAlertedForCurrentCast = false
             }
@@ -76,9 +69,13 @@ object FishingWithWrongToolAlert {
                 return
             }
 
-            val since = submergedSince ?: Date().also { submergedSince = it }
             if (hasAlertedForCurrentCast) return
-            if (Date().time - since.time < SUBMERGED_THRESHOLD_MS) return
+
+            if (submergedSince == null) {
+                submergedSince = Date()
+                return
+            }
+            if (Date().time - submergedSince!!.time < SUBMERGED_THRESHOLD_MS) return
 
             hasAlertedForCurrentCast = true
 
@@ -86,15 +83,13 @@ object FishingWithWrongToolAlert {
                 title = AlertUtils.TitleConfig("${RED}Wrong fishing tool!"),
                 sound = AlertUtils.SoundConfig.McSound(),
             )
-            ChatUtils.sendLocalChat("${RED}You tried to fish with a ${wrongToolName}!")
+            ChatUtils.sendLocalChat("${RED}You tried to fish with a ${wrongToolName}!", true)
         }
     }
 
-    /**
-     * Returns the display name of the held tool if it looks like a fishing rod but cannot be used for fishing (e.g. Grappling Hook), or null otherwise.
-     */
-    private fun getNonFishingToolName(heldItem: ItemStack): String? {
-        if (ItemUtils.isGrapplingHook(heldItem)) return "Grappling Hook"
-        return null
+    private fun reset() {
+        submergedHookId = null
+        submergedSince = null
+        hasAlertedForCurrentCast = false
     }
 }

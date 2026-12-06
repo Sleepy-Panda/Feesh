@@ -86,6 +86,7 @@ Required Java version is 25+.
 - **Trophy Frog discovered alert** — Alerts when a new Trophy Frog is discovered.
 - **Trophy Fish discovered alert** — Alerts when a new Trophy Fish is discovered.
 - **Alert when out of air** — Alerts when you are almost out of air (Moonglade Marsh, Torrhus Canyon).
+- **Alert when trying to fish with a rod-like tool** — Alerts when trying to fish with a Grappling Hook, Zombie Commander Whip.
 
 ### Chat
 

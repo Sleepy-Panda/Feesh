@@ -531,8 +531,8 @@ object Alerts : CategoryKt("Alerts") {
     }
 
     var alertOnFishingWithWrongTool by boolean(false) {
-        this.name = Translated("Alert when trying to fish with a Grappling Hook")
-        this.description = Translated("Shows a title and plays a sound when you cast a rod-like tool into a fluid for a few seconds.")
+        this.name = Translated("Alert when trying to fish with a rod-like tool")
+        this.description = Translated("Shows a title and plays a sound when you cast a rod-like tool (Grappling Hook, Zombie Commander Whip) into a fluid for a few seconds. For those who have items looking like a vanilla rod because of resource pack.")
         this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
     }
 }
