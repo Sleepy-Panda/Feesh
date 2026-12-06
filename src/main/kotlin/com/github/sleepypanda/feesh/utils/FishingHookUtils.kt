@@ -201,7 +201,7 @@ object FishingHookUtils {
     /**
      * Entity.isInWater/isInLava can be false when the bobber sits in/on waterlogged plants (seagrass, kelp, etc.)
      */
-    private fun isFishingHookInFluid(fishingHook: FishingHook): Boolean {
+    fun isFishingHookInFluid(fishingHook: FishingHook): Boolean {
         if (fishingHook.isInWater || fishingHook.isInLava) return true
 
         val level = fishingHook.level()

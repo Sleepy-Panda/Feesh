@@ -132,6 +132,7 @@ class FeeshMod : ClientModInitializer {
         TrophyFrogDiscoveredAlert.init()
         TrophyFishDiscoveredAlert.init()
         DayNightStartedAlert.init()
+        FishingWithWrongToolAlert.init()
 
         // Chat
         RareCatchMessage.init()

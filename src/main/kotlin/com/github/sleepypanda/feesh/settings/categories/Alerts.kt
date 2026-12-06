@@ -529,6 +529,12 @@ object Alerts : CategoryKt("Alerts") {
         this.name = Translated("Alert when a Worm the Fish is caught")
         this.description = Translated("Shows a title and plays a sound when a Worm the Fish is detected in the world (Dirt Rod fishing).")
     }
+
+    var alertOnFishingWithWrongTool by boolean(false) {
+        this.name = Translated("Alert when trying to fish with a Grappling Hook")
+        this.description = Translated("Shows a title and plays a sound when you cast a rod-like tool into a fluid for a few seconds.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
+    }
 }
 
 // Shows as a separate modal window with all those settings

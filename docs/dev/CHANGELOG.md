@@ -7,6 +7,7 @@
 - Added settings to customize rare drop alert titles/subtitles (own/party).
 - Adjusted text shown for the default title/subtitle (e.g. hidden own IGN for own catch/drops).
 - **For settings above, you may need to adjust the templates to hide excessive information that you don't want!** Some old settings toggles were dropped in favor of using templates.
+- Added an alert when trying to fish with a wrong rod-like tool (Grappling Hook) [disabled by default]
 
 ## Bugfixes
 

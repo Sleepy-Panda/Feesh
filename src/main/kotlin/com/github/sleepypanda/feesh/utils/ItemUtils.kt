@@ -130,6 +130,16 @@ object ItemUtils {
         return loreLines.any { it.contains("FISHING ROD", ignoreCase = true) || it.contains("FISHING WEAPON", ignoreCase = true) }
     }
 
+    fun isGrapplingHook(item: ItemStack?): Boolean {
+        if (item == null || item.isEmpty) return false
+        if (item.item == null || item.item !is FishingRodItem) return false
+
+        val itemId = getCustomData(item)?.let { getCustomDataId(it) }
+        if (itemId == "GRAPPLING_HOOK") return true
+
+        return item.hoverName.getUnformattedString().contains("Grappling Hook")
+    }
+
     private val PET_NAME_TO_ID = mapOf(
         "T-Rex" to "TYRANNOSAURUS",
     )
