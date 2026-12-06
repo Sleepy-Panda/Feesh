@@ -529,6 +529,12 @@ object Alerts : CategoryKt("Alerts") {
         this.name = Translated("Alert when a Worm the Fish is caught")
         this.description = Translated("Shows a title and plays a sound when a Worm the Fish is detected in the world (Dirt Rod fishing).")
     }
+
+    var alertOnFishingWithWrongTool by boolean(false) {
+        this.name = Translated("Alert when trying to fish with a rod-like tool")
+        this.description = Translated("Shows a title and plays a sound when you cast a rod-like tool (Grappling Hook, Zombie Commander Whip) into a fluid for a few seconds. For those who have items looking like a vanilla rod because of resource pack.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
+    }
 }
 
 // Shows as a separate modal window with all those settings

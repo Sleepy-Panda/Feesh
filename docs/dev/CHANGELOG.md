@@ -7,12 +7,14 @@
 - Added settings to customize rare drop alert titles/subtitles (own/party).
 - Adjusted text shown for the default title/subtitle (e.g. hidden own IGN for own catch/drops).
 - **For settings above, you may need to adjust the templates to hide excessive information that you don't want!** Some old settings toggles were dropped in favor of using templates.
+- Added an alert when trying to fish with a rod-like tool (Grappling Hook, Zombie Commander Whip).
+  - [disabled by default] might be useful for those who have items looking like a vanilla rod because of resource pack.
 
 ## Bugfixes
 
 - Fixed setting toggle not being respected for Personal cap alert.
 - (hopefully) Fixed Dye-related features not working for lootshared Dyes, because of them having new message.
-- (hopefully) Fixed parsing of player name shown in the alerts when conflicting with "New SB Level Colours" from NopoMod.
+- (hopefully) Fixed parsing of own player name shown in the alerts when conflicting with "New SB Level Colours" from NopoMod.
 
 ## Other
 
