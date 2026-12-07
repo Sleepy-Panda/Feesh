@@ -6,6 +6,8 @@ Released on: ???
 
 ## Bugfixes
 
+- Fixed Dyes being counted in the profit tracker when clicking them in Vincent menu.
+
 # 1.19.0
 
 Released on: 2026-12-06
