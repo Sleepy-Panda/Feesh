@@ -2,6 +2,7 @@ package com.github.sleepypanda.feesh.constants
 
 import com.github.sleepypanda.feesh.constants.TrophyFish.*
 import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
+import com.github.sleepypanda.feesh.utils.enums.Rarity.*
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.*
 
 data class SalvageableItemInfo(

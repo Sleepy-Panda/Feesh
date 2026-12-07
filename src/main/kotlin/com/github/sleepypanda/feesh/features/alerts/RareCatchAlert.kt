@@ -204,5 +204,6 @@ object RareCatchAlert {
             .replace("{playerName}", playerName)
             .replace("{scName}", seaCreatureInfo.name)
             .replace("{scRarityColor}", seaCreatureInfo.rarityColorCode)
+            .replace("{scRarityName}", seaCreatureInfo.scRarityName)
     }
 }

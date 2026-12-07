@@ -16,6 +16,7 @@ import com.github.sleepypanda.feesh.utils.gui.FeeshGui
 import com.github.sleepypanda.feesh.utils.gui.LineInfo
 import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.*
+import com.github.sleepypanda.feesh.utils.enums.Rarity.*
 import net.minecraft.world.entity.projectile.FishingHook
 import net.minecraft.client.Minecraft
 import net.minecraft.world.phys.Vec3
