@@ -8,22 +8,20 @@ import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.*
 
 object SeaCreatureNames {
     // WATER
-    const val WATER_HYDRA = "Water Hydra"
     const val CARROT_KING = "Carrot King"
     const val SQUID = "Squid"
-    const val SEA_WALKER = "Sea Walker"
     const val SEA_WITCH = "Sea Witch"
-    const val SEA_ARCHER = "Sea Archer"
     const val RIDER_OF_THE_DEEP = "Rider of the Deep"
     const val CATFISH = "Catfish"
-    const val SEA_LEECH = "Sea Leech"
-    const val GUARDIAN_DEFENDER = "Guardian Defender" // To delete after Fishing Outpost
-    const val DEEP_SEA_PROTECTOR = "Deep Sea Protector" // To delete after Fishing Outpost
     const val AGARIMOO = "Agarimoo"
 
     // HUB
+    const val SEA_WALKER = "Sea Walker"
+    const val SEA_ARCHER = "Sea Archer"
+    const val SEA_LEECH = "Sea Leech"
     const val OUTPOST_PROTECTOR = "Outpost Protector"
     const val HUB_GUARDIAN = "Hub Guardian"
+    const val WATER_HYDRA = "Water Hydra"
 
     // WATER HOTSPOTS
     const val INKLING = "Inkling"
@@ -139,8 +137,6 @@ object SeaCreatureMessages {
     const val RIDER_OF_THE_DEEP_MESSAGE = "The Rider of the Deep has emerged."
     const val CATFISH_MESSAGE = "Huh? A Catfish!"
     const val SEA_LEECH_MESSAGE = "Gross! A Sea Leech!"
-    const val GUARDIAN_DEFENDER_MESSAGE = "You've discovered a Guardian Defender of the sea."
-    const val DEEP_SEA_PROTECTOR_MESSAGE = "You have awoken the Deep Sea Protector, prepare for a battle!"
     const val AGARIMOO_MESSAGE = "Your Chumcap Bucket trembles, it's an Agarimoo."
 
     // HUB
@@ -272,13 +268,6 @@ class SeaCreatures {
         val allSeaCreatures = listOf(
             // WATER
             SeaCreatureInfo(
-                SeaCreatureNames.WATER_HYDRA,
-                LEGENDARY.rarityColorCode,
-                SeaCreatureMessages.WATER_HYDRA_MESSAGE,
-                true,
-                hasSpawnImmunity = true,
-            ),
-            SeaCreatureInfo(
                 SeaCreatureNames.CARROT_KING,
                 RARE.rarityColorCode,
                 SeaCreatureMessages.CARROT_KING_MESSAGE,
@@ -291,21 +280,9 @@ class SeaCreatures {
                 false,
             ),
             SeaCreatureInfo(
-                SeaCreatureNames.SEA_WALKER,
-                COMMON.rarityColorCode,
-                SeaCreatureMessages.SEA_WALKER_MESSAGE,
-                false,
-            ),
-            SeaCreatureInfo(
                 SeaCreatureNames.SEA_WITCH,
                 UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.SEA_WITCH_MESSAGE,
-                false,
-            ),
-            SeaCreatureInfo(
-                SeaCreatureNames.SEA_ARCHER,
-                UNCOMMON.rarityColorCode,
-                SeaCreatureMessages.SEA_ARCHER_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
@@ -321,24 +298,6 @@ class SeaCreatures {
                 false,
             ),
             SeaCreatureInfo(
-                SeaCreatureNames.SEA_LEECH,
-                RARE.rarityColorCode,
-                SeaCreatureMessages.SEA_LEECH_MESSAGE,
-                false,
-            ),
-            SeaCreatureInfo(
-                SeaCreatureNames.GUARDIAN_DEFENDER,
-                EPIC.rarityColorCode,
-                SeaCreatureMessages.GUARDIAN_DEFENDER_MESSAGE,
-                false,
-            ),
-            SeaCreatureInfo(
-                SeaCreatureNames.DEEP_SEA_PROTECTOR,
-                EPIC.rarityColorCode,
-                SeaCreatureMessages.DEEP_SEA_PROTECTOR_MESSAGE,
-                false,
-            ),
-            SeaCreatureInfo(
                 SeaCreatureNames.AGARIMOO,
                 RARE.rarityColorCode,
                 SeaCreatureMessages.AGARIMOO_MESSAGE,
@@ -346,6 +305,27 @@ class SeaCreatures {
             ),
 
             // HUB
+            SeaCreatureInfo(
+                SeaCreatureNames.SEA_WALKER,
+                COMMON.rarityColorCode,
+                SeaCreatureMessages.SEA_WALKER_MESSAGE,
+                false,
+                worlds = listOf(WorldUtils.HUB),
+            ),
+            SeaCreatureInfo(
+                SeaCreatureNames.SEA_ARCHER,
+                UNCOMMON.rarityColorCode,
+                SeaCreatureMessages.SEA_ARCHER_MESSAGE,
+                false,
+                worlds = listOf(WorldUtils.HUB),
+            ),
+            SeaCreatureInfo(
+                SeaCreatureNames.SEA_LEECH,
+                RARE.rarityColorCode,
+                SeaCreatureMessages.SEA_LEECH_MESSAGE,
+                false,
+                worlds = listOf(WorldUtils.HUB),
+            ),
             SeaCreatureInfo(
                 SeaCreatureNames.OUTPOST_PROTECTOR,
                 EPIC.rarityColorCode,
@@ -357,6 +337,13 @@ class SeaCreatures {
                 SeaCreatureNames.HUB_GUARDIAN,
                 LEGENDARY.rarityColorCode,
                 SeaCreatureMessages.HUB_GUARDIAN_MESSAGE,
+                true,
+                worlds = listOf(WorldUtils.HUB),
+            ),
+            SeaCreatureInfo(
+                SeaCreatureNames.WATER_HYDRA,
+                MYTHIC.rarityColorCode,
+                SeaCreatureMessages.WATER_HYDRA_MESSAGE,
                 true,
                 worlds = listOf(WorldUtils.HUB),
             ),
@@ -780,7 +767,6 @@ class SeaCreatures {
                 SeaCreatureMessages.ALLIGATOR_MESSAGE,
                 true,
                 worlds = listOf(WorldUtils.BACKWATER_BAYOU),
-                hasSpawnImmunity = true,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.TITANOBOA,

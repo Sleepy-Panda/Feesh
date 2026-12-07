@@ -36,13 +36,15 @@ enum class RareDropTypes(val displayName: String) {
     ISOPOD_HUSK("Isopod Husk"),
 
     BABY_YETI_COMMON("Baby Yeti (Common)"),
-    MEGALODON_LEGENDARY("Megalodon (Legendary)"),
-    MEGALODON_EPIC("Megalodon (Epic)"),
-    FLYING_FISH_LEGENDARY("Flying Fish (Legendary)"),
-    SQUID_LEGENDARY("Squid (Legendary)"),
-    SQUID_EPIC("Squid (Epic)"),
-    SQUID_RARE("Squid (Rare)"),
-    SQUID_UNCOMMON("Squid (Uncommon)"),
+    MEGALODON_COMMON("Megalodon (Common)"),
+    //MEGALODON_LEGENDARY("Megalodon (Legendary)"),
+    //MEGALODON_EPIC("Megalodon (Epic)"),
+    FLYING_FISH_COMMON("Flying Fish (Common)"),
+    //FLYING_FISH_LEGENDARY("Flying Fish (Legendary)"),
+    //SQUID_LEGENDARY("Squid (Legendary)"),
+    //SQUID_EPIC("Squid (Epic)"),
+    //SQUID_RARE("Squid (Rare)"),
+    //SQUID_UNCOMMON("Squid (Uncommon)"),
     SQUID_COMMON("Squid (Common)"),
 
     PHOENIX("Phoenix"),
@@ -284,69 +286,85 @@ class RareDrops {
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_GOOFY_LAUGH
             ),
+            //RareDropInfo(
+            //    id = "FLYING_FISH;4",
+            //    itemName = RareDropTypes.FLYING_FISH_LEGENDARY.displayName,
+            //    rarityColorCode = LEGENDARY.rarityColorCode,
+            //    npcPrice = 250_000,
+            //    isExtremelyRare = false,
+            //    defaultSoundFileName = Sounds.FEESH_WOW
+            //),
+            //RareDropInfo(
+            //    id = "MEGALODON;4",
+            //    itemName = RareDropTypes.MEGALODON_LEGENDARY.displayName,
+            //    rarityColorCode = LEGENDARY.rarityColorCode,
+            //    npcPrice = 2_500_000,
+            //    isExtremelyRare = false,
+            //    defaultSoundFileName = Sounds.FEESH_WOW
+            //),
             RareDropInfo(
-                id = "FLYING_FISH;4",
-                itemName = RareDropTypes.FLYING_FISH_LEGENDARY.displayName,
-                rarityColorCode = LEGENDARY.rarityColorCode,
-                npcPrice = 250_000,
+                id = "FLYING_FISH;0",
+                itemName = RareDropTypes.FLYING_FISH_COMMON.displayName,
+                rarityColorCode = COMMON.rarityColorCode,
+                npcPrice = 1_000, // ???
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_WOW
             ),
             RareDropInfo(
-                id = "MEGALODON;4",
-                itemName = RareDropTypes.MEGALODON_LEGENDARY.displayName,
-                rarityColorCode = LEGENDARY.rarityColorCode,
-                npcPrice = 2_500_000,
+                id = "MEGALODON;0",
+                itemName = RareDropTypes.MEGALODON_COMMON.displayName,
+                rarityColorCode = COMMON.rarityColorCode,
+                npcPrice = 500_000, // ???
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_WOW
             ),
-            RareDropInfo(
-                id = "MEGALODON;3",
-                itemName = RareDropTypes.MEGALODON_EPIC.displayName,
-                rarityColorCode = EPIC.rarityColorCode,
-                npcPrice = 500_000,
-                isExtremelyRare = false,
-                defaultSoundFileName = Sounds.FEESH_AUGH
-            ),
-            RareDropInfo(
-                id = "SQUID;4",
-                itemName = RareDropTypes.SQUID_LEGENDARY.displayName,
-                rarityColorCode = LEGENDARY.rarityColorCode,
-                npcPrice = 500_000,
-                isExtremelyRare = false,
-                defaultSoundFileName = Sounds.FEESH_WOW
-            ),
-            RareDropInfo(
-                id = "SQUID;3",
-                itemName = RareDropTypes.SQUID_EPIC.displayName,
-                rarityColorCode = EPIC.rarityColorCode,
-                npcPrice = 200_000,
-                isExtremelyRare = false,
-                defaultSoundFileName = Sounds.FEESH_AUGH
-            ),
-            RareDropInfo(
-                id = "SQUID;2",
-                itemName = RareDropTypes.SQUID_RARE.displayName,
-                rarityColorCode = RARE.rarityColorCode,
-                npcPrice = 100_000,
-                isExtremelyRare = false,
-                defaultSoundFileName = Sounds.FEESH_GOOFY_LAUGH
-            ),
-            RareDropInfo(
-                id = "SQUID;1",
-                itemName = RareDropTypes.SQUID_UNCOMMON.displayName,
-                rarityColorCode = UNCOMMON.rarityColorCode,
-                npcPrice = 500,
-                isExtremelyRare = false,
-                defaultSoundFileName = Sounds.FEESH_GOOFY_LAUGH
-            ),
+            //RareDropInfo(
+            //    id = "MEGALODON;3",
+            //    itemName = RareDropTypes.MEGALODON_EPIC.displayName,
+            //    rarityColorCode = EPIC.rarityColorCode,
+            //    npcPrice = 500_000,
+            //    isExtremelyRare = false,
+            //    defaultSoundFileName = Sounds.FEESH_AUGH
+            //),
+            //RareDropInfo(
+            //    id = "SQUID;4",
+            //    itemName = RareDropTypes.SQUID_LEGENDARY.displayName,
+            //    rarityColorCode = LEGENDARY.rarityColorCode,
+            //    npcPrice = 500_000,
+            //    isExtremelyRare = false,
+            //    defaultSoundFileName = Sounds.FEESH_WOW
+            //),
+            //RareDropInfo(
+            //    id = "SQUID;3",
+            //    itemName = RareDropTypes.SQUID_EPIC.displayName,
+            //    rarityColorCode = EPIC.rarityColorCode,
+            //    npcPrice = 200_000,
+            //    isExtremelyRare = false,
+            //    defaultSoundFileName = Sounds.FEESH_AUGH
+            //),
+            //RareDropInfo(
+            //    id = "SQUID;2",
+            //    itemName = RareDropTypes.SQUID_RARE.displayName,
+            //    rarityColorCode = RARE.rarityColorCode,
+            //    npcPrice = 100_000,
+            //    isExtremelyRare = false,
+            //    defaultSoundFileName = Sounds.FEESH_GOOFY_LAUGH
+            //),
+            //RareDropInfo(
+            //    id = "SQUID;1",
+            //    itemName = RareDropTypes.SQUID_UNCOMMON.displayName,
+            //    rarityColorCode = UNCOMMON.rarityColorCode,
+            //    npcPrice = 500,
+            //    isExtremelyRare = false,
+            //    defaultSoundFileName = Sounds.FEESH_GOOFY_LAUGH
+            //),
             RareDropInfo(
                 id = "SQUID;0",
                 itemName = RareDropTypes.SQUID_COMMON.displayName,
                 rarityColorCode = COMMON.rarityColorCode,
                 npcPrice = 100,
                 isExtremelyRare = false,
-                defaultSoundFileName = Sounds.FEESH_GOOFY_LAUGH
+                defaultSoundFileName = Sounds.FEESH_WOW
             ),
             RareDropInfo(
                 id = "PHOENIX;?",

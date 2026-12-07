@@ -18,7 +18,6 @@ enum class HighlightableSeaCreatureTypes(val displayName: String, val isEnabledB
     BRINELING(SeaCreatureNames.BRINELING, false),
     CARROT_KING(SeaCreatureNames.CARROT_KING, true),
     CATFISH(SeaCreatureNames.CATFISH, false),
-    DEEP_SEA_PROTECTOR(SeaCreatureNames.DEEP_SEA_PROTECTOR, false), // TODO delete after Fishing Outpost
     DROWNED_CAPTAIN(SeaCreatureNames.DROWNED_CAPTAIN, false),
     DUMPSTER_DIVER(SeaCreatureNames.DUMPSTER_DIVER, false),
     ENT(SeaCreatureNames.ENT, false),
@@ -38,7 +37,6 @@ enum class HighlightableSeaCreatureTypes(val displayName: String, val isEnabledB
     GREAT_WHITE_SHARK(SeaCreatureNames.GREAT_WHITE_SHARK, true),
     GRIM_REAPER(SeaCreatureNames.GRIM_REAPER, true),
     GRINCH(SeaCreatureNames.GRINCH, false),
-    GUARDIAN_DEFENDER(SeaCreatureNames.GUARDIAN_DEFENDER, false), // TODO delete after Fishing Outpost
     INKLING(SeaCreatureNames.INKLING, false),
     JAWBUS_FOLLOWER("Jawbus Follower", true),
     JUMPIN_JACK(SeaCreatureNames.JUMPIN_JACK, false),
