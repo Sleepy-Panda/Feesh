@@ -4,6 +4,8 @@ Released on: ???
 
 ## Features
 
+- Added `{scRarityName}` variable for custom Sea creature alert templates. Insert it into a template to show mob rarity - Legendary, Mythic, etc.
+
 ## Bugfixes
 
 - Fixed Dyes being counted in the profit tracker when clicking them in Vincent menu.

@@ -2,6 +2,8 @@ package com.github.sleepypanda.feesh.constants
 
 import com.github.sleepypanda.feesh.utils.WorldUtils
 import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
+import com.github.sleepypanda.feesh.utils.enums.Rarity
+import com.github.sleepypanda.feesh.utils.enums.Rarity.*
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.*
 
 object SeaCreatureNames {
@@ -259,6 +261,7 @@ class SeaCreatures {
     ) {
         val displayName: String get() = rarityColorCode + name
         val boldDisplayName: String get() = rarityColorCode + BOLD + name
+        val scRarityName: String get() = Rarity.fromRarityColorCode(rarityColorCode)?.displayName ?: "Common"
     }
 
     companion object {
@@ -270,74 +273,74 @@ class SeaCreatures {
             // WATER
             SeaCreatureInfo(
                 SeaCreatureNames.WATER_HYDRA,
-                LEGENDARY.code,
+                LEGENDARY.rarityColorCode,
                 SeaCreatureMessages.WATER_HYDRA_MESSAGE,
                 true,
                 hasSpawnImmunity = true,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.CARROT_KING,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.CARROT_KING_MESSAGE,
                 true,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.SQUID,
-                COMMON.code,
+                COMMON.rarityColorCode,
                 SeaCreatureMessages.SQUID_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.SEA_WALKER,
-                COMMON.code,
+                COMMON.rarityColorCode,
                 SeaCreatureMessages.SEA_WALKER_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.SEA_WITCH,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.SEA_WITCH_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.SEA_ARCHER,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.SEA_ARCHER_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.RIDER_OF_THE_DEEP,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.RIDER_OF_THE_DEEP_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.CATFISH,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.CATFISH_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.SEA_LEECH,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.SEA_LEECH_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.GUARDIAN_DEFENDER,
-                EPIC.code,
+                EPIC.rarityColorCode,
                 SeaCreatureMessages.GUARDIAN_DEFENDER_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.DEEP_SEA_PROTECTOR,
-                EPIC.code,
+                EPIC.rarityColorCode,
                 SeaCreatureMessages.DEEP_SEA_PROTECTOR_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.AGARIMOO,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.AGARIMOO_MESSAGE,
                 false,
             ),
@@ -345,14 +348,14 @@ class SeaCreatures {
             // HUB
             SeaCreatureInfo(
                 SeaCreatureNames.OUTPOST_PROTECTOR,
-                EPIC.code,
+                EPIC.rarityColorCode,
                 SeaCreatureMessages.OUTPOST_PROTECTOR_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.HUB),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.HUB_GUARDIAN,
-                LEGENDARY.code,
+                LEGENDARY.rarityColorCode,
                 SeaCreatureMessages.HUB_GUARDIAN_MESSAGE,
                 true,
                 worlds = listOf(WorldUtils.HUB),
@@ -361,38 +364,38 @@ class SeaCreatures {
             // WATER HOTSPOTS
             SeaCreatureInfo(
                 SeaCreatureNames.INKLING,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.INKLING_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.MANTA_RAY,
-                EPIC.code,
+                EPIC.rarityColorCode,
                 SeaCreatureMessages.MANTA_RAY_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.FROG_MAN,
-                COMMON.code,
+                COMMON.rarityColorCode,
                 SeaCreatureMessages.FROG_MAN_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.SNAPPING_TURTLE,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.SNAPPING_TURTLE_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.BLUE_RINGED_OCTOPUS,
-                LEGENDARY.code,
+                LEGENDARY.rarityColorCode,
                 SeaCreatureMessages.BLUE_RINGED_OCTOPUS_MESSAGE,
                 true,
                 hasSpawnImmunity = true,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.WIKI_TIKI,
-                MYTHIC.code,
+                MYTHIC.rarityColorCode,
                 SeaCreatureMessages.WIKI_TIKI_MESSAGE,
                 true,
                 hasSpawnImmunity = true,
@@ -401,26 +404,26 @@ class SeaCreatures {
             // FISHING FESTIVAL
             SeaCreatureInfo(
                 SeaCreatureNames.GREAT_WHITE_SHARK,
-                LEGENDARY.code,
+                LEGENDARY.rarityColorCode,
                 SeaCreatureMessages.GREAT_WHITE_SHARK_MESSAGE,
                 true,
                 hasSpawnImmunity = true,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.NURSE_SHARK,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.NURSE_SHARK_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.BLUE_SHARK,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.BLUE_SHARK_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.TIGER_SHARK,
-                EPIC.code,
+                EPIC.rarityColorCode,
                 SeaCreatureMessages.TIGER_SHARK_MESSAGE,
                 false,
             ),
@@ -428,14 +431,14 @@ class SeaCreatures {
             // WINTER
             SeaCreatureInfo(
                 SeaCreatureNames.REINDRAKE,
-                MYTHIC.code,
+                MYTHIC.rarityColorCode,
                 SeaCreatureMessages.REINDRAKE_MESSAGE,
                 true,
                 worlds = listOf(WorldUtils.JERRY_WORKSHOP),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.YETI,
-                LEGENDARY.code,
+                LEGENDARY.rarityColorCode,
                 SeaCreatureMessages.YETI_MESSAGE,
                 true,
                 worlds = listOf(WorldUtils.JERRY_WORKSHOP),
@@ -443,28 +446,28 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.NUTCRACKER,
-                EPIC.code,
+                EPIC.rarityColorCode,
                 SeaCreatureMessages.NUTCRACKER_MESSAGE,
                 true,
                 worlds = listOf(WorldUtils.JERRY_WORKSHOP),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.FROZEN_STEVE,
-                COMMON.code,
+                COMMON.rarityColorCode,
                 SeaCreatureMessages.FROZEN_STEVE_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.JERRY_WORKSHOP),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.FROSTY,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.FROSTY_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.JERRY_WORKSHOP),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.GRINCH,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.GRINCH_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.JERRY_WORKSHOP),
@@ -473,39 +476,39 @@ class SeaCreatures {
             // SPOOKY
             SeaCreatureInfo(
                 SeaCreatureNames.PHANTOM_FISHER,
-                LEGENDARY.code,
+                LEGENDARY.rarityColorCode,
                 SeaCreatureMessages.PHANTOM_FISHER_MESSAGE,
                 true,
                 hasSpawnImmunity = true,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.GRIM_REAPER,
-                MYTHIC.code,
+                MYTHIC.rarityColorCode,
                 SeaCreatureMessages.GRIM_REAPER_MESSAGE,
                 true,
                 hasSpawnImmunity = true,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.SCARECROW,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.SCARECROW_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.NIGHTMARE,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.NIGHTMARE_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.WEREWOLF,
-                EPIC.code,
+                EPIC.rarityColorCode,
                 SeaCreatureMessages.WEREWOLF_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.JUMPIN_JACK,
-                COMMON.code,
+                COMMON.rarityColorCode,
                 SeaCreatureMessages.JUMPIN_JACK_MESSAGE,
                 false,
             ),
@@ -513,7 +516,7 @@ class SeaCreatures {
             // CRIMSON ISLE
             SeaCreatureInfo(
                 SeaCreatureNames.FRIED_CHICKEN,
-                COMMON.code,
+                COMMON.rarityColorCode,
                 SeaCreatureMessages.FRIED_CHICKEN_MESSAGE,
                 false,
                 types = listOf(TYPE_CRIMSON_ISLE_LAVA),
@@ -521,7 +524,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.FIREPROOF_WITCH,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.FIREPROOF_WITCH_MESSAGE,
                 false,
                 types = listOf(TYPE_CRIMSON_ISLE_LAVA),
@@ -529,7 +532,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.MAGMA_SLUG,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.MAGMA_SLUG_MESSAGE,
                 false,
                 types = listOf(TYPE_CRIMSON_ISLE_LAVA),
@@ -537,7 +540,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.MOOGMA,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.MOOGMA_MESSAGE,
                 false,
                 types = listOf(TYPE_CRIMSON_ISLE_LAVA),
@@ -545,7 +548,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.LAVA_LEECH,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.LAVA_LEECH_MESSAGE,
                 false,
                 types = listOf(TYPE_CRIMSON_ISLE_LAVA),
@@ -553,7 +556,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.PYROCLASTIC_WORM,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.PYROCLASTIC_WORM_MESSAGE,
                 false,
                 types = listOf(TYPE_CRIMSON_ISLE_LAVA),
@@ -561,7 +564,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.LAVA_FLAME,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.LAVA_FLAME_MESSAGE,
                 false,
                 types = listOf(TYPE_CRIMSON_ISLE_LAVA),
@@ -569,7 +572,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.FIRE_EEL,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.FIRE_EEL_MESSAGE,
                 false,
                 types = listOf(TYPE_CRIMSON_ISLE_LAVA),
@@ -577,7 +580,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.TAURUS,
-                EPIC.code,
+                EPIC.rarityColorCode,
                 SeaCreatureMessages.TAURUS_MESSAGE,
                 false,
                 types = listOf(TYPE_CRIMSON_ISLE_LAVA),
@@ -585,7 +588,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.VOLCANIC_SNAIL,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.VOLCANIC_SNAIL_MESSAGE,
                 false,
                 types = listOf(TYPE_CRIMSON_ISLE_LAVA),
@@ -593,7 +596,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.MAGMA_PILLAR,
-                EPIC.code,
+                EPIC.rarityColorCode,
                 SeaCreatureMessages.MAGMA_PILLAR_MESSAGE,
                 true,
                 types = listOf(TYPE_CRIMSON_ISLE_LAVA),
@@ -601,7 +604,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.FIERY_SCUTTLER,
-                LEGENDARY.code,
+                LEGENDARY.rarityColorCode,
                 SeaCreatureMessages.FIERY_SCUTTLER_MESSAGE,
                 true,
                 types = listOf(TYPE_CRIMSON_ISLE_LAVA),
@@ -610,7 +613,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.THUNDER,
-                LEGENDARY.code,
+                LEGENDARY.rarityColorCode,
                 SeaCreatureMessages.THUNDER_MESSAGE,
                 true,
                 types = listOf(TYPE_CRIMSON_ISLE_LAVA),
@@ -619,7 +622,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.LORD_JAWBUS,
-                MYTHIC.code,
+                MYTHIC.rarityColorCode,
                 SeaCreatureMessages.LORD_JAWBUS_MESSAGE,
                 true,
                 types = listOf(TYPE_CRIMSON_ISLE_LAVA),
@@ -627,7 +630,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.PLHLEGBLAST,
-                MYTHIC.code,
+                MYTHIC.rarityColorCode,
                 SeaCreatureMessages.PLHLEGBLAST_MESSAGE,
                 true,
                 types = listOf(TYPE_CRIMSON_ISLE_LAVA),
@@ -635,7 +638,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.RAGNAROK,
-                MYTHIC.code,
+                MYTHIC.rarityColorCode,
                 SeaCreatureMessages.RAGNAROK_MESSAGE,
                 true,
                 types = listOf(TYPE_CRIMSON_ISLE_LAVA),
@@ -643,7 +646,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.VANQUISHER,
-                EPIC.code,
+                EPIC.rarityColorCode,
                 SeaCreatureMessages.VANQUISHER_MESSAGE,
                 true,
                 canBeDoubleHooked = false,
@@ -654,14 +657,14 @@ class SeaCreatures {
 
             SeaCreatureInfo(
                 SeaCreatureNames.OASIS_RABBIT,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.OASIS_RABBIT_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.FARMING_ISLANDS),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.OASIS_SHEEP,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.OASIS_SHEEP_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.FARMING_ISLANDS),
@@ -670,7 +673,7 @@ class SeaCreatures {
             // CRYSTAL HOLLOWS
             SeaCreatureInfo(
                 SeaCreatureNames.ABYSSAL_MINER,
-                LEGENDARY.code,
+                LEGENDARY.rarityColorCode,
                 SeaCreatureMessages.ABYSSAL_MINER_MESSAGE,
                 true,
                 worlds = listOf(WorldUtils.CRYSTAL_HOLLOWS),
@@ -678,28 +681,28 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.WATER_WORM,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.WATER_WORM_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.CRYSTAL_HOLLOWS),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.POISONED_WATER_WORM,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.POISONED_WATER_WORM_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.CRYSTAL_HOLLOWS),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.FLAMING_WORM,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.FLAMING_WORM_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.CRYSTAL_HOLLOWS),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.LAVA_BLAZE,
-                EPIC.code,
+                EPIC.rarityColorCode,
                 SeaCreatureMessages.LAVA_BLAZE_MESSAGE,
                 false,
                 types = listOf(TYPE_MAGMA_FIELDS),
@@ -707,7 +710,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.LAVA_PIGMAN,
-                EPIC.code,
+                EPIC.rarityColorCode,
                 SeaCreatureMessages.LAVA_PIGMAN_MESSAGE,
                 false,
                 types = listOf(TYPE_MAGMA_FIELDS),
@@ -717,28 +720,28 @@ class SeaCreatures {
             // ABANDONED QUARRY
             SeaCreatureInfo(
                 SeaCreatureNames.SMALL_MITHRIL_GRUBBER,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.SMALL_MITHRIL_GRUBBER_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.DWARVEN_MINES),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.MEDIUM_MITHRIL_GRUBBER,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.MEDIUM_MITHRIL_GRUBBER_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.DWARVEN_MINES),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.LARGE_MITHRIL_GRUBBER,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.LARGE_MITHRIL_GRUBBER_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.DWARVEN_MINES),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.BLOATED_MITHRIL_GRUBBER,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.BLOATED_MITHRIL_GRUBBER_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.DWARVEN_MINES),
@@ -747,33 +750,33 @@ class SeaCreatures {
             // BACKWATER BAYOU
             SeaCreatureInfo(
                 SeaCreatureNames.TRASH_GOBBLER,
-                COMMON.code,
+                COMMON.rarityColorCode,
                 SeaCreatureMessages.TRASH_GOBBLER_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.DUMPSTER_DIVER,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.DUMPSTER_DIVER_MESSAGE,
                 false,
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.BANSHEE,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.BANSHEE_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.BACKWATER_BAYOU),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.BAYOU_SLUDGE,
-                EPIC.code,
+                EPIC.rarityColorCode,
                 SeaCreatureMessages.BAYOU_SLUDGE_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.BACKWATER_BAYOU),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.ALLIGATOR,
-                LEGENDARY.code,
+                LEGENDARY.rarityColorCode,
                 SeaCreatureMessages.ALLIGATOR_MESSAGE,
                 true,
                 worlds = listOf(WorldUtils.BACKWATER_BAYOU),
@@ -781,7 +784,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.TITANOBOA,
-                MYTHIC.code,
+                MYTHIC.rarityColorCode,
                 SeaCreatureMessages.TITANOBOA_MESSAGE,
                 true,
                 worlds = listOf(WorldUtils.BACKWATER_BAYOU),
@@ -791,7 +794,7 @@ class SeaCreatures {
             // MOONGLADE MARSH
             SeaCreatureInfo(
                 SeaCreatureNames.NESSIE,
-                MYTHIC.code,
+                MYTHIC.rarityColorCode,
                 SeaCreatureMessages.NESSIE_MESSAGE,
                 true,
                 worlds = listOf(WorldUtils.MOONGLADE_MARSH),
@@ -799,7 +802,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.THE_LOCH_EMPEROR,
-                LEGENDARY.code,
+                LEGENDARY.rarityColorCode,
                 SeaCreatureMessages.THE_LOCH_EMPEROR_MESSAGE,
                 true,
                 worlds = listOf(WorldUtils.MOONGLADE_MARSH),
@@ -807,35 +810,35 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.BOGGED,
-                COMMON.code,
+                COMMON.rarityColorCode,
                 SeaCreatureMessages.BOGGED_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.MOONGLADE_MARSH),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.TADGANG,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.TADGANG_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.MOONGLADE_MARSH),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.ENT,
-                EPIC.code,
+                EPIC.rarityColorCode,
                 SeaCreatureMessages.ENT_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.MOONGLADE_MARSH),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.WETWING,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.WETWING_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.MOONGLADE_MARSH),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.STRIDERSURFER,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.STRIDERSURFER_MESSAGE,
                 false,
                 types = listOf(TYPE_MOONGLADE_MARSH_LAVA),
@@ -845,35 +848,35 @@ class SeaCreatures {
             // LOTUS ATOLL
             SeaCreatureInfo(
                 SeaCreatureNames.ATOLL_CROAKER,
-                COMMON.code,
+                COMMON.rarityColorCode,
                 SeaCreatureMessages.ATOLL_CROAKER_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.LOTUS_ATOLL),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.LOTUS_GUARDIAN,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.LOTUS_GUARDIAN_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.LOTUS_ATOLL),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.GORF,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.GORF_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.LOTUS_ATOLL),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.DROWNED_CAPTAIN,
-                EPIC.code,
+                EPIC.rarityColorCode,
                 SeaCreatureMessages.DROWNED_CAPTAIN_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.LOTUS_ATOLL),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.PUDDLE_JUMPER,
-                LEGENDARY.code,
+                LEGENDARY.rarityColorCode,
                 SeaCreatureMessages.PUDDLE_JUMPER_MESSAGE,
                 true,
                 canBeDoubleHooked = false,
@@ -881,7 +884,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.FROG_PRINCE,
-                MYTHIC.code,
+                MYTHIC.rarityColorCode,
                 SeaCreatureMessages.FROG_PRINCE_MESSAGE,
                 true,
                 worlds = listOf(WorldUtils.LOTUS_ATOLL),
@@ -891,35 +894,35 @@ class SeaCreatures {
             // TORRHUS CANYON
             SeaCreatureInfo(
                 SeaCreatureNames.HAGGARD,
-                COMMON.code,
+                COMMON.rarityColorCode,
                 SeaCreatureMessages.HAGGARD_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.TORRHUS_CANYON),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.BRINELING,
-                UNCOMMON.code,
+                UNCOMMON.rarityColorCode,
                 SeaCreatureMessages.BRINELING_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.TORRHUS_CANYON),
             ),     
             SeaCreatureInfo(
                 SeaCreatureNames.SPRAWL,
-                RARE.code,
+                RARE.rarityColorCode,
                 SeaCreatureMessages.SPRAWL_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.TORRHUS_CANYON),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.TORRID,
-                EPIC.code,
+                EPIC.rarityColorCode,
                 SeaCreatureMessages.TORRID_MESSAGE,
                 false,
                 worlds = listOf(WorldUtils.TORRHUS_CANYON),
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.SILKBREEZE,
-                LEGENDARY.code,
+                LEGENDARY.rarityColorCode,
                 SeaCreatureMessages.SILKBREEZE_MESSAGE,
                 true,
                 worlds = listOf(WorldUtils.TORRHUS_CANYON),
@@ -927,7 +930,7 @@ class SeaCreatures {
             ),
             SeaCreatureInfo(
                 SeaCreatureNames.GIANT_ISOPOD,
-                MYTHIC.code,
+                MYTHIC.rarityColorCode,
                 SeaCreatureMessages.GIANT_ISOPOD_MESSAGE,
                 true,
                 worlds = listOf(WorldUtils.TORRHUS_CANYON),
@@ -940,7 +943,7 @@ class SeaCreatures {
             val info = allSeaCreatures.find { it.name == seaCreatureName } ?: return ""
             val dh = if (isDoubleHook) " ${RESET}${RED}${BOLD}X2${RESET}" else ""
             val baseTitle = "${info.boldDisplayName}${RESET}${dh}${RESET}"
-            return if (info.rarityColorCode == MYTHIC.code) "${GOLD}${OBFUSCATED}x${RESET} $baseTitle ${GOLD}${OBFUSCATED}x${RESET}"
+            return if (info.rarityColorCode == MYTHIC.rarityColorCode) "${GOLD}${OBFUSCATED}x${RESET} $baseTitle ${GOLD}${OBFUSCATED}x${RESET}"
             else baseTitle
         }
     }

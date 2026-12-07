@@ -5,8 +5,8 @@ import com.github.sleepypanda.feesh.events.models.BottleFullyChargedEvent
 import com.github.sleepypanda.feesh.events.models.ChatEvent
 import com.github.sleepypanda.feesh.utils.CommonUtils
 import com.github.sleepypanda.feesh.utils.WorldUtils
-import com.github.sleepypanda.feesh.utils.enums.ColorCodes.EPIC
-import com.github.sleepypanda.feesh.utils.enums.ColorCodes.LEGENDARY
+import com.github.sleepypanda.feesh.utils.enums.Rarity.EPIC
+import com.github.sleepypanda.feesh.utils.enums.Rarity.LEGENDARY
 
 object BottleFullyChargedPublisher {
     private data class BottleFullyChargedInfo(

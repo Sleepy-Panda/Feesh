@@ -2,6 +2,7 @@ package com.github.sleepypanda.feesh.utils
 
 import com.github.sleepypanda.feesh.FeeshMod
 import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
+import com.github.sleepypanda.feesh.utils.enums.Rarity
 import java.util.Date
 import java.util.concurrent.TimeUnit
 import java.text.SimpleDateFormat
@@ -165,18 +166,7 @@ object CommonUtils {
      * @return The rarity code as a number
      */
     fun getRarityNumericCode(rarityColorCode: String): Int {
-        return when (rarityColorCode) {
-            COMMON.code -> 0
-            UNCOMMON.code -> 1
-            RARE.code -> 2
-            EPIC.code -> 3
-            LEGENDARY.code -> 4
-            MYTHIC.code -> 5
-            DIVINE.code -> 6
-            SPECIAL.code -> 7
-            VERY_SPECIAL.code -> 8
-            else -> 0
-        }
+        return Rarity.fromRarityColorCode(rarityColorCode)?.numericCode ?: 0
     }
 
     /**
@@ -185,18 +175,7 @@ object CommonUtils {
      * @return The rarity color code
      */
     fun getRarityColorCode(rarityCode: Int): String {
-        return when (rarityCode) {
-            0 -> COMMON.code
-            1 -> UNCOMMON.code
-            2 -> RARE.code
-            3 -> EPIC.code
-            4 -> LEGENDARY.code
-            5 -> MYTHIC.code
-            6 -> DIVINE.code
-            7 -> SPECIAL.code
-            8 -> VERY_SPECIAL.code
-            else -> COMMON.code
-        }
+        return Rarity.fromNumericCode(rarityCode)?.rarityColorCode ?: Rarity.COMMON.rarityColorCode
     }
 
     /**
@@ -205,18 +184,7 @@ object CommonUtils {
      * @return The rarity description
      */
     fun getRarityDescription(rarityColorCode: String): String {
-        return when (rarityColorCode) {
-            COMMON.code -> "Common"
-            UNCOMMON.code -> "Uncommon"
-            RARE.code -> "Rare"
-            EPIC.code -> "Epic"
-            LEGENDARY.code -> "Legendary"
-            MYTHIC.code -> "Mythic"
-            DIVINE.code -> "Divine"
-            SPECIAL.code -> "Special"
-            VERY_SPECIAL.code -> "Very Special"
-            else -> ""
-        }
+        return Rarity.fromRarityColorCode(rarityColorCode)?.displayName ?: ""
     }
 
     /**
