@@ -1,6 +1,6 @@
 # Feesh Mod
 
-`Feesh` is a Fabric 26.1 / 26.2 / 26.3 mod for Hypixel Skyblock. It introduces many fishing-related QOL features. Do `/feesh`, set up the mod, and enjoy fishing! <3
+`Feesh` is a Fabric 26.2 / 26.3 mod for Hypixel Skyblock. It introduces many fishing-related QOL features. Do `/feesh`, set up the mod, and enjoy fishing! <3
 
 This mod is an evolution of [FeeshNotifier ChatTriggers module](https://chattriggers.com/modules/v/FeeshNotifier) made for earlier MC versions.
 
@@ -31,13 +31,6 @@ If you want early access to the pre-releases, Github automatically builds every 
 
 ## Dependencies
 
-### 26.1
-
-Required Minecraft version is **26.1.x** (Fabric loader 0.19.2+).
-
-This mod requires [Fabric API](https://modrinth.com/mod/fabric-api) and [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin) mods for 26.1.x.
-Required Java version is 25+.
-
 ### 26.2
 
 Required Minecraft version is **26.2** (Fabric loader 0.19.3+).
@@ -62,7 +55,9 @@ Required Java version is 25+.
 ### Alerts
 
 - **Sea creatures** — Shows a title and plays a sound when a specific sea creature is caught/cocooned by you or your party members.
+  - Supports title/subtitle and sound customization.
 - **Rare drops** — Shows a title and plays a sound when a rare item drops. Supports price display and customizable drop types.
+  - Supports title/subtitle and sound customization.
 - **Any Reindrake** — Alerts when any Reindrake spawns in the lobby, even if caught not by your party. Offers option to warp to island spawn on click.
 - **Spirit Mask** — Alerts when Spirit Mask's Second Wind is activated and when it's back.
 - **Barn fishing timer** — Alerts when sea creatures are alive for 5+ minutes or when their count hits threshold (configurable per location).
@@ -91,10 +86,12 @@ Required Java version is 25+.
 - **Trophy Frog discovered alert** — Alerts when a new Trophy Frog is discovered.
 - **Trophy Fish discovered alert** — Alerts when a new Trophy Fish is discovered.
 - **Alert when out of air** — Alerts when you are almost out of air (Moonglade Marsh, Torrhus Canyon).
+- **Alert when trying to fish with a rod-like tool** — Alerts when trying to fish with a Grappling Hook, Zombie Commander Whip.
 
 ### Chat
 
 - **Party chat commands** — Lets your party explore data from your enabled trackers. Responds in party chat when someone sends !feesh commands.
+  - `/feeshPartyCommandsHelp` to see available commands.
 - **Compact sea creature messages** — Shortens double hook and catch messages in your chat.
 - **Share sea creatures** — Sends to PARTY chat when you catch/cocoon a specific sea creature.
 - **Share sea creatures location - ALL chat** — Sends to ALL chat with coordinates when you catch specific rare creatures (big bosses).
@@ -186,8 +183,8 @@ Also, each overlay has individual commands to reset or pause.
 
 Useful for mod developers only.
 
-- **feeshDebugLogSounds** — Print every sound played within 5 seconds to the logs.
-- **feeshDebugLogPartyChatMessages** — Toggle duplicating outgoing party chat message into local chat.
+- **/feeshDebugLogSounds** — Print every sound played within 5 seconds to the logs.
+- **/feeshDebugLogPartyChatMessages** — Toggle duplicating outgoing party chat message into local chat.
 
 ## Guides
 

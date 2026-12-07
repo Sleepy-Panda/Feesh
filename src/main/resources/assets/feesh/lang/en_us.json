@@ -5,6 +5,10 @@
   "key.feesh.lootshareToPartyChat": "Send lootshare message to PARTY chat",
   "key.feesh.resetBarnFishingTimer": "Reset Barn fishing timer",
   "key.feesh.pauseAllTrackers": "Pause all trackers",
-  "key.feesh.bulkResetTrackers": "Bulk reset the current fishing session"
+  "key.feesh.bulkResetTrackers": "Bulk reset the current fishing session",
+  "feesh.config.alerts.editSeaCreatureOwnAlertTemplates": "Customize own sea creature alert",
+  "feesh.config.alerts.editSeaCreaturePartyAlertTemplates": "Customize party sea creature alert",
+  "feesh.config.alerts.editRareDropOwnAlertTemplates": "Customize own rare drop alert",
+  "feesh.config.alerts.editRareDropPartyAlertTemplates": "Customize party rare drop alert"
 }
 

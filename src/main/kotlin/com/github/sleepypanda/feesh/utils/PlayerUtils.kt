@@ -3,6 +3,9 @@ package com.github.sleepypanda.feesh.utils
 import com.github.sleepypanda.feesh.FeeshMod
 import com.github.sleepypanda.feesh.utils.ChatUtils.getFormattedString
 import com.github.sleepypanda.feesh.utils.ChatUtils.getUnformattedString
+import com.github.sleepypanda.feesh.utils.ChatUtils.removeFormatting
+import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
+import com.github.sleepypanda.feesh.utils.enums.COLOR_CODE_REGEX
 import com.github.sleepypanda.feesh.utils.ItemUtils
 import com.github.sleepypanda.feesh.events.EventBus
 import com.github.sleepypanda.feesh.events.models.ClientTickEvent
@@ -83,23 +86,31 @@ object PlayerUtils {
     }
 
     /*
-     * Get the player's formatted name as [Level] Nickname Emblem, e.g. §8[§d326§8] §bMoonTheSadFisher §7α§7
-     * @returns {String} The player's formatted name.
+     * Get the player's colored name without level, icons or other information.
+     * @returns {String} The player's formatted name (e.g. §bMoonTheSadFisher).
      */
-    fun getFormattedName() : String? {
-        val mc = FeeshMod.mc
-        val nameText = mc.player?.getCustomName() ?: mc.player?.displayName ?: return null
-        val displayName = nameText.getFormattedString()
-        return displayName
+    fun getFormattedNameWithoutPrefix() : String? {
+
+        fun getFallbackName(): String? = getUnformattedName()?.let { "${WHITE.code}$it" }
+
+        val formattedName = getFormattedName() ?: return getFallbackName()
+        val name = formattedName.removeFormatting()
+            .split("]").lastOrNull()?.trim()?.split(" ")?.firstOrNull()
+            ?.takeIf { it.isNotEmpty() } ?: return getFallbackName()
+        val nameIndex = formattedName.indexOf(name)
+        val color = nameIndex.takeIf { it >= 0 }
+            ?.let { COLOR_CODE_REGEX.findAll(formattedName.take(it)).lastOrNull()?.value } ?: WHITE.code
+        return "${color}${name}"
     }
 
     /*
-     * Get the player's formatted name (e.g. §bMoonTheSadFisher) without level or other prefixes.
+     * Get the player's formatted name as [Level] Nickname Emblem, e.g. §b§8[§4586§8] §b§bMoonTheSadFisher§b §7α§c⬒
      * @returns {String} The player's formatted name.
      */
-    fun getFormattedNameWithoutPrefix() : String? {    
-        val nameText = getFormattedName() ?: return null
-        val displayName = nameText.split("] ").lastOrNull()?.split(" ")?.firstOrNull() ?: return null
+    private fun getFormattedName() : String? {
+        val mc = FeeshMod.mc
+        val nameText = mc.player?.getCustomName() ?: mc.player?.displayName ?: return null
+        val displayName = nameText.getFormattedString()
         return displayName
     }
 

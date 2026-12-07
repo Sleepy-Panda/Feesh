@@ -1,5 +1,6 @@
 package com.github.sleepypanda.feesh.features.commands
 
+import com.github.sleepypanda.feesh.features.shared.RareDropCounter
 import com.github.sleepypanda.feesh.settings.categories.Overlays
 import com.github.sleepypanda.feesh.settings.models.BulkResettableTrackerTypes
 import com.github.sleepypanda.feesh.utils.ChatUtils
@@ -28,22 +29,19 @@ object BulkResetFishingSessionCommand {
     private fun resetFishingSession(isConfirmed: Boolean) {
         if (!WorldUtils.isInSkyblock()) return
 
-        val selected = Overlays.bulkResetTrackersList
-        if (selected.isEmpty()) {
-            ChatUtils.sendLocalChat("${YELLOW}No trackers are selected. Choose trackers in Feesh settings -> Overlays -> Trackers to reset on keybind.", true)
-            return
-        }
-
-        val toReset = selected.filter { hasData(it) }
-        if (toReset.isEmpty()) {
+        val selectedTrackers = Overlays.bulkResetTrackersList
+        val trackersToReset = selectedTrackers.filter { hasData(it) }
+        val hasDropNumbers = RareDropCounter.hasData()
+        
+        if (trackersToReset.isEmpty() && !hasDropNumbers) {
             ChatUtils.sendLocalChat("The fishing session has no data to reset.", true)
             return
         }
 
-        val linePrefix = "\n${GRAY}- ${WHITE}"
-        val trackersText = toReset.joinToString(linePrefix, prefix = linePrefix) { getResetDisplayName(it) }
-
         if (!isConfirmed) {
+            val linePrefix = "\n${GRAY}- ${WHITE}"
+            val trackersText = trackersToReset.joinToString(linePrefix, prefix = linePrefix) { getResetDisplayName(it) }
+
             ChatUtils.sendLocalChat("${WHITE}Do you want to reset the current fishing session?$trackersText", true)
             ChatUtils.sendLocalChatWithCommand(
                 "${RED}${BOLD}[Click to confirm]",
@@ -54,7 +52,8 @@ object BulkResetFishingSessionCommand {
         }
 
         CommonUtils.runWithCatching("Failed to reset fishing session") {
-            toReset.forEach { resetTracker(it) }
+            trackersToReset.forEach { resetTracker(it) }
+            RareDropCounter.reset()
             ChatUtils.sendLocalChat("The fishing session data was reset.", true)
         }
     }
@@ -73,16 +72,18 @@ object BulkResetFishingSessionCommand {
     }
 
     private fun resetTracker(tracker: BulkResettableTrackerTypes) {
-        tracker.resettableViewModeTracker?.let { viewModeTracker ->
-            CommonUtils.runWithCatching("Failed to reset $tracker (Session) on keybind") {
-                viewModeTracker.bulkResetSession()
+        CommonUtils.runWithCatching("Failed to reset tracker") {
+            tracker.resettableViewModeTracker?.let { viewModeTracker ->
+                CommonUtils.runWithCatching("Failed to reset $tracker (Session) on keybind") {
+                    viewModeTracker.bulkResetSession()
+                }
+                return
             }
-            return
-        }
 
-        tracker.resettableTracker?.let { resettableTracker ->
-            CommonUtils.runWithCatching("Failed to reset $tracker on keybind") {
-                resettableTracker.bulkReset()
+            tracker.resettableTracker?.let { resettableTracker ->
+                CommonUtils.runWithCatching("Failed to reset $tracker on keybind") {
+                    resettableTracker.bulkReset()
+                }
             }
         }
     }

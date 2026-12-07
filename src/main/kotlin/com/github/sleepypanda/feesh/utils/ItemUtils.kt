@@ -130,6 +130,24 @@ object ItemUtils {
         return loreLines.any { it.contains("FISHING ROD", ignoreCase = true) || it.contains("FISHING WEAPON", ignoreCase = true) }
     }
 
+    private val FISHING_ROD_LIKE_ITEM_IDS = listOf("GRAPPLING_HOOK", "ZOMBIE_COMMANDER_WHIP")
+
+    /*
+     * Checks if item is a rod-like tool which is a fishing rod (has hook), but cannot be used for fishing.
+     * Items: Grappling Hook, Zombie Commander Whip
+     * @param item The item to check.
+     * @returns The unformatted item name (if the item is a rod-like tool), or null if other item.
+     */
+    fun isFishingRodLikeItem(item: ItemStack?): String? {
+        if (item == null || item.isEmpty) return null
+        if (item.item == null || item.item !is FishingRodItem) return null
+
+        val itemId = getCustomData(item)?.let { getCustomDataId(it) } ?: return null
+        if (!FISHING_ROD_LIKE_ITEM_IDS.contains(itemId)) return null
+
+        return item.hoverName.getUnformattedString()
+    }
+
     private val PET_NAME_TO_ID = mapOf(
         "T-Rex" to "TYRANNOSAURUS",
     )

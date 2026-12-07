@@ -1,6 +1,7 @@
 package com.github.sleepypanda.feesh.constants
 
 import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
+import com.github.sleepypanda.feesh.utils.enums.Rarity.*
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.*
 
 // Enum used to list selectable items in Alerts/Chat settings
@@ -69,19 +70,13 @@ class RareDrops {
         ) {
             val displayName: String get() = rarityColorCode + itemName
             val boldDisplayName: String get() = rarityColorCode + BOLD + itemName
-
-            fun getTitle(): String {
-                val baseTitle = this.boldDisplayName.substringBefore(" (") // Flying Fish (Legendary) -> Flying Fish
-                return if (this.isExtremelyRare) "${GOLD}${OBFUSCATED}x${RESET} ${baseTitle} ${GOLD}${OBFUSCATED}x${RESET}" 
-                else "${baseTitle}"
-            }
         }
 
         val rareDrops = listOf(
             RareDropInfo(
                 id = "PET_ITEM_LUCKY_CLOVER_DROP",
                 itemName = RareDropTypes.LUCKY_CLOVER_CORE.displayName,
-                rarityColorCode = EPIC.code,
+                rarityColorCode = EPIC.rarityColorCode,
                 npcPrice = 50_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD
@@ -89,7 +84,7 @@ class RareDrops {
             RareDropInfo(
                 id = "DEEP_SEA_ORB",
                 itemName = RareDropTypes.DEEP_SEA_ORB.displayName,
-                rarityColorCode = EPIC.code,
+                rarityColorCode = EPIC.rarityColorCode,
                 npcPrice = 1,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD
@@ -97,7 +92,7 @@ class RareDrops {
             RareDropInfo(
                 id = "RADIOACTIVE_VIAL",
                 itemName = RareDropTypes.RADIOACTIVE_VIAL.displayName,
-                rarityColorCode = MYTHIC.code,
+                rarityColorCode = MYTHIC.rarityColorCode,
                 npcPrice = 5_000_000,
                 isExtremelyRare = true,
                 defaultSoundFileName = Sounds.FEESH_MINECRAFT_CHALLENGE_COMPLETED
@@ -105,7 +100,7 @@ class RareDrops {
             RareDropInfo(
                 id = "MAGMA_CORE",
                 itemName = RareDropTypes.MAGMA_CORE.displayName,
-                rarityColorCode = RARE.code,
+                rarityColorCode = RARE.rarityColorCode,
                 npcPrice = 200_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD
@@ -113,7 +108,7 @@ class RareDrops {
             RareDropInfo(
                 id = "TIKI_MASK",
                 itemName = RareDropTypes.TIKI_MASK.displayName,
-                rarityColorCode = LEGENDARY.code,
+                rarityColorCode = LEGENDARY.rarityColorCode,
                 npcPrice = 1_000_000,
                 isExtremelyRare = true,
                 defaultSoundFileName = Sounds.FEESH_MINECRAFT_CHALLENGE_COMPLETED
@@ -121,7 +116,7 @@ class RareDrops {
             RareDropInfo(
                 id = "TITANOBOA_SHED",
                 itemName = RareDropTypes.TITANOBOA_SHED.displayName,
-                rarityColorCode = LEGENDARY.code,
+                rarityColorCode = LEGENDARY.rarityColorCode,
                 npcPrice = 500_000,
                 isExtremelyRare = true,
                 defaultSoundFileName = Sounds.FEESH_MINECRAFT_CHALLENGE_COMPLETED
@@ -129,7 +124,7 @@ class RareDrops {
             RareDropInfo(
                 id = "SNAKE_EYES",
                 itemName = RareDropTypes.SNAKE_EYES.displayName,
-                rarityColorCode = LEGENDARY.code,
+                rarityColorCode = LEGENDARY.rarityColorCode,
                 npcPrice = 1_000_000,
                 isExtremelyRare = true,
                 defaultSoundFileName = Sounds.FEESH_MINECRAFT_CHALLENGE_COMPLETED
@@ -137,7 +132,7 @@ class RareDrops {
             RareDropInfo(
                 id = "OCTOPUS_TENDRIL",
                 itemName = RareDropTypes.OCTOPUS_TENDRIL.displayName,
-                rarityColorCode = LEGENDARY.code,
+                rarityColorCode = LEGENDARY.rarityColorCode,
                 npcPrice = 1_000_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD
@@ -145,7 +140,7 @@ class RareDrops {
             RareDropInfo(
                 id = "TROUBLED_BUBBLE",
                 itemName = RareDropTypes.TROUBLED_BUBBLE.displayName,
-                rarityColorCode = LEGENDARY.code,
+                rarityColorCode = LEGENDARY.rarityColorCode,
                 npcPrice = 1_000_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD
@@ -153,7 +148,7 @@ class RareDrops {
             RareDropInfo(
                 id = "SCUTTLER_SHELL",
                 itemName = RareDropTypes.SCUTTLER_SHELL.displayName,
-                rarityColorCode = MYTHIC.code,
+                rarityColorCode = MYTHIC.rarityColorCode,
                 npcPrice = 1_000_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD
@@ -161,7 +156,7 @@ class RareDrops {
             RareDropInfo(
                 id = "BURNT_TEXTS",
                 itemName = RareDropTypes.BURNT_TEXTS.displayName,
-                rarityColorCode = LEGENDARY.code,
+                rarityColorCode = LEGENDARY.rarityColorCode,
                 npcPrice = 1_000_000,
                 isExtremelyRare = true,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD
@@ -169,7 +164,7 @@ class RareDrops {
             RareDropInfo(
                 id = "ENCHANTMENT_ULTIMATE_FLASH_1",
                 itemName = RareDropTypes.FLASH_1.displayName,
-                rarityColorCode = MYTHIC.code,
+                rarityColorCode = MYTHIC.rarityColorCode,
                 npcPrice = 0,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD,
@@ -178,7 +173,7 @@ class RareDrops {
             RareDropInfo(
                 id = "ENCHANTMENT_MAGMARIZER_6",
                 itemName = RareDropTypes.MAGMARIZER_6.displayName,
-                rarityColorCode = RARE.code,
+                rarityColorCode = RARE.rarityColorCode,
                 npcPrice = 0,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD,
@@ -187,7 +182,7 @@ class RareDrops {
             RareDropInfo(
                 id = "ENCHANTMENT_PISCARY_6",
                 itemName = RareDropTypes.PISCARY_6.displayName,
-                rarityColorCode = RARE.code,
+                rarityColorCode = RARE.rarityColorCode,
                 npcPrice = 0,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD,
@@ -196,7 +191,7 @@ class RareDrops {
             RareDropInfo(
                 id = "VIBRANT_CORAL",
                 itemName = RareDropTypes.VIBRANT_CORAL.displayName,
-                rarityColorCode = LEGENDARY.code,
+                rarityColorCode = LEGENDARY.rarityColorCode,
                 npcPrice = 1_000_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD
@@ -204,7 +199,7 @@ class RareDrops {
             RareDropInfo(
                 id = "HILT_OF_TRUE_ICE",
                 itemName = RareDropTypes.TRUE_ICE.displayName,
-                rarityColorCode = LEGENDARY.code,
+                rarityColorCode = LEGENDARY.rarityColorCode,
                 npcPrice = null,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD
@@ -212,7 +207,7 @@ class RareDrops {
             RareDropInfo(
                 id = "WATER_HYACINTH",
                 itemName = RareDropTypes.WATER_HYACINTH.displayName,
-                rarityColorCode = LEGENDARY.code,
+                rarityColorCode = LEGENDARY.rarityColorCode,
                 npcPrice = 1_000_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD
@@ -220,7 +215,7 @@ class RareDrops {
             RareDropInfo(
                 id = "DISTANT_ECHO",
                 itemName = RareDropTypes.DISTANT_ECHO.displayName,
-                rarityColorCode = LEGENDARY.code,
+                rarityColorCode = LEGENDARY.rarityColorCode,
                 npcPrice = 1_000_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD
@@ -228,7 +223,7 @@ class RareDrops {
             RareDropInfo(
                 id = "REINFORCED_NETTING",
                 itemName = RareDropTypes.REINFORCED_NETTING.displayName,
-                rarityColorCode = LEGENDARY.code,
+                rarityColorCode = LEGENDARY.rarityColorCode,
                 npcPrice = 1_000_000, // ?
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD
@@ -236,7 +231,7 @@ class RareDrops {
             RareDropInfo(
                 id = "SEVERED_PINCER",
                 itemName = RareDropTypes.SEVERED_PINCER.displayName,
-                rarityColorCode = LEGENDARY.code,
+                rarityColorCode = LEGENDARY.rarityColorCode,
                 npcPrice = 1_000_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD
@@ -244,7 +239,7 @@ class RareDrops {
             RareDropInfo(
                 id = "CHAIN_END_TIMES",
                 itemName = RareDropTypes.CHAIN_OF_THE_END_TIMES.displayName,
-                rarityColorCode = LEGENDARY.code,
+                rarityColorCode = LEGENDARY.rarityColorCode,
                 npcPrice = 1_000_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD
@@ -252,7 +247,7 @@ class RareDrops {
             RareDropInfo(
                 id = "BRIMSTONE_HANDLE",
                 itemName = RareDropTypes.BRIMSTONE_HANDLE.displayName,
-                rarityColorCode = EPIC.code,
+                rarityColorCode = EPIC.rarityColorCode,
                 npcPrice = 25_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD
@@ -260,7 +255,7 @@ class RareDrops {
             RareDropInfo(
                 id = "MOUND_OF_SEAGRASS",
                 itemName = RareDropTypes.MOUND_OF_SEAGRASS.displayName,
-                rarityColorCode = EPIC.code,
+                rarityColorCode = EPIC.rarityColorCode,
                 npcPrice = null,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD
@@ -268,7 +263,7 @@ class RareDrops {
             RareDropInfo(
                 id = "ISOPOD_HUSK",
                 itemName = RareDropTypes.ISOPOD_HUSK.displayName,
-                rarityColorCode = EPIC.code,
+                rarityColorCode = EPIC.rarityColorCode,
                 npcPrice = 250_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_OH_MY_GOD
@@ -276,7 +271,7 @@ class RareDrops {
             RareDropInfo(
                 id = "PRINCE_CROWN_JEWEL",
                 itemName = RareDropTypes.PRINCES_CROWN_JEWEL.displayName,
-                rarityColorCode = LEGENDARY.code,
+                rarityColorCode = LEGENDARY.rarityColorCode,
                 npcPrice = 1_000_000,
                 isExtremelyRare = true,
                 defaultSoundFileName = Sounds.FEESH_MINECRAFT_CHALLENGE_COMPLETED
@@ -284,7 +279,7 @@ class RareDrops {
             RareDropInfo(
                 id = "BABY_YETI;0",
                 itemName = RareDropTypes.BABY_YETI_COMMON.displayName,
-                rarityColorCode = COMMON.code,
+                rarityColorCode = COMMON.rarityColorCode,
                 npcPrice = 1_000_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_GOOFY_LAUGH
@@ -292,7 +287,7 @@ class RareDrops {
             RareDropInfo(
                 id = "FLYING_FISH;4",
                 itemName = RareDropTypes.FLYING_FISH_LEGENDARY.displayName,
-                rarityColorCode = LEGENDARY.code,
+                rarityColorCode = LEGENDARY.rarityColorCode,
                 npcPrice = 250_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_WOW
@@ -300,7 +295,7 @@ class RareDrops {
             RareDropInfo(
                 id = "MEGALODON;4",
                 itemName = RareDropTypes.MEGALODON_LEGENDARY.displayName,
-                rarityColorCode = LEGENDARY.code,
+                rarityColorCode = LEGENDARY.rarityColorCode,
                 npcPrice = 2_500_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_WOW
@@ -308,7 +303,7 @@ class RareDrops {
             RareDropInfo(
                 id = "MEGALODON;3",
                 itemName = RareDropTypes.MEGALODON_EPIC.displayName,
-                rarityColorCode = EPIC.code,
+                rarityColorCode = EPIC.rarityColorCode,
                 npcPrice = 500_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_AUGH
@@ -316,7 +311,7 @@ class RareDrops {
             RareDropInfo(
                 id = "SQUID;4",
                 itemName = RareDropTypes.SQUID_LEGENDARY.displayName,
-                rarityColorCode = LEGENDARY.code,
+                rarityColorCode = LEGENDARY.rarityColorCode,
                 npcPrice = 500_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_WOW
@@ -324,7 +319,7 @@ class RareDrops {
             RareDropInfo(
                 id = "SQUID;3",
                 itemName = RareDropTypes.SQUID_EPIC.displayName,
-                rarityColorCode = EPIC.code,
+                rarityColorCode = EPIC.rarityColorCode,
                 npcPrice = 200_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_AUGH
@@ -332,7 +327,7 @@ class RareDrops {
             RareDropInfo(
                 id = "SQUID;2",
                 itemName = RareDropTypes.SQUID_RARE.displayName,
-                rarityColorCode = RARE.code,
+                rarityColorCode = RARE.rarityColorCode,
                 npcPrice = 100_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_GOOFY_LAUGH
@@ -340,7 +335,7 @@ class RareDrops {
             RareDropInfo(
                 id = "SQUID;1",
                 itemName = RareDropTypes.SQUID_UNCOMMON.displayName,
-                rarityColorCode = UNCOMMON.code,
+                rarityColorCode = UNCOMMON.rarityColorCode,
                 npcPrice = 500,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_GOOFY_LAUGH
@@ -348,7 +343,7 @@ class RareDrops {
             RareDropInfo(
                 id = "SQUID;0",
                 itemName = RareDropTypes.SQUID_COMMON.displayName,
-                rarityColorCode = COMMON.code,
+                rarityColorCode = COMMON.rarityColorCode,
                 npcPrice = 100,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_GOOFY_LAUGH
@@ -356,7 +351,7 @@ class RareDrops {
             RareDropInfo(
                 id = "PHOENIX;?",
                 itemName = RareDropTypes.PHOENIX.displayName,
-                rarityColorCode = SPECIAL.code,
+                rarityColorCode = SPECIAL.rarityColorCode,
                 npcPrice = null,
                 isExtremelyRare = true,
                 defaultSoundFileName = Sounds.FEESH_MINECRAFT_CHALLENGE_COMPLETED

@@ -5,23 +5,20 @@ import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.*
 import com.github.sleepypanda.feesh.settings.models.AlertableSeaCreatureTypes
 import com.github.sleepypanda.feesh.constants.ModVersionConstants
 import com.github.sleepypanda.feesh.constants.RareDropTypes
+import com.github.sleepypanda.feesh.features.alerts.RareCatchAlert
+import com.github.sleepypanda.feesh.features.alerts.RareDropAlert
 import com.github.sleepypanda.feesh.utils.enums.DeployableTypes
 import com.github.sleepypanda.feesh.utils.enums.PricingModeWithNpc
 import com.github.sleepypanda.feesh.utils.enums.WeatherEventTypes
+import com.github.sleepypanda.feesh.utils.openUriCompat
 import com.teamresourceful.resourcefulconfigkt.api.CategoryKt
+import com.teamresourceful.resourcefulconfigkt.api.ObjectKt
+import com.teamresourceful.resourcefulconfig.api.types.info.Translatable
 import com.teamresourceful.resourcefulconfig.api.types.options.TranslatableValue
 
 enum class AlertSource(val displayName: String) {
     OWN_AND_PARTY("Own and party"),
     OWN("Own");
-
-    override fun toString(): String = displayName
-}
-
-enum class RareDropPriceScope(val displayName: String) {
-    OWN("Own"),
-    OWN_AND_PARTY("Own and party"),
-    OFF("Off");
 
     override fun toString(): String = displayName
 }
@@ -44,10 +41,10 @@ object Alerts : CategoryKt("Alerts") {
     }
 
     var alertOnSeaCreaturesList by select(
-        *AlertableSeaCreatureTypes.values().filter { it.isAlertEnabledByDefault }.toTypedArray(), // Selected by default
+        *AlertableSeaCreatureTypes.entries.filter { it.isAlertEnabledByDefault }.toTypedArray(), // Selected by default
     ) {
         this.name = Translated("Select sea creatures to be alerted on")
-        this.searchTerms = AlertableSeaCreatureTypes.values().map { it.displayName }.toList()
+        this.searchTerms = AlertableSeaCreatureTypes.entries.map { it.displayName }.toList()
     }
 
     var alertOnSeaCreaturesIncludeCocooned by boolean(true) {
@@ -60,14 +57,62 @@ object Alerts : CategoryKt("Alerts") {
         this.description = Translated("\"Own and party\" = your catches and party members' catches; \"Own\" = only your catches.")
     }
 
-    var alertOnAnyReindrake by boolean(false) {
-        this.name = Translated("Alert on any Reindrake spawned in lobby")
-        this.description = Translated("Shows a title and plays a sound when any Reindrake spawned in the lobby, even if it was caught not by you or your party members.")
+    init {
+        separator {
+            this.title = "${AQUA}${BOLD}Sea creatures alert customization"
+        }
     }
 
-    var alertOnPlayerDeath by boolean(true) {
-        this.name = Translated("Alert when you or your party members are killed by a fishing boss")
-        this.description = Translated("Shows a title and plays a sound when you or your party members are killed by a fishing boss.")
+    private val seaCreatureAlertPlaceholders =
+        "${WHITE}{scName}${GRAY} - sea creature name, ${WHITE}{scRarityColor}${GRAY} - sea creature's rarity color; ${WHITE}{scRarityName}${GRAY} - sea creature's rarity (Legendary, Mythic, etc.); ${WHITE}{playerName}${GRAY} - player name (own or party member)."
+
+    val ownSeaCreatureAlertTemplates by obj(SeaCreatureAlertTemplateSettings(
+        catchTitle = RareCatchAlert.DEFAULT_TITLE_OWN,
+        catchSubtitle = RareCatchAlert.DEFAULT_SUBTITLE_OWN,
+        doubleHookTitle = RareCatchAlert.DEFAULT_TITLE_OWN_DOUBLE_HOOK,
+        doubleHookSubtitle = RareCatchAlert.DEFAULT_SUBTITLE_OWN_DOUBLE_HOOK,
+        cocoonTitle = RareCatchAlert.DEFAULT_TITLE_OWN_COCOON,
+        cocoonSubtitle = RareCatchAlert.DEFAULT_SUBTITLE_OWN_COCOON,
+        placeholders = seaCreatureAlertPlaceholders,
+        editTitleKey = "feesh.config.alerts.editSeaCreatureOwnAlertTemplates",
+    )) {
+        this.name = Translated("Sea creature alert - Own")
+        this.description = Translated("Title and subtitle for your own sea creature alerts. Has no effect if alerts are disabled.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
+    }
+
+    val partySeaCreatureAlertTemplates by obj(SeaCreatureAlertTemplateSettings(
+        catchTitle = RareCatchAlert.DEFAULT_TITLE_PARTY,
+        catchSubtitle = RareCatchAlert.DEFAULT_SUBTITLE_PARTY,
+        doubleHookTitle = RareCatchAlert.DEFAULT_TITLE_PARTY_DOUBLE_HOOK,
+        doubleHookSubtitle = RareCatchAlert.DEFAULT_SUBTITLE_PARTY_DOUBLE_HOOK,
+        cocoonTitle = RareCatchAlert.DEFAULT_TITLE_PARTY_COCOON,
+        cocoonSubtitle = RareCatchAlert.DEFAULT_SUBTITLE_PARTY_COCOON,
+        placeholders = seaCreatureAlertPlaceholders,
+        editTitleKey = "feesh.config.alerts.editSeaCreaturePartyAlertTemplates",
+    )) {
+        this.name = Translated("Sea creature alert - Party")
+        this.description = Translated("Title and subtitle for a party member's sea creature alerts. Has no effect if party alerts are disabled.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
+    }
+
+    var seaCreatureAlertDurationTicks by int(RareCatchAlert.DEFAULT_DURATION_TICKS) {
+        this.name = Translated("Duration (ticks)")
+        this.description = Translated("How long the sea creature title stays on screen. 20 ticks = 1 second.")
+        this.range = 1..200
+        this.slider = true
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
+    }
+
+    init {
+        button {
+            title = "Colors & formatting guide"
+            description = "For custom text templates above, please explore the guide explaining color codes and formatting codes."
+            text = "Click to open"
+            onClick {
+                openUriCompat("https://github.com/Sleepy-Panda/Feesh/blob/develop/docs/Colors%20and%20formatting%20guide.md")
+            }
+        }
     }
 
     init {
@@ -81,25 +126,70 @@ object Alerts : CategoryKt("Alerts") {
         this.description = Translated("Shows a title and plays a sound when a rare item has dropped by you or your party members. Sound can be customized for each item from the list.")
     }
 
-    var alertOnRareDropTypes by select(RareDropTypes.ALL, *RareDropTypes.values()) {
+    var alertOnRareDropTypes by select(RareDropTypes.ALL, *RareDropTypes.entries.toTypedArray()) {
         this.name = Translated("Select rare drops to be alerted on")
         this.description = Translated("ALL is equivalent of selecting all items in the list below - you can select it once, to enable all existing and future items in the list.")
-        this.searchTerms = RareDropTypes.values().map { it.displayName }.toList()
+        this.searchTerms = RareDropTypes.entries.map { it.displayName }.toList()
     }
 
-    var alertOnRareDropsSource by enum(AlertSource.OWN_AND_PARTY) {
+    var alertOnRareDropsSource by enum(AlertSource.OWN) {
         this.name = Translated("Alert source")
         this.description = Translated("\"Own and party\" = your drops and party members' drops; \"Own\" = only your drops.")
-    }
-
-    var rareDropAlertShowPriceFor by enum(RareDropPriceScope.OWN_AND_PARTY) {
-        this.name = Translated("Show dropped item price in the title")
-        this.description = Translated("Show the price of the dropped item in the alert. \"Own\" = only for your drops; \"Own and party\" = for your drops and party members' drops; \"Off\" = don't show price.")
     }
 
     var alertOnRareDropsPriceMode by enum(PricingModeWithNpc.SELL_OFFER) {
         this.name = Translated("Rare drop price mode")
         this.description = Translated("Defines how to calculate price for the dropped item.")
+    }
+
+    init {
+        separator {
+            this.title = "${AQUA}${BOLD}Rare drops alert customization"
+        }
+    }
+
+    private val rareDropAlertPlaceholders =
+        "${WHITE}{dropName}${GRAY} - dropped item name; ${WHITE}{dropRarityColor}${GRAY} - item's rarity color; ${WHITE}{playerName}${GRAY} - player name player name (own or party member); ${WHITE}{price}${GRAY} - item price, 0 if unknown; ${WHITE}{magicFind}${GRAY} - magic find, ? if unknown; ${WHITE}{dropNumber}${GRAY} - drop's ordinal number in this session, ? if unknown."
+
+    val ownRareDropAlertTemplates by obj(RareDropAlertTemplateSettings(
+        dropTitle = RareDropAlert.DEFAULT_TITLE_OWN,
+        dropSubtitle = RareDropAlert.DEFAULT_SUBTITLE_OWN,
+        placeholders = rareDropAlertPlaceholders,
+        editTitleKey = "feesh.config.alerts.editRareDropOwnAlertTemplates",
+    )) {
+        this.name = Translated("Rare drop alert - Own")
+        this.description = Translated("Title and subtitle for your own rare drop alerts. Has no effect if alerts are disabled.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
+    }
+
+    val partyRareDropAlertTemplates by obj(RareDropAlertTemplateSettings(
+        dropTitle = RareDropAlert.DEFAULT_TITLE_PARTY,
+        dropSubtitle = RareDropAlert.DEFAULT_SUBTITLE_PARTY,
+        placeholders = rareDropAlertPlaceholders,
+        editTitleKey = "feesh.config.alerts.editRareDropPartyAlertTemplates",
+    )) {
+        this.name = Translated("Rare drop alert - Party")
+        this.description = Translated("Title and subtitle for a party member's rare drop alerts. Has no effect if party alerts are disabled.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
+    }
+
+    var rareDropAlertDurationTicks by int(RareDropAlert.DEFAULT_DURATION_TICKS) {
+        this.name = Translated("Duration (ticks)")
+        this.description = Translated("How long the rare drop title stays on screen. 20 ticks = 1 second.")
+        this.range = 1..200
+        this.slider = true
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
+    }
+
+    init {
+        button {
+            title = "Colors & formatting guide"
+            description = "For custom text templates above, please explore the guide explaining color codes and formatting codes."
+            text = "Click to open"
+            onClick {
+                openUriCompat("https://github.com/Sleepy-Panda/Feesh/blob/develop/docs/Colors%20and%20formatting%20guide.md")
+            }
+        }
     }
 
     init {
@@ -184,7 +274,7 @@ object Alerts : CategoryKt("Alerts") {
         this.description = Translated("Shows a title and plays a sound when the sea creatures nearby are alive for 5+ minutes and will despawn soon. It does not check if those are own or other people's sea creatures. Disabled if you have no fishing rod in your hotbar!")
     }
 
-    var alertOnSeaCreaturesCountThreshold by boolean(true) {
+    var alertOnSeaCreaturesCountThreshold by boolean(false) {
         this.name = Translated("Alert when own/others' sea creatures count hits threshold")
         this.description = Translated("Shows a title and plays a sound when amount of sea creatures nearby hits the specified threshold. It does not check if those are own or other people's sea creatures. Disabled if you have no fishing rod in your hotbar!")
     }
@@ -235,9 +325,9 @@ object Alerts : CategoryKt("Alerts") {
         this.description = Translated("Shows a title and plays a sound when own deployable is about to expire.")
     }
 
-    var alertOnDeployableTypes by select(DeployableTypes.TOTEM_OF_CORRUPTION, *DeployableTypes.values()) {
+    var alertOnDeployableTypes by select(DeployableTypes.TOTEM_OF_CORRUPTION, *DeployableTypes.entries.toTypedArray()) {
         this.name = Translated("Select deployables to be alerted on")
-        this.searchTerms = DeployableTypes.values().map { it.displayName }.toList()
+        this.searchTerms = DeployableTypes.entries.map { it.displayName }.toList()
     }
 
     var deployableExpiresSoonSeconds by int(10) {
@@ -328,9 +418,9 @@ object Alerts : CategoryKt("Alerts") {
         this.searchTerms = listOf(ModVersionConstants.VERSION_1_14_0)
     }
 
-    var alertOnWeatherEventTypes by select(*WeatherEventTypes.values()) {
+    var alertOnWeatherEventTypes by select(*WeatherEventTypes.entries.toTypedArray()) {
         this.name = Translated("Select weather types to be alerted on")
-        this.searchTerms = WeatherEventTypes.values().map { it.displayName }.toList() + ModVersionConstants.VERSION_1_15_0
+        this.searchTerms = WeatherEventTypes.entries.map { it.displayName }.toList() + ModVersionConstants.VERSION_1_15_0
     }
 
     init {
@@ -393,6 +483,16 @@ object Alerts : CategoryKt("Alerts") {
             this.title = "${AQUA}${BOLD}Other"
         }
     }
+    
+    var alertOnAnyReindrake by boolean(false) {
+        this.name = Translated("Alert on any Reindrake spawned in lobby")
+        this.description = Translated("Shows a title and plays a sound when any Reindrake spawned in the lobby, even if it was caught not by you or your party members.")
+    }
+
+    var alertOnPlayerDeath by boolean(true) {
+        this.name = Translated("Alert when you or your party members are killed by a fishing boss")
+        this.description = Translated("Shows a title and plays a sound when you or your party members are killed by a fishing boss.")
+    }
 
     var alertOnNonFishingArmor by boolean(true) {
         this.name = Translated("Alert when no fishing armor equipped")
@@ -428,5 +528,77 @@ object Alerts : CategoryKt("Alerts") {
     var alertOnWormTheFishCaught by boolean(false) {
         this.name = Translated("Alert when a Worm the Fish is caught")
         this.description = Translated("Shows a title and plays a sound when a Worm the Fish is detected in the world (Dirt Rod fishing).")
+    }
+
+    var alertOnFishingWithWrongTool by boolean(false) {
+        this.name = Translated("Alert when trying to fish with a rod-like tool")
+        this.description = Translated("Shows a title and plays a sound when you cast a rod-like tool (Grappling Hook, Zombie Commander Whip) into a fluid for a few seconds. For those who have items looking like a vanilla rod because of resource pack.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
+    }
+}
+
+// Shows as a separate modal window with all those settings
+class SeaCreatureAlertTemplateSettings(
+    catchTitle: String,
+    catchSubtitle: String,
+    doubleHookTitle: String,
+    doubleHookSubtitle: String,
+    cocoonTitle: String,
+    cocoonSubtitle: String,
+    placeholders: String,
+    private val editTitleKey: String,
+) : ObjectKt(), Translatable {
+
+    override fun getTranslationKey(): String = editTitleKey
+
+    var catchTitleTemplate by strings(catchTitle) {
+        this.name = Translated("Catch title")
+        this.description = Translated("${GRAY}Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
+    }
+
+    var catchSubtitleTemplate by strings(catchSubtitle) {
+        this.name = Translated("Catch subtitle")
+        this.description = Translated("${GRAY}Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
+    }
+
+    var doubleHookTitleTemplate by strings(doubleHookTitle) {
+        this.name = Translated("Double hook catch title")
+        this.description = Translated("${GRAY}Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
+    }
+
+    var doubleHookSubtitleTemplate by strings(doubleHookSubtitle) {
+        this.name = Translated("Double hook catch subtitle")
+        this.description = Translated("${GRAY}Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
+    }
+
+    var cocoonTitleTemplate by strings(cocoonTitle) {
+        this.name = Translated("Cocooned title")
+        this.description = Translated("${GRAY}Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
+    }
+
+    var cocoonSubtitleTemplate by strings(cocoonSubtitle) {
+        this.name = Translated("Cocooned subtitle")
+        this.description = Translated("${GRAY}Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
+    }
+}
+
+// Shows as a separate modal window with all those settings
+class RareDropAlertTemplateSettings(
+    dropTitle: String,
+    dropSubtitle: String,
+    placeholders: String,
+    private val editTitleKey: String,
+) : ObjectKt(), Translatable {
+
+    override fun getTranslationKey(): String = editTitleKey
+
+    var dropTitleTemplate by strings(dropTitle) {
+        this.name = Translated("Drop title")
+        this.description = Translated("${GRAY}Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
+    }
+
+    var dropSubtitleTemplate by strings(dropSubtitle) {
+        this.name = Translated("Drop subtitle")
+        this.description = Translated("${GRAY}Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
     }
 }

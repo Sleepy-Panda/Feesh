@@ -18,17 +18,9 @@ enum class ColorCodes(val code: String) {
     RED("§c"),
     LIGHT_PURPLE("§d"),
     YELLOW("§e"),
-    WHITE("§f"),
-
-    COMMON(WHITE.code),
-    UNCOMMON(GREEN.code),
-    RARE(BLUE.code),
-    EPIC(DARK_PURPLE.code),
-    LEGENDARY(GOLD.code),
-    MYTHIC(LIGHT_PURPLE.code),
-    DIVINE(AQUA.code),
-    SPECIAL(RED.code),
-    VERY_SPECIAL(DARK_RED.code);
+    WHITE("§f");
 
     override fun toString(): String = code
 }
+
+val COLOR_CODE_REGEX = Regex("§[0-9a-fA-F]")

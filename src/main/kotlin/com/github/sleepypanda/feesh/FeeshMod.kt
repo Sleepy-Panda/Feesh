@@ -1,5 +1,6 @@
 package com.github.sleepypanda.feesh
 
+import com.github.sleepypanda.feesh.features.shared.*
 import com.github.sleepypanda.feesh.features.alerts.*
 import com.github.sleepypanda.feesh.features.chat.*
 import com.github.sleepypanda.feesh.features.commands.*
@@ -103,6 +104,9 @@ class FeeshMod : ClientModInitializer {
         HidePlayersNearBobber.init()
         HideTadgangNametags.init()
 
+        // Shared
+        RareDropCounter.init()
+
         // Alerts
         RareCatchAlert.init()
         RareDropAlert.init()
@@ -128,6 +132,7 @@ class FeeshMod : ClientModInitializer {
         TrophyFrogDiscoveredAlert.init()
         TrophyFishDiscoveredAlert.init()
         DayNightStartedAlert.init()
+        FishingWithWrongToolAlert.init()
 
         // Chat
         RareCatchMessage.init()

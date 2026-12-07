@@ -1,20 +1,45 @@
-# 1.19.0
+# 1.20.0
+
+Released on: ???
 
 ## Features
 
-- Added setting to customize [Feesh] chat message prefix (text, colors or gradient).
+- Added `{scRarityName}` variable for custom Sea creature alert templates. Insert it into a template to show mob rarity - Legendary, Mythic, etc.
+- Added setting to customize [Feesh] chat message prefix (custom text / colors / gradient).
+
+## Bugfixes
+
+- Fixed Dyes being counted in the profit tracker when clicking them in Vincent menu.
+
+# 1.19.0
+
+Released on: 2026-12-06
+
+## Features
+
+- Added new sea creatures and drops for upcoming Fishing Outpost update.
+- Added settings to customize sea creature catch alert titles/subtitles (own/party, normal and double hook, cocoons).
+- Added settings to customize rare drop alert titles/subtitles (own/party).
+- Adjusted text shown for the default title/subtitle (e.g. hidden own IGN for own catch/drops).
+- **For settings above, you may need to adjust the templates to hide excessive information that you don't want!** Some old settings toggles were dropped in favor of using templates.
+- Added an alert when trying to fish with a rod-like tool (Grappling Hook, Zombie Commander Whip).
+  - [disabled by default] might be useful for those who have items looking like a vanilla rod because of resource pack.
 
 ## Bugfixes
 
 - Fixed setting toggle not being respected for Personal cap alert.
+- (hopefully) Fixed Dye-related features not working for lootshared Dyes, because of them having new message.
+- (hopefully) Fixed parsing of own player name shown in the alerts when conflicting with "New SB Level Colours" from NopoMod.
 
 ## Other
 
-- Updated Gradle to the latest version (9.9.2).
-- Replaced Deftu (DGT) in gradle build flow.
+- Removed support of 26.1.
+- Refactored Gradle build flow, and updated Gradle to the latest version (9.9.2).
 - Replaced a couple of Regex usages with more lightweight checks.
 
 # 1.18.3
+
+Released on: 2026-11-24
 
 ## Bugfixes
 

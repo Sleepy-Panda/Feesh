@@ -116,13 +116,11 @@ object AlertUtils {
     }
 
     private fun showTitle(config: TitleConfig) {
-        FeeshMod.mc.showTitleCompat(
-            Component.literal(config.title),
-            Component.literal(config.subtitle ?: " "),
-            config.fadeIn ?: 0,
-            config.stay ?: 40,
-            config.fadeOut ?: 10,
-        )
+        FeeshMod.mc.gui.hud.apply {
+            setTimes(config.fadeIn ?: 0, config.stay ?: 50, config.fadeOut ?: 10)
+            setTitle(Component.literal(config.title))
+            setSubtitle(Component.literal(config.subtitle ?: " "))
+        }
     }
 
     private fun playSound(sound: SoundConfig) {

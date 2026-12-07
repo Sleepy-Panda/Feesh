@@ -34,6 +34,75 @@ object Chat : CategoryKt("Chat") {
 
     init {
         separator {
+            this.title = "${AQUA}${BOLD}Sea creatures"
+        }
+    }
+
+    var shareRareSeaCreatures by boolean(true) {
+        this.name = Translated("Share sea creatures to the PARTY chat")
+        this.description = Translated("Sends a PARTY chat message when a sea creature is caught by you. Make sure to enable ${YELLOW}Skyblock Settings -> Personal -> Fishing Settings -> Sea Creature Chat")
+    }
+
+    var shareSeaCreaturesList by select(
+        *AlertableSeaCreatureTypes.values().filter { it.isChatShareEnabledByDefault }.toTypedArray(), // Selected by default
+    ) {
+        this.name = Translated("Select sea creatures to share to the PARTY chat")
+        this.searchTerms = AlertableSeaCreatureTypes.values().map { it.displayName }.toList()
+    }
+
+    var shareSeaCreaturesIncludeCocooned by boolean(true) {
+        this.name = Translated("Share cocooned sea creature")
+        this.description = Translated("Also sends a PARTY chat message when selected sea creatures are cocooned by you.")
+    }
+
+    var shareRareSeaCreaturesAllChat by boolean(false) {
+        this.name = Translated("Share rare sea creatures location to the ALL chat")
+        this.description = Translated("""
+${GRAY}Sends an ALL chat message with coordinates when a rare sea creature is caught by you. Can be used if you need help to kill big bosses.
+${RED}Please remember that people may not like spamming and may report you if it becomes annoying!
+${YELLOW}Make sure to enable ${YELLOW}Skyblock Settings -> Personal -> Fishing Settings -> Sea Creature Chat
+""")
+    }
+
+    var shareRareSeaCreaturesTypesAllChat by select(RareSeaCreatureTypesAllChat.THUNDER, *RareSeaCreatureTypesAllChat.values()) {
+        this.name = Translated("Select sea creatures to share location to the ALL chat")
+        this.searchTerms = RareSeaCreatureTypesAllChat.values().map { it.displayName }.toList()
+    }
+
+    var messageOnPlayerDeath by boolean(true) {
+        this.name = Translated("Send a party chat message when killed by a fishing boss")
+        this.description = Translated("Sends a message to the party chat when you are killed by a fishing boss. It enables the alerts for your party members so they can wait for you or laugh at you 😈")
+    }
+
+    init {
+        separator {
+            this.title = "${AQUA}${BOLD}Rare drops"
+        }
+    }
+
+    var messageOnRareDrops by boolean(true) {
+        this.name = Translated("Share rare drops to the PARTY chat")
+        this.description = Translated("Sends a PARTY chat message when a rare item has dropped.")
+    }
+
+    var messageOnRareDropTypes by select(RareDropTypes.ALL, *RareDropTypes.values()) {
+        this.name = Translated("Select rare drops to share to the PARTY chat")
+        this.description = Translated("ALL is equivalent of selecting all items in the list below - you can select it once, to enable all existing and future items in the list.")
+        this.searchTerms = RareDropTypes.values().map { it.displayName }.toList()
+    }
+
+    var includeDropNumberIntoDropMessage by boolean(true) {
+        this.name = Translated("Include drop number")
+        this.description = Translated("${GRAY}Send the drop's ordinal number for the current session in the party chat message.")
+    }
+
+    var includeMagicFindIntoRareDropMessage by boolean(true) {
+        this.name = Translated("Include Magic Find")
+        this.description = Translated("Send the drop's ✯ Magic Find value as part of the party chat message.")
+    }
+
+    init {
+        separator {
             this.title = "${AQUA}${BOLD}Mod chat prefix"
         }
     }
@@ -42,7 +111,7 @@ object Chat : CategoryKt("Chat") {
         strings(ChatUtils.DEFAULT_MOD_PREFIX_TEMPLATE) {
             this.name = Translated("Mod chat prefix template")
             this.description = Translated("Customize text/colors of the [Feesh] prefix added before mod chat messages. Reset or leave empty to use default.")
-            this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
+            this.searchTerms = listOf(ModVersionConstants.VERSION_1_20_0)
         }
     ) { prev, new ->
         if (!prev.contentEquals(new)) {
@@ -115,75 +184,6 @@ object Chat : CategoryKt("Chat") {
                 CompactCatchMessages.sendTestChatMessage()
             }
         }
-    }
-
-    init {
-        separator {
-            this.title = "${AQUA}${BOLD}Sea creatures"
-        }
-    }
-
-    var shareRareSeaCreatures by boolean(true) {
-        this.name = Translated("Share sea creatures to the PARTY chat")
-        this.description = Translated("Sends a PARTY chat message when a sea creature is caught by you. Make sure to enable ${YELLOW}Skyblock Settings -> Personal -> Fishing Settings -> Sea Creature Chat")
-    }
-
-    var shareSeaCreaturesList by select(
-        *AlertableSeaCreatureTypes.values().filter { it.isChatShareEnabledByDefault }.toTypedArray(), // Selected by default
-    ) {
-        this.name = Translated("Select sea creatures to share to the PARTY chat")
-        this.searchTerms = AlertableSeaCreatureTypes.values().map { it.displayName }.toList()
-    }
-
-    var shareSeaCreaturesIncludeCocooned by boolean(true) {
-        this.name = Translated("Share cocooned sea creature")
-        this.description = Translated("Also sends a PARTY chat message when selected sea creatures are cocooned by you.")
-    }
-
-    var shareRareSeaCreaturesAllChat by boolean(false) {
-        this.name = Translated("Share rare sea creatures location to the ALL chat")
-        this.description = Translated("""
-${GRAY}Sends an ALL chat message with coordinates when a rare sea creature is caught by you. Can be used if you need help to kill big bosses.
-${RED}Please remember that people may not like spamming and may report you if it becomes annoying!
-${YELLOW}Make sure to enable ${YELLOW}Skyblock Settings -> Personal -> Fishing Settings -> Sea Creature Chat
-""")
-    }
-
-    var shareRareSeaCreaturesTypesAllChat by select(RareSeaCreatureTypesAllChat.THUNDER, *RareSeaCreatureTypesAllChat.values()) {
-        this.name = Translated("Select sea creatures to share location to the ALL chat")
-        this.searchTerms = RareSeaCreatureTypesAllChat.values().map { it.displayName }.toList()
-    }
-
-    var messageOnPlayerDeath by boolean(true) {
-        this.name = Translated("Send a party chat message when killed by a fishing boss")
-        this.description = Translated("Sends a message to the party chat when you are killed by a fishing boss. It enables the alerts for your party members so they can wait for you or laugh at you 😈")
-    }
-
-    init {
-        separator {
-            this.title = "${AQUA}${BOLD}Rare drops"
-        }
-    }
-
-    var messageOnRareDrops by boolean(true) {
-        this.name = Translated("Share rare drops to the PARTY chat")
-        this.description = Translated("Sends a PARTY chat message when a rare item has dropped.")
-    }
-
-    var messageOnRareDropTypes by select(RareDropTypes.ALL, *RareDropTypes.values()) {
-        this.name = Translated("Select rare drops to share to the PARTY chat")
-        this.description = Translated("ALL is equivalent of selecting all items in the list below - you can select it once, to enable all existing and future items in the list.")
-        this.searchTerms = RareDropTypes.values().map { it.displayName }.toList()
-    }
-
-    var includeDropNumberIntoDropMessage by boolean(true) {
-        this.name = Translated("Include drop number")
-        this.description = Translated("${GRAY}Send the drop's ordinal number for the current session in the party chat message.\n${RED}Requires Fishing Profit Tracker to be enabled! ${GRAY}Drop numbers are reset when Fishing Profit Tracker is reset.")
-    }
-
-    var includeMagicFindIntoRareDropMessage by boolean(true) {
-        this.name = Translated("Include Magic Find")
-        this.description = Translated("Send the drop's ✯ Magic Find value as part of the party chat message.")
     }
   
     init {

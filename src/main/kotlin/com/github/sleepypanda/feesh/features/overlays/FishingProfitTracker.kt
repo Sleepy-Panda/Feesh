@@ -24,7 +24,6 @@ import com.github.sleepypanda.feesh.events.models.TreasureCatchEvent
 import com.github.sleepypanda.feesh.constants.Sounds
 import com.github.sleepypanda.feesh.constants.StarlynContests
 import com.github.sleepypanda.feesh.constants.TrophyFish
-import com.github.sleepypanda.feesh.features.chat.RareDropMessage
 import com.github.sleepypanda.feesh.settings.categories.SoundMode
 import com.github.sleepypanda.feesh.settings.categories.General
 import com.github.sleepypanda.feesh.settings.categories.Overlays
@@ -45,6 +44,7 @@ import com.github.sleepypanda.feesh.utils.data.PersistentDataManager
 import com.github.sleepypanda.feesh.utils.enums.PricingModeWithNpc
 import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.*
+import com.github.sleepypanda.feesh.utils.enums.Rarity.*
 import com.github.sleepypanda.feesh.utils.SoundUtils
 import com.github.sleepypanda.feesh.utils.ItemUtils
 import com.github.sleepypanda.feesh.features.overlays.base.IResettableViewModeTracker
@@ -188,7 +188,6 @@ object FishingProfitTracker : IResettableViewModeTracker {
     override fun resetSessionData(force: Boolean) {
         data.session = FishingProfitSourceData()
         saveData(force)
-        RareDropMessage.reset(force) // TODO Make them not dependent
     }
 
     override fun resetTotalData(force: Boolean) {

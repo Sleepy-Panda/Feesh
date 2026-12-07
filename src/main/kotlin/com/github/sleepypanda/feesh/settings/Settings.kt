@@ -2,6 +2,9 @@ package com.github.sleepypanda.feesh.settings
 
 import com.github.sleepypanda.feesh.FeeshMod
 import com.github.sleepypanda.feesh.constants.RareDropTypes
+import com.github.sleepypanda.feesh.settings.models.AlertableSeaCreatureTypes
+import com.github.sleepypanda.feesh.settings.models.HighlightableSeaCreatureTypes
+import com.github.sleepypanda.feesh.settings.models.HpTrackableSeaCreatureTypes
 import com.github.sleepypanda.feesh.settings.categories.General
 import com.github.sleepypanda.feesh.settings.categories.Alerts
 import com.github.sleepypanda.feesh.settings.categories.Chat
@@ -54,6 +57,13 @@ object Settings : ConfigKt("${FeeshMod.MOD_ID}/config") {
             ).map { it.name }
             addSelectOptions(json, "Alerts", "alertOnRareDropTypes", names)
             addSelectOptions(json, "Chat", "messageOnRareDropTypes", names)
+            json
+        },
+        2 to UnaryOperator { json ->
+            addSelectOptions(json, "Alerts", "alertOnSeaCreaturesList", listOf(AlertableSeaCreatureTypes.HUB_GUARDIAN.name))
+            addSelectOptions(json, "Chat", "shareSeaCreaturesList", listOf(AlertableSeaCreatureTypes.HUB_GUARDIAN.name))
+            addSelectOptions(json, "World Rendering", "highlightSeaCreaturesList", listOf(HighlightableSeaCreatureTypes.HUB_GUARDIAN.name))
+            addSelectOptions(json, "Overlays", "seaCreaturesHpTrackedList", listOf(HpTrackableSeaCreatureTypes.HUB_GUARDIAN.name))
             json
         },
     )

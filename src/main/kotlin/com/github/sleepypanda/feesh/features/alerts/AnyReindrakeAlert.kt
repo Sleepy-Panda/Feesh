@@ -26,10 +26,14 @@ object AnyReindrakeAlert {
             ChatUtils.sendLocalChatWithCommand("Click to warp to Jerry's Workshop spawn point!", "warp jerry", true)
 
             val playerName = PlayerUtils.getFormattedPlayerNameFromPartyChat(event.playerNameAndRank) ?: ""
-            if (isOwnReindrake(playerName) && isRareCatchAlertEnabledForReindrake()) return@runWithCatching
+            val isOwn = isOwnReindrake(playerName)
+            if (isOwn && isRareCatchAlertEnabledForReindrake()) return@runWithCatching
 
             AlertUtils.alert(
-                title = AlertUtils.TitleConfig(SeaCreatures.getTitle(reindrake.name, event.isDoubleHook), playerName),
+                title = AlertUtils.TitleConfig(
+                    title = RareCatchAlert.getCatchTitle(reindrake, event.isDoubleHook, playerName, isOwn),
+                    subtitle = playerName,
+                ),
                 sound = AlertUtils.SoundConfig.McSound(),
                 delayNext = false, // Annoying delay when party member summons it, and 2 alerts played. Needs party members detection logic
             )

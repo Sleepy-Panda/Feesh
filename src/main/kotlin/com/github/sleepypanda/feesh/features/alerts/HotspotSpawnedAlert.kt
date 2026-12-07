@@ -12,6 +12,7 @@ import com.github.sleepypanda.feesh.utils.CommonUtils
 import com.github.sleepypanda.feesh.utils.EntityUtils
 import com.github.sleepypanda.feesh.utils.WaypointUtils
 import com.github.sleepypanda.feesh.utils.WorldUtils
+import com.github.sleepypanda.feesh.utils.enums.COLOR_CODE_REGEX
 import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.*
 import com.github.sleepypanda.feesh.utils.enums.HexColorCodes
@@ -22,7 +23,6 @@ import com.github.sleepypanda.feesh.utils.PlayerUtils
 // What if perk is loaded after hotspot armor stand?
 // No box, half missing nametags in 26.2
 object HotspotSpawnedAlert {
-    private val FORMATTING_COLOR_CODE = Regex("§[0-9a-fA-F]")
     private const val FALLBACK_COLOR_ARGB = 0xFF54FCFC
 
     private val handledHotspotIds = mutableSetOf<Int>() // Hotspot armor stand ID
@@ -87,7 +87,7 @@ object HotspotSpawnedAlert {
     }
 
     private fun getArgbColorByPerk(perkFormatted: String): Long {
-        val colorCode = FORMATTING_COLOR_CODE.find(perkFormatted)?.value?.lowercase() ?: return FALLBACK_COLOR_ARGB
+        val colorCode = COLOR_CODE_REGEX.find(perkFormatted)?.value?.lowercase() ?: return FALLBACK_COLOR_ARGB
         return HexColorCodes.getHexColorCodeForFormattingCode(colorCode) ?: FALLBACK_COLOR_ARGB
     }
 
