@@ -5,7 +5,6 @@ import com.github.sleepypanda.feesh.features.overlays.base.TrackerViewMode
 import com.github.sleepypanda.feesh.events.EventBus
 import com.github.sleepypanda.feesh.events.models.ChatEvent
 import com.github.sleepypanda.feesh.events.models.ClientTickEvent
-import com.github.sleepypanda.feesh.events.models.GameClosedEvent
 import com.github.sleepypanda.feesh.events.models.WorldChangedEvent
 import com.github.sleepypanda.feesh.settings.categories.Overlays
 import com.github.sleepypanda.feesh.utils.CommonUtils
@@ -106,7 +105,6 @@ object ArchfiendDiceProfitTracker : IResettableViewModeTracker {
         EventBus.subscribe(ChatEvent::class, ::onChat)
         EventBus.subscribe(ClientTickEvent::class, ::onClientTick)
         EventBus.subscribe(WorldChangedEvent::class, ::onWorldChanged)
-        EventBus.subscribe(GameClosedEvent::class, ::onGameClosed)
     }
 
     override fun getCurrentViewMode(): TrackerViewMode {
@@ -167,12 +165,6 @@ object ArchfiendDiceProfitTracker : IResettableViewModeTracker {
 
     private fun onWorldChanged(@Suppress("UNUSED_PARAMETER") event: WorldChangedEvent) {
         lastDiceRolledAt = null
-    }
-
-    private fun onGameClosed(@Suppress("UNUSED_PARAMETER") event: GameClosedEvent) {
-        if (Overlays.resetArchfiendDiceProfitTrackerSessionOnGameClosed) {
-            resetOnGameClosed()
-        }
     }
 
     private fun toggleViewMode() {

@@ -7,7 +7,6 @@ import com.github.sleepypanda.feesh.constants.RareDropTypes
 import com.github.sleepypanda.feesh.constants.SeaCreatures
 import com.github.sleepypanda.feesh.events.EventBus
 import com.github.sleepypanda.feesh.events.models.ClientTickEvent
-import com.github.sleepypanda.feesh.events.models.GameClosedEvent
 import com.github.sleepypanda.feesh.events.models.OwnSeaCreatureCaughtEvent
 import com.github.sleepypanda.feesh.events.models.RareDropEvent
 import com.github.sleepypanda.feesh.events.models.WorldChangedEvent
@@ -89,7 +88,6 @@ object MagmaCoreFishingTracker : IResettableViewModeTracker {
         EventBus.subscribe(WorldChangedEvent::class, ::onWorldChanged)
         EventBus.subscribe(OwnSeaCreatureCaughtEvent::class, ::onOwnSeaCreatureCaught)
         EventBus.subscribe(RareDropEvent::class, ::onRareDrop)
-        EventBus.subscribe(GameClosedEvent::class, ::onGameClosed)
     }
 
     override fun onBeforeReset() {
@@ -169,12 +167,6 @@ object MagmaCoreFishingTracker : IResettableViewModeTracker {
         pause()
         lastSeaCreatureCaughtAt = null
         lastMagmaCoreDroppedAt = null
-    }
-
-    private fun onGameClosed(@Suppress("UNUSED_PARAMETER") event: GameClosedEvent) {
-        if (Overlays.resetMagmaCoreFishingTrackerSessionOnGameClosed) {
-            resetOnGameClosed()
-        }
     }
 
     private fun onOwnSeaCreatureCaught(event: OwnSeaCreatureCaughtEvent) {

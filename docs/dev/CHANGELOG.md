@@ -4,7 +4,17 @@ Released on: ???
 
 ## Features
 
+- Added separate trackers data files for Bingo profiles (data-bingo.json) and Alpha network (data-alpha.json), so they no longer mix with your main profile data (data.json).
+  - Data file is switched automatically when the game mode change is confirmed from the scoreboard; while the mode is unknown (right after a world change), the previous file stays active.
+  - Tracker resets (commands, keybinds, GUI buttons) apply to the currently active file only.
+  - On game close, session trackers are auto-reset in all data files, and all files are included in the backup.
+  - Can be disabled via "Separate trackers data for Bingo/Alpha" setting in Overlays category.
+
 ## Bugfixes
+
+## Known issues
+
+- Efficiency tracker, Fishing Festival tracker and Moby-Duck timer keep their in-memory state when switching between Main/Bingo/Alpha (their data is not persisted). To be addressed later.
 
 # 1.19.0
 

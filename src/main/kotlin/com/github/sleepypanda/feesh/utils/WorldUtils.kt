@@ -3,8 +3,10 @@ package com.github.sleepypanda.feesh.utils
 import com.github.sleepypanda.feesh.FeeshMod
 import com.github.sleepypanda.feesh.events.EventBus
 import com.github.sleepypanda.feesh.events.models.ClientTickEvent
+import com.github.sleepypanda.feesh.events.models.GameProfileChangedEvent
 import com.github.sleepypanda.feesh.events.models.WorldChangedEvent
 import com.github.sleepypanda.feesh.utils.ChatUtils.getUnformattedString
+import com.github.sleepypanda.feesh.utils.enums.GameProfile
 import net.minecraft.world.scores.DisplaySlot
 
 object WorldUtils {
@@ -105,6 +107,13 @@ object WorldUtils {
     private var cachedWorldName: String? = null
     private var cachedZoneName: String? = null
 
+    private var lastConfirmedGameProfile: GameProfile = GameProfile.MAIN
+    private var worldChangedAtMs: Long = 0L
+
+    // Right after a world change the scoreboard is absent or stale, so the game profile is treated as unknown
+    // during this window to avoid false "switched to main" detections.
+    private const val PROFILE_UNKNOWN_AFTER_WORLD_CHANGE_MS = 3000L
+
     private const val TICKS_PER_UPDATE = 20
     private var tickCounter = 0
 
@@ -126,6 +135,7 @@ object WorldUtils {
 
     private fun onWorldChanged(@Suppress("UNUSED_PARAMETER") event: WorldChangedEvent) {
         tickCounter = TICKS_PER_UPDATE
+        worldChangedAtMs = System.currentTimeMillis()
         cachedIsInSkyblock = false
         cachedIsOnAlpha = false
         cachedIsOnBingo = false
@@ -153,8 +163,42 @@ object WorldUtils {
 
             cachedZoneName = if (cachedIsInSkyblock && !cachedWorldName.isNullOrEmpty()) {
                 readZoneName()
-            } else null        
+            } else null
+
+            publishGameProfileChangeIfNeeded()
         }
+    }
+
+    private fun publishGameProfileChangeIfNeeded() {
+        val confirmedProfile = readConfirmedGameProfile() ?: return
+        if (confirmedProfile == lastConfirmedGameProfile) return
+
+        lastConfirmedGameProfile = confirmedProfile
+        FeeshMod.LOGGER.info("[Feesh] Game profile changed to $confirmedProfile.")
+        EventBus.publish(GameProfileChangedEvent(confirmedProfile))
+    }
+
+    /**
+     * Returns the current game profile only when it can be positively confirmed from the scoreboard,
+     * or null while the state is unknown (outside of Skyblock, or right after a world change
+     * while the scoreboard is not populated yet).
+     */
+    private fun readConfirmedGameProfile(): GameProfile? {
+        if (!cachedIsInSkyblock) return null
+        if (System.currentTimeMillis() - worldChangedAtMs < PROFILE_UNKNOWN_AFTER_WORLD_CHANGE_MS) return null
+
+        return when {
+            cachedIsOnBingo -> GameProfile.BINGO
+            cachedIsOnAlpha -> GameProfile.ALPHA
+            else -> GameProfile.MAIN
+        }
+    }
+
+    /**
+     * Get the last confirmed game profile (Main / Alpha / Bingo). Defaults to Main before first confirmation.
+     */
+    fun getGameProfile(): GameProfile {
+        return lastConfirmedGameProfile
     }
     
     private fun readWorldName(): String? {

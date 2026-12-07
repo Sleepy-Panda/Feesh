@@ -101,6 +101,11 @@ object Overlays : CategoryKt("Overlays") {
         this.name = Translated("Overlays buttons require Ctrl+Click")
         this.description = Translated("When enabled, overlays buttons (Reset, Pause, switch view mode, and inline +/-/x buttons) only activate on Ctrl+Click, to avoid undesired interactions.")
     }
+
+    var separateDataForBingoAndAlpha by boolean(true) {
+        this.name = Translated("Separate trackers data for Bingo/Alpha")
+        this.description = Translated("Store trackers data separately for Bingo profiles (data-bingo.json) and Alpha network (data-alpha.json), so it does not mix with your main profile data (data.json).")
+    }
     
     init {
         button {

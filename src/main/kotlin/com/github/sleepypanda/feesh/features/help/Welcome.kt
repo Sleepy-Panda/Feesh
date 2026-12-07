@@ -16,11 +16,11 @@ object Welcome {
 
     private fun onWorldChanged(@Suppress("UNUSED_PARAMETER") event: WorldChangedEvent) {
         if (FeeshMod.mc.player == null || FeeshMod.mc.gui == null) return
-        if (PersistentDataManager.feeshData.isWelcomeMessageShown) return
+        if (PersistentDataManager.isWelcomeMessageShown) return
 
         showWelcomeMessage()
-        
-        PersistentDataManager.feeshData.isWelcomeMessageShown = true
+
+        PersistentDataManager.isWelcomeMessageShown = true
         PersistentDataManager.saveFeeshDataToFileAsync()
     }
 
