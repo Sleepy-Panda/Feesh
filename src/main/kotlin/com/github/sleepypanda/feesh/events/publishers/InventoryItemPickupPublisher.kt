@@ -404,6 +404,13 @@ object InventoryItemPickupPublisher {
             return false
         }
 
+        // Clicking on Dye name results in fake item appearing in the inventory
+        fun wasPotentiallyClaimedFromVincent(chestName: String?, categories: List<String>): Boolean {
+            if (chestName == null) return false
+            if (chestName.contains("Dye", ignoreCase = false) && categories.contains(FishingProfitDrops.DYE_CATEGORY)) return true
+            return false
+        }
+
         fun wasPotentiallyClaimedFromHuntingBox(chestName: String?, categories: List<String>): Boolean {
             if (chestName == null) return false
             if (chestName.contains("Hunting Box", ignoreCase = true) && categories.contains(FishingProfitDrops.SHARD_CATEGORY)) return true
@@ -504,6 +511,7 @@ object InventoryItemPickupPublisher {
 
         if (wasPotentiallyClaimedFromBazaar(dropInfo)) return true
         if (wasPotentiallyClaimedFromPetMenu(chestName, dropInfo.itemName)) return true
+        if (wasPotentiallyClaimedFromVincent(chestName, dropInfo.categories)) return true
         if (wasPotentiallyClaimedFromHuntingBox(chestName, dropInfo.categories)) return true
         if (wasPotentiallyCaughtAsTreasureShard(dropInfo)) return true
         if (wasPotentiallyClaimedFromFishingBag(chestName, dropInfo.categories)) return true
