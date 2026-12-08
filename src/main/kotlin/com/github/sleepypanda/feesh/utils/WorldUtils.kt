@@ -12,6 +12,8 @@ object WorldUtils {
     const val HUB = "Hub"
     const val PRIVATE_ISLAND = "Private Island"
     const val CRYSTAL_HOLLOWS = "Crystal Hollows"
+    const val DEEP_CAVERNS = "Deep Caverns"
+    const val GOLEMFORGE = "Golemforge"
     const val DWARVEN_MINES = "Dwarven Mines"
     const val ABANDONED_QUARRY = "Abandoned Quarry"
     const val BACKWATER_BAYOU = "Backwater Bayou"
@@ -47,7 +49,8 @@ object WorldUtils {
         DUNGEON_HUB,
         THE_END,
         GLACITE_MINESHAFTS,
-        SAFARI
+        SAFARI,
+        GOLEMFORGE
     )
 
     val WATER_FISHING_WORLDS = listOf(
@@ -62,6 +65,7 @@ object WorldUtils {
         MOONGLADE_MARSH,
         LOTUS_ATOLL,
         TORRHUS_CANYON,
+        DEEP_CAVERNS,
     )
 
     val HOTSPOT_WORLDS = listOf(
