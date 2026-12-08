@@ -307,13 +307,6 @@ object InventoryItemPickupPublisher {
             if (bookName.isNotBlank()) {
                 slotItemName += " ($bookName)"
             }
-        } else if (slotItemName.endsWith("Exp Boost")) {
-            val loreLines = ItemUtils.getUnformattedLoreLines(stack)
-            val petItemLine = loreLines.find { it.endsWith("PET ITEM") }
-            if (petItemLine != null) {
-                val description = petItemLine.split(" ").firstOrNull() ?: ""
-                slotItemName += " ($description)"
-            }
         } else if (isPet(slotItemName)) {
             val customData = ItemUtils.getCustomData(stack)
             if (customData != null && ItemUtils.getCustomDataId(customData) == "PET") {

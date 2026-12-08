@@ -11,7 +11,7 @@ enum class AlertableSeaCreatureTypes(
 ) {
     ABYSSAL_MINER(SeaCreatureNames.ABYSSAL_MINER, isAlertEnabledByDefault = true, isChatShareEnabledByDefault = true),
     AGARIMOO(SeaCreatureNames.AGARIMOO, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false),
-    ALLIGATOR(SeaCreatureNames.ALLIGATOR, isAlertEnabledByDefault = true, isChatShareEnabledByDefault = true),
+    ALLIGATOR(SeaCreatureNames.ALLIGATOR, isAlertEnabledByDefault = true, isChatShareEnabledByDefault = false),
     ATOLL_CROAKER(SeaCreatureNames.ATOLL_CROAKER, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false),
     BANSHEE(SeaCreatureNames.BANSHEE, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false),
     BAYOU_SLUDGE(SeaCreatureNames.BAYOU_SLUDGE, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false),
@@ -22,7 +22,6 @@ enum class AlertableSeaCreatureTypes(
     BRINELING(SeaCreatureNames.BRINELING, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false),
     CARROT_KING(SeaCreatureNames.CARROT_KING, isAlertEnabledByDefault = true, isChatShareEnabledByDefault = false),
     CATFISH(SeaCreatureNames.CATFISH, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false),
-    DEEP_SEA_PROTECTOR(SeaCreatureNames.DEEP_SEA_PROTECTOR, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false), // TODO delete after Fishing Outpost
     DROWNED_CAPTAIN(SeaCreatureNames.DROWNED_CAPTAIN, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false),
     DUMPSTER_DIVER(SeaCreatureNames.DUMPSTER_DIVER, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false),
     ENT(SeaCreatureNames.ENT, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false),
@@ -41,7 +40,6 @@ enum class AlertableSeaCreatureTypes(
     GREAT_WHITE_SHARK(SeaCreatureNames.GREAT_WHITE_SHARK, isAlertEnabledByDefault = true, isChatShareEnabledByDefault = true),
     GRIM_REAPER(SeaCreatureNames.GRIM_REAPER, isAlertEnabledByDefault = true, isChatShareEnabledByDefault = true),
     GRINCH(SeaCreatureNames.GRINCH, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false),
-    GUARDIAN_DEFENDER(SeaCreatureNames.GUARDIAN_DEFENDER, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false), // TODO delete after Fishing Outpost
     INKLING(SeaCreatureNames.INKLING, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false),
     JUMPIN_JACK(SeaCreatureNames.JUMPIN_JACK, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false),
     LARGE_MITHRIL_GRUBBER(SeaCreatureNames.LARGE_MITHRIL_GRUBBER, isAlertEnabledByDefault = false, isChatShareEnabledByDefault = false),
