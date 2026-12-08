@@ -5,6 +5,9 @@ Released on: ???
 ## Features
 
 - Added `{scRarityName}` variable for custom Sea creature alert templates. Insert it into a template to show mob rarity - Legendary, Mythic, etc.
+- Adjusted drop tables after Fishing Outpost update.
+- Removed alerts for pets (non-Common rarity) that are unobtainable now.
+- Removed "Wrong pets offered to Kat" because of pet changes.
 
 ## Bugfixes
 

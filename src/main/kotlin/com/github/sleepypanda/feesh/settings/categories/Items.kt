@@ -40,17 +40,6 @@ object Items : CategoryKt("Items") {
             TrashBooksHighlighter.setSearchBookNames()
         }
     }
-   
-    var katWrongPetsHighlighter by ObservableEntry(boolean(false) {
-        this.name = Translated("Wrong pets offered to Kat")
-        this.description = Translated(
-            "${GRAY}Highlights Kat's GUI slot when you offer Kat some pets (Epic Megalodon) potentially by mistake. ${DARK_GRAY}For those who regularly gets scammed by Kat, giving her Megalodons instead of George (that's me)."
-        )
-    }) { prev, new ->
-        if (prev != new) {
-            BackgroundHighlighterManager.refreshEnabledHighlighters()
-        }
-    }
 
     init {
         separator {
