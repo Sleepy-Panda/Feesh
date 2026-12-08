@@ -210,6 +210,8 @@ class FeeshMod : ClientModInitializer {
         PauseAllTrackersCommand.init()
         BulkResetFishingSessionCommand.init()
 
+        DataMigrations.runMigrations() // After PersistentDataManager and all features are initialized
+
         LOGGER.info("$MOD_NAME loaded successfully!")
     }
 
