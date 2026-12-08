@@ -252,14 +252,14 @@ class FishingProfitDrops {
                 itemId = "ENCHANTED_SPONGE",
                 itemName = "Enchanted Sponge",
                 itemDisplayName = "${UNCOMMON}Enchanted Sponge",
-                npcPrice = 3_200.0.0,
+                npcPrice = 3_200.0,
                 compactedItemName = "Enchanted Wet Sponge",
             ),
             FishingProfitDropInfo(
                 itemId = "ENCHANTED_WET_SPONGE",
                 itemName = "Enchanted Wet Sponge",
                 itemDisplayName = "${RARE}Enchanted Wet Sponge",
-                npcPrice = 512_000.0.0,
+                npcPrice = 512_000.0,
             ),
             FishingProfitDropInfo(
                 itemId = "CLAY_BALL",
@@ -285,44 +285,20 @@ class FishingProfitDrops {
                 itemId = "SQUID;0",
                 itemName = "[Lvl 1] Squid (COMMON)",
                 itemDisplayName = "${GRAY}[Lvl 1] ${COMMON}Squid",
-                npcPrice = 100.0,
+                npcPrice = 50_000.0,
             ),
-            //FishingProfitDropInfo(
-            //    itemId = "SQUID;1",
-            //    itemName = "[Lvl 1] Squid (UNCOMMON)",
-            //    itemDisplayName = "${GRAY}[Lvl 1] ${UNCOMMON}Squid",
-            //    npcPrice = 500.0,
-            //),
-            //FishingProfitDropInfo(
-            //    itemId = "SQUID;2",
-            //    itemName = "[Lvl 1] Squid (RARE)",
-            //    itemDisplayName = "${GRAY}[Lvl 1] ${RARE}Squid",
-            //    npcPrice = 100_000.0,
-            //),
-            //FishingProfitDropInfo(
-            //    itemId = "SQUID;3",
-            //    itemName = "[Lvl 1] Squid (EPIC)",
-            //    itemDisplayName = "${GRAY}[Lvl 1] ${EPIC}Squid",
-            //    npcPrice = 200_000.0,
-            //),
-            //FishingProfitDropInfo(
-            //    itemId = "SQUID;4",
-            //    itemName = "[Lvl 1] Squid (LEGENDARY)",
-            //    itemDisplayName = "${GRAY}[Lvl 1] ${LEGENDARY}Squid",
-            //    npcPrice = 500_000.0,
-            //),
             FishingProfitDropInfo(
                 itemId = "COAL",
                 itemName = "Coal",
                 itemDisplayName = "${COMMON}Coal",
-                npcPrice = 2.0,
+                npcPrice = 1.0,
                 compactedItemName = "Enchanted Coal",
             ),
             FishingProfitDropInfo(
                 itemId = "ENCHANTED_COAL",
                 itemName = "Enchanted Coal",
                 itemDisplayName = "${UNCOMMON}Enchanted Coal",
-                npcPrice = 320.0,
+                npcPrice = 160.0,
                 compactedItemName = "Enchanted Coal Block",
             ),
             FishingProfitDropInfo(
@@ -1212,20 +1188,20 @@ class FishingProfitDrops {
                 itemId = "ENCHANTED_IRON_BLOCK",
                 itemName = "Enchanted Iron Block",
                 itemDisplayName = "${RARE}Enchanted Iron Block",
-                npcPrice = 51_200.0,
+                npcPrice = 76_800.0,
             ),
             FishingProfitDropInfo(
                 itemId = "GOLD_INGOT",
                 itemName = "Gold Ingot",
                 itemDisplayName = "${COMMON}Gold Ingot",
-                npcPrice = 4.0,
+                npcPrice = 3.0,
                 compactedItemName = "Enchanted Gold Ingot",
             ),
             FishingProfitDropInfo(
                 itemId = "ENCHANTED_GOLD",
                 itemName = "Enchanted Gold Ingot",
                 itemDisplayName = "${UNCOMMON}Enchanted Gold Ingot",
-                npcPrice = 640.0,
+                npcPrice = 480.0,
                 compactedItemName = "Enchanted Gold Block",
             ),
             FishingProfitDropInfo(
@@ -1430,25 +1406,22 @@ class FishingProfitDrops {
             ),
             FishingProfitDropInfo(
                 itemId = "PET_ITEM_FISHING_SKILL_BOOST_UNCOMMON",
-                itemName = "Fishing Exp Boost (UNCOMMON)",
-                itemDisplayName = "${UNCOMMON}Fishing Exp Boost +30%",
-                itemAlternateNames = listOf("Uncommon Fishing Growth Boost"),
+                itemName = "Uncommon Fishing Growth Boost",
+                itemDisplayName = "${UNCOMMON}Uncommon Fishing Growth Boost",
                 npcPrice = null,
                 categories = listOf(PET_ITEM_CATEGORY),
             ),
             FishingProfitDropInfo(
                 itemId = "PET_ITEM_FISHING_SKILL_BOOST_RARE",
-                itemName = "Fishing Exp Boost (RARE)",
-                itemDisplayName = "${RARE}Fishing Exp Boost +40%",
-                itemAlternateNames = listOf("Rare Fishing Growth Boost"),
+                itemName = "Rare Fishing Growth Boost",
+                itemDisplayName = "${RARE}Rare Fishing Growth Boost",
                 npcPrice = null,
                 categories = listOf(PET_ITEM_CATEGORY),
             ),
             FishingProfitDropInfo(
                 itemId = "PET_ITEM_FISHING_SKILL_BOOST_EPIC",
-                itemName = "Fishing Exp Boost (EPIC)",
-                itemDisplayName = "${EPIC}Fishing Exp Boost +50%",
-                itemAlternateNames = listOf("Epic Fishing Growth Boost"),
+                itemName = "Epic Fishing Growth Boost",
+                itemDisplayName = "${EPIC}Epic Fishing Growth Boost",
                 npcPrice = null,
                 categories = listOf(PET_ITEM_CATEGORY),
             ),
@@ -1478,24 +1451,6 @@ class FishingProfitDrops {
                 itemDisplayName = "${GRAY}[Lvl 1] ${COMMON}Flying Fish",
                 npcPrice = 1_000.0, // ???
             ),
-            //FishingProfitDropInfo(
-            //    itemId = "FLYING_FISH;2",
-            //    itemName = "[Lvl 1] Flying Fish (RARE)",
-            //    itemDisplayName = "${GRAY}[Lvl 1] ${RARE}Flying Fish",
-            //    npcPrice = 1_000.0,
-            //),
-            //FishingProfitDropInfo(
-            //    itemId = "FLYING_FISH;3",
-            //    itemName = "[Lvl 1] Flying Fish (EPIC)",
-            //    itemDisplayName = "${GRAY}[Lvl 1] ${EPIC}Flying Fish",
-            //    npcPrice = 100_000.0,
-            //),
-            //FishingProfitDropInfo(
-            //    itemId = "FLYING_FISH;4",
-            //    itemName = "[Lvl 1] Flying Fish (LEGENDARY)",
-            //    itemDisplayName = "${GRAY}[Lvl 1] ${LEGENDARY}Flying Fish",
-            //    npcPrice = 250_000.0,
-            //),
 
             // Hub
             FishingProfitDropInfo(
@@ -1527,12 +1482,14 @@ class FishingProfitDrops {
                 itemName = "Glistening Scale",
                 itemDisplayName = "${LEGENDARY}Glistening Scale",
                 npcPrice = 25_000.0,
+                shouldAnnounceRareDrop = true,
             ),
             FishingProfitDropInfo(
                 itemId = "HYDRA_HEART",
                 itemName = "Hydra Heart",
                 itemDisplayName = "${MYTHIC}Hydra Heart",
                 npcPrice = 50_000.0,
+                shouldAnnounceRareDrop = true,
             ),
 
             // Bayou
@@ -1782,17 +1739,8 @@ class FishingProfitDrops {
             ),
             FishingProfitDropInfo(
                 itemId = "PET_ITEM_FORAGING_SKILL_BOOST_UNCOMMON",
-                itemName = "Foraging Exp Boost (UNCOMMON)", // From Ent
-                itemDisplayName = "${UNCOMMON}Foraging Exp Boost +30%",
-                itemAlternateNames = listOf("Uncommon Foraging Growth Boost"),
-                npcPrice = null,
-                categories = listOf(PET_ITEM_CATEGORY),
-            ),
-            FishingProfitDropInfo(
-                itemId = "PET_ITEM_FORAGING_SKILL_BOOST_EPIC",
-                itemName = "Foraging Exp Boost (EPIC)", // From Ent
-                itemDisplayName = "${EPIC}Foraging Exp Boost +50%",
-                itemAlternateNames = listOf("Epic Foraging Growth Boost"),
+                itemName = "Uncommon Foraging Growth Boost", // From Ent
+                itemDisplayName = "${UNCOMMON}Uncommon Foraging Growth Boost",
                 npcPrice = null,
                 categories = listOf(PET_ITEM_CATEGORY),
             ),
@@ -1847,6 +1795,12 @@ class FishingProfitDrops {
                 itemName = "eroC enotS egrofeR",
                 itemDisplayName = "${RARE}eroC enotS egrofeR",
                 npcPrice = 25_000.0,
+            ),
+            FishingProfitDropInfo(
+                itemId = "GENERATOR_UPGRADE_STONE_LILY_PAD_12",
+                itemName = "Lily Pad Minion XII Upgrade Stone",
+                itemDisplayName = "${LEGENDARY}Lily Pad Minion XII Upgrade Stone",
+                npcPrice = null,
             ),
             FishingProfitDropInfo(
                 itemId = "PRINCE_CROWN_JEWEL",
@@ -2042,9 +1996,8 @@ class FishingProfitDrops {
             ),
             FishingProfitDropInfo(
                 itemId = "PET_ITEM_COMBAT_SKILL_BOOST_EPIC", // From Pyroclastic Worm
-                itemName = "Combat Exp Boost (EPIC)",
-                itemDisplayName = "${EPIC}Combat Exp Boost +50%",
-                itemAlternateNames = listOf("Epic Combat Growth Boost"),
+                itemName = "Epic Combat Growth Boost",
+                itemDisplayName = "${EPIC}Epic Combat Growth Boost",
                 npcPrice = null,
                 categories = listOf(PET_ITEM_CATEGORY),
             ),
@@ -2597,20 +2550,8 @@ class FishingProfitDrops {
                 itemId = "MEGALODON;0",
                 itemName = "[Lvl 1] Megalodon (COMMON)",
                 itemDisplayName = "${GRAY}[Lvl 1] ${COMMON}Megalodon",
-                npcPrice = 500_000.0, // ???
+                npcPrice = 50_000.0, // ???
             ),
-            //FishingProfitDropInfo(
-            //    itemId = "MEGALODON;3",
-            //    itemName = "[Lvl 1] Megalodon (EPIC)",
-            //    itemDisplayName = "${GRAY}[Lvl 1] ${EPIC}Megalodon",
-            //    npcPrice = 500_000.0,
-            //),
-            //FishingProfitDropInfo(
-            //    itemId = "MEGALODON;4",
-            //    itemName = "[Lvl 1] Megalodon (LEGENDARY)",
-            //    itemDisplayName = "${GRAY}[Lvl 1] ${LEGENDARY}Megalodon",
-            //    npcPrice = 2_500_000.0,
-            //),
 
             // The Abandoned Quarry
 

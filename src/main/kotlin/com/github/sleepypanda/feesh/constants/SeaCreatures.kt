@@ -774,7 +774,6 @@ class SeaCreatures {
                 SeaCreatureMessages.TITANOBOA_MESSAGE,
                 true,
                 worlds = listOf(WorldUtils.BACKWATER_BAYOU),
-                hasSpawnImmunity = true,
             ),
 
             // MOONGLADE MARSH

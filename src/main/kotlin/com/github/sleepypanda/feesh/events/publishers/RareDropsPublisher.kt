@@ -6,7 +6,6 @@ import com.github.sleepypanda.feesh.events.models.RareDropEvent
 import com.github.sleepypanda.feesh.events.models.WorldChangedEvent
 import com.github.sleepypanda.feesh.utils.WorldUtils
 import com.github.sleepypanda.feesh.utils.PlayerUtils
-import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
 import com.github.sleepypanda.feesh.utils.enums.Rarity.*
 import com.github.sleepypanda.feesh.utils.ChatUtils.removeFormatting
 import com.github.sleepypanda.feesh.utils.CommonUtils
@@ -17,10 +16,6 @@ object RareDropsPublisher {
     // §6§lRARE DROP! §fEnchanted Book (Caster VI§f) §b(§b+162 Magic Find§b)
     // §6§lRARE DROP! §fEnchanted Book (§d§lFlash 1§f) §b(§b+162 Magic Find§b)
     val RARE_DROP_PATTERN = Regex("^§6§lRARE DROP! (?<item>.+?)( §b\\(§b\\+(?<mf>\\d+). Magic Find§b\\))?$")
-
-
-    // §6§lPET DROP! §6Baby Yeti
-    val PET_DROP_PATTERN = Regex("^§6§lPET DROP! (?<pet>.+)$")
 
     // WOW! [MVP+] MoonTheSadFisher found an Aquamarine Dye #95!
     // WOW! [MVP+] MoonTheSadFisher found a Treasure Dye!
@@ -41,14 +36,6 @@ object RareDropsPublisher {
     // Wow! [MVP+] MoonTheSadFisher found a Phoenix pet!
     // §eWow! §b[MVP§r§c+§r§b] §bMoonTheSadFisher§f §efound a §cPhoenix §epet!
     val PHOENIX_PET_DROP_PATTERN = Regex("^§eWow! (?<playerAndRank>.+?) §efound a §cPhoenix §epet!.*")
-
-    // §6⛃ §6§lGREAT CATCH! §fYou caught a §7[Lvl 1] §9Squid§f!
-    // §d⛃ §d§lOUTSTANDING CATCH! §fYou caught a §7[Lvl 1] §6Squid§f!
-    // SH format with pet rarity:
-    // §6⛃ §r§6§lGREAT CATCH! §r§fYou caught a §r§7[Lvl 1] §f§lCOMMON §fSquid§r§f!
-    // §6⛃ §r§6§lGREAT CATCH! §r§fYou caught a §r§7[Lvl 1] §a§lUNCOMMON §aSquid§r§f!
-    // §d⛃ §r§d§lOUTSTANDING CATCH! §r§fYou caught a §r§7[Lvl 1] §6§lLEGENDARY §6Squid§r§f!
-    val PET_CATCH_PATTERN = Regex("^(§6. (§r)?§6§lGREAT CATCH!|§d. (§r)?§d§lOUTSTANDING CATCH!) (§r)?§fYou caught a (§r)?(§r)?§7\\[Lvl 1] (?<shRarity>(§6§lLEGENDARY |§5§lEPIC |§9§lRARE |§a§lUNCOMMON |§f§lCOMMON ))?+(?<pet>.+?)§f!$")
 
     private data class PendingDyeDrop(val itemName: String, val itemDisplayName: String, val timestamp: Long)
 
@@ -105,25 +92,6 @@ object RareDropsPublisher {
                     EventBus.publish(RareDropEvent(itemNameUnformatted, itemNameFormatted, magicFind))
                     return@onChat
                 }
-            }
-
-            // Will be not needed after Pet Luck rework
-            val petDropMatch = PET_DROP_PATTERN.matchEntire(event.formattedText)
-            if (petDropMatch != null) {
-                val petDisplayName = petDropMatch.groups["pet"]?.value ?: return@onChat
-                val rarityStr = CommonUtils.getRarityDescription(petDisplayName.substring(0, 2))
-                val petName = "${petDisplayName.removeFormatting()} ($rarityStr)"
-                EventBus.publish(RareDropEvent(petName, petDisplayName, null))
-                return@onChat
-            }
-            
-            val petCatchMatch = PET_CATCH_PATTERN.matchEntire(event.formattedText)
-            if (petCatchMatch != null) {
-                val petDisplayName = petCatchMatch.groups.get("pet")?.value ?: return@onChat
-                val rarityStr = CommonUtils.getRarityDescription(petDisplayName.substring(0, 2))
-                val petName = "${petDisplayName.removeFormatting()} ($rarityStr)"
-                EventBus.publish(RareDropEvent(petName, petDisplayName, null))
-                return@onChat
             }
     
             val phoenixMatch = PHOENIX_PET_DROP_PATTERN.matchEntire(event.formattedText)
