@@ -161,7 +161,8 @@ object FishingProfitTracker : IResettableViewModeTracker {
     }
 
     fun migrateLegacyBaitCostItemNames() {
-        listOf(data.session, data.total).forEach { source ->
+        listOf(data.total, data.session).forEach { source ->
+            if (!source.costItems.any()) return@forEach
             source.costItems.forEach { (itemId, entry) ->
                 val modernName = BaitUtils.LEGACY_BAIT_TO_MODERN_NAMES[itemId] ?: return@forEach
                 if (entry.itemName != modernName) {
