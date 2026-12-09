@@ -71,6 +71,7 @@ object DeployablesTimer {
     }
 
     private val DWARVEN_LANTERN_NAME_PREFIXES = listOf(
+        "Golemheart Lantern",
         "Dwarven Lantern",
         "Mithril Lantern",
         "Titanium Lantern",

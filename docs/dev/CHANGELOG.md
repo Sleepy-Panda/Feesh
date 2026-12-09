@@ -8,6 +8,7 @@ Released on: ???
 - Adjusted drop tables after Fishing Outpost update.
 - Removed alerts for pets (non-Common rarity) that are unobtainable now.
 - Removed "Wrong pets offered to Kat" because of pet changes.
+- Added Golemheart Lantern to the deployables tracker/alert.
 
 ## Bugfixes
 
