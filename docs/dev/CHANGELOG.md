@@ -12,6 +12,7 @@ Released on: ???
 ## Bugfixes
 
 - Fixed Dyes being counted in the profit tracker when clicking them in Vincent menu.
+- Migrated outdated bait names in the Fishing profit tracker -> Costs.
 
 # 1.19.0
 
