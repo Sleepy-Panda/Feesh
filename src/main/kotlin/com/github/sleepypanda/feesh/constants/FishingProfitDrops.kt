@@ -277,8 +277,8 @@ class FishingProfitDrops {
             ),
             FishingProfitDropInfo(
                 itemId = "ENCHANTED_CLAY_BLOCK",
-                itemName = "Enchanted Clay Block",
-                itemDisplayName = "${RARE}Enchanted Clay Block",
+                itemName = "Enchanted Clay",
+                itemDisplayName = "${RARE}Enchanted Clay",
                 npcPrice = 76_800.0,
             ),
             FishingProfitDropInfo(
@@ -1408,21 +1408,21 @@ class FishingProfitDrops {
                 itemId = "PET_ITEM_FISHING_SKILL_BOOST_UNCOMMON",
                 itemName = "Uncommon Fishing Growth Boost",
                 itemDisplayName = "${UNCOMMON}Uncommon Fishing Growth Boost",
-                npcPrice = null,
+                npcPrice = 10_000.0,
                 categories = listOf(PET_ITEM_CATEGORY),
             ),
             FishingProfitDropInfo(
                 itemId = "PET_ITEM_FISHING_SKILL_BOOST_RARE",
                 itemName = "Rare Fishing Growth Boost",
                 itemDisplayName = "${RARE}Rare Fishing Growth Boost",
-                npcPrice = null,
+                npcPrice = 25_000.0,
                 categories = listOf(PET_ITEM_CATEGORY),
             ),
             FishingProfitDropInfo(
                 itemId = "PET_ITEM_FISHING_SKILL_BOOST_EPIC",
                 itemName = "Epic Fishing Growth Boost",
                 itemDisplayName = "${EPIC}Epic Fishing Growth Boost",
-                npcPrice = null,
+                npcPrice = 50_000.0,
                 categories = listOf(PET_ITEM_CATEGORY),
             ),
             FishingProfitDropInfo(
@@ -1449,7 +1449,7 @@ class FishingProfitDrops {
                 itemId = "FLYING_FISH;0",
                 itemName = "[Lvl 1] Flying Fish (COMMON)",
                 itemDisplayName = "${GRAY}[Lvl 1] ${COMMON}Flying Fish",
-                npcPrice = 1_000.0, // ???
+                npcPrice = 50_000.0,
             ),
 
             // Hub
@@ -1741,7 +1741,7 @@ class FishingProfitDrops {
                 itemId = "PET_ITEM_FORAGING_SKILL_BOOST_UNCOMMON",
                 itemName = "Uncommon Foraging Growth Boost", // From Ent
                 itemDisplayName = "${UNCOMMON}Uncommon Foraging Growth Boost",
-                npcPrice = null,
+                npcPrice = 10_000.0,
                 categories = listOf(PET_ITEM_CATEGORY),
             ),
             FishingProfitDropInfo(
@@ -1998,7 +1998,7 @@ class FishingProfitDrops {
                 itemId = "PET_ITEM_COMBAT_SKILL_BOOST_EPIC", // From Pyroclastic Worm
                 itemName = "Epic Combat Growth Boost",
                 itemDisplayName = "${EPIC}Epic Combat Growth Boost",
-                npcPrice = null,
+                npcPrice = 50_000.0,
                 categories = listOf(PET_ITEM_CATEGORY),
             ),
             FishingProfitDropInfo(
