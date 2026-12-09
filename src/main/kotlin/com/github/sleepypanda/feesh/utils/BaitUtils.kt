@@ -38,6 +38,9 @@ object BaitUtils {
         EventBus.subscribe(WorldChangedEvent::class, ::onWorldChanged)
     }
 
+    fun resolveModernBaitName(itemId: String, itemName: String): String =
+        LEGACY_BAIT_TO_MODERN_NAMES[itemId] ?: itemName
+
     fun getBaitDisplayName(): String = lastBaitDisplayName
 
     fun getBaitRemaining(): Int? = lastBaitRemaining
