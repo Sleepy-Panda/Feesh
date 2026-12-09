@@ -5,15 +5,16 @@ Released on: ???
 ## Features
 
 - Added `{scRarityName}` variable for custom Sea creature alert templates. Insert it into a template to show mob rarity - Legendary, Mythic, etc.
-- Adjusted drop tables after Fishing Outpost update.
-- Removed alerts for pets (non-Common rarity) that are unobtainable now.
-- Removed "Wrong pets offered to Kat" because of pet changes.
+- Adjusted drop tables after the Fishing Outpost update.
+- Added Common fishing pets for alert/pchat settings, and removed non-Common pet rarities that are not dropping from sea creatures anymore.
+- Removed "Wrong pets offered to Kat" because of pet drop changes.
 - Added Golemheart Lantern to the deployables tracker/alert.
 
 ## Bugfixes
 
 - Fixed fishing Dyes being counted in the Fishing profit tracker when clicking them in Vincent menu.
 - Migrated outdated bait names in the Fishing profit tracker -> Costs.
+- Ignore last bazaar order sent to sacks from counting in the Fishing profit tracker.
 
 # 1.19.0
 
