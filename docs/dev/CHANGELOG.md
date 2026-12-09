@@ -1,6 +1,6 @@
 # 1.20.0
 
-Released on: ???
+Released on: 2026-12-09
 
 ## Features
 
