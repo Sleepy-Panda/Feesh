@@ -1,6 +1,7 @@
 package com.github.sleepypanda.feesh.constants
 
 object ModVersionConstants {
+    const val VERSION_1_21_0 = "1.21.0"
     const val VERSION_1_20_0 = "1.20.0"
     const val VERSION_1_19_0 = "1.19.0"
     const val VERSION_1_18_0 = "1.18.0"
