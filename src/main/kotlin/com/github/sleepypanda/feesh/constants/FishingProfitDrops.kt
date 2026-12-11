@@ -2550,7 +2550,7 @@ class FishingProfitDrops {
                 itemId = "MEGALODON;0",
                 itemName = "[Lvl 1] Megalodon (COMMON)",
                 itemDisplayName = "${GRAY}[Lvl 1] ${COMMON}Megalodon",
-                npcPrice = 50_000.0, // ???
+                npcPrice = 100_000.0,
             ),
 
             // The Abandoned Quarry

@@ -2,6 +2,10 @@
 
 Released on: ???
 
+## Bugfixes
+
+- Fixed NPC prices for new common pets.
+
 # 1.20.0
 
 Released on: 2026-12-09
