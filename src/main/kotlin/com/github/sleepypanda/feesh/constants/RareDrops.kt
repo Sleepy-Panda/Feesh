@@ -283,7 +283,7 @@ class RareDrops {
                 id = "FLYING_FISH;0",
                 itemName = RareDropTypes.FLYING_FISH_COMMON.displayName,
                 rarityColorCode = COMMON.rarityColorCode,
-                npcPrice = 1_000, // ???
+                npcPrice = 50_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_WOW
             ),
@@ -291,7 +291,7 @@ class RareDrops {
                 id = "MEGALODON;0",
                 itemName = RareDropTypes.MEGALODON_COMMON.displayName,
                 rarityColorCode = COMMON.rarityColorCode,
-                npcPrice = 500_000, // ???
+                npcPrice = 100_000,
                 isExtremelyRare = false,
                 defaultSoundFileName = Sounds.FEESH_WOW
             ),
