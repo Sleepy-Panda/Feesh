@@ -20,10 +20,11 @@ object PartyChatCommands {
     const val HELP_COMMAND_NAME = "feeshPartyCommandsHelp"
 
     private const val COMMAND_PREFIX = "!feesh"
+    private const val COMMAND_PREFIX_SHORT = "!f"
     private const val RESPONSE_COOLDOWN_MS = 4_000L
     private const val OWN_COMMAND_RESPONSE_DELAY_MS = 1_000L
 
-    private val COMMAND_PATTERN = Regex("^${COMMAND_PREFIX}\\s+(?<args>.+)$", RegexOption.IGNORE_CASE)
+    private val COMMAND_PATTERN = Regex("^!(?:feesh|f)\\s+(?<args>.+)$", RegexOption.IGNORE_CASE)
 
     private var cooldownUntil = 0L
     private var scheduledMessage: String? = null
@@ -50,7 +51,7 @@ object PartyChatCommands {
     private fun showHelp() {
         val chatBreak = "${GRAY}${ChatUtils.getChatBreak("-")}"
         ChatUtils.sendLocalChat(chatBreak)
-        ChatUtils.sendLocalChat("${WHITE}Possible ${AQUA}!feesh ${WHITE}party chat commands:", true)
+        ChatUtils.sendLocalChat("${WHITE}Possible ${AQUA}!feesh${WHITE}/${AQUA}!f ${WHITE}party chat commands:", true)
         COMMANDS_LINES.forEach { ChatUtils.sendLocalChat(it) }
         ChatUtils.sendLocalChat(chatBreak)
     }
@@ -59,15 +60,16 @@ object PartyChatCommands {
         CommonUtils.runWithCatching("Failed to process party chat command") {
             if (!WorldUtils.isInSkyblock()) return
             if (!Chat.enablePartyCommands) return
-            if (!event.messagePayload.startsWith(COMMAND_PREFIX, ignoreCase = true)) return
-    
+
+            val payload = event.messagePayload.removeFormatting().trim()
+            if (!payload.startsWith(COMMAND_PREFIX, ignoreCase = true) && !payload.startsWith(COMMAND_PREFIX_SHORT, ignoreCase = true)) return
+
             val now = System.currentTimeMillis()
             if (now < cooldownUntil) {
                 ChatUtils.sendLocalChat("${RED}Responding to the party chat command is on cooldown.")
                 return
             }
-    
-            val payload = event.messagePayload.removeFormatting().trim()
+
             val args = COMMAND_PATTERN.matchEntire(payload)?.groups?.get("args")?.value?.trim() ?: return
             val commandWithArgs = args.lowercase()
     
@@ -91,7 +93,7 @@ object PartyChatCommands {
             } ?: return
     
             cooldownUntil = now + RESPONSE_COOLDOWN_MS // Prevent spamming back to the pchat if someone sends a lot of commands
-            if (isOwnPartyMessage(event.rankAndPlayer)) { // !feesh command message is just sent and player can't send another message right away
+            if (isOwnPartyMessage(event.rankAndPlayer)) { // command message is just sent and player can't send another message right away
             scheduledMessage = message
             scheduledMessageSendAt = now + OWN_COMMAND_RESPONSE_DELAY_MS
                 return
