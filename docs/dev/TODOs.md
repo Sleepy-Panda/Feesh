@@ -4,10 +4,6 @@
 
 - Test each release in 26.x
 
-## Fishing outpost revamp
-
-https://hypixel.net/threads/november-18-sven-packmaster-tier-5-fishing-outpost-revamp-alpha-testing.6172091/#-%E2%96%BA-fishing-outpost-revamp
-
 ## 0.24.5
 
 Newly released - https://hypixel.net/threads/hypixel-skyblock-0-24-5-assorted-qol-changes.6094244/

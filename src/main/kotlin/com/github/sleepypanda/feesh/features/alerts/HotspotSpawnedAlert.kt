@@ -37,6 +37,7 @@ object HotspotSpawnedAlert {
     private fun onHotspotNametagLoaded(event: HotspotNametagLoadedEvent) {
         if (!Alerts.alertOnHotspotSeen || !WorldUtils.isInSkyblock() || !WorldUtils.isInHotspotFishingWorld() || !PlayerUtils.hasFishingRodInHotbar()) return
         if (handledHotspotIds.contains(event.hotspotArmorStandId)) return
+        if (!isAlertableHotspotPerk(event.perkUnformatted)) return
         handledHotspotIds.add(event.hotspotArmorStandId)
 
         CommonUtils.runWithCatching("Failed to announce Hotspot spawned") {
@@ -84,6 +85,12 @@ object HotspotSpawnedAlert {
     private fun onWorldChanged(@Suppress("UNUSED_PARAMETER") event: WorldChangedEvent) {
         renderedWaypointIds.clear()
         handledHotspotIds.clear()
+    }
+
+    private fun isAlertableHotspotPerk(perkUnformatted: String): Boolean {
+        val filters = Alerts.alertOnHotspotPerksFilter.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+        if (filters.isEmpty()) return true
+        return filters.any { perkUnformatted.contains(it, ignoreCase = true) }
     }
 
     private fun getArgbColorByPerk(perkFormatted: String): Long {
