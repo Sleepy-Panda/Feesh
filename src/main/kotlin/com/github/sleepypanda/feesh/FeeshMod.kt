@@ -132,6 +132,7 @@ class FeeshMod : ClientModInitializer {
         TrophyFrogDiscoveredAlert.init()
         TrophyFishDiscoveredAlert.init()
         DayNightStartedAlert.init()
+        FishingWithWrongToolAlert.init()
 
         // Chat
         RareCatchMessage.init()
@@ -181,7 +182,6 @@ class FeeshMod : ClientModInitializer {
         MoveGuis.init() // After all overlays are initialized and registered FeeshGui objects
 
         // Items
-        KatWrongPetsHighlighter.init()
         TrashBooksHighlighter.init()
         BackgroundHighlighterManager.init() // After all highlighters are initialized and registered
 
@@ -209,6 +209,8 @@ class FeeshMod : ClientModInitializer {
         SetTrackerDropsCommand.init()
         PauseAllTrackersCommand.init()
         BulkResetFishingSessionCommand.init()
+
+        DataMigrations.runMigrations() // After PersistentDataManager and all features are initialized
 
         LOGGER.info("$MOD_NAME loaded successfully!")
     }

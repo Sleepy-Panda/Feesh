@@ -10,19 +10,13 @@ import com.github.sleepypanda.feesh.settings.categories.WorldRendering
 import com.github.sleepypanda.feesh.settings.models.HighlightableSeaCreatureTypes
 import com.github.sleepypanda.feesh.utils.WorldUtils
 import com.github.sleepypanda.feesh.utils.EntityUtils
-import com.github.sleepypanda.feesh.utils.enums.ColorCodes
 import com.github.sleepypanda.feesh.utils.enums.HexColorCodes
 import kotlin.jvm.JvmField
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Display.ItemDisplay
-//#if MC >= 26.2
-//$$ import net.minecraft.world.entity.monster.cubemob.MagmaCube
-//$$ import net.minecraft.world.entity.monster.cubemob.Slime
-//#else
-import net.minecraft.world.entity.monster.MagmaCube
-import net.minecraft.world.entity.monster.Slime
-//#endif
+import net.minecraft.world.entity.monster.cubemob.MagmaCube
+import net.minecraft.world.entity.monster.cubemob.Slime
 import net.minecraft.world.entity.player.Player
 
 object RareMobHighlight {
@@ -97,15 +91,9 @@ object RareMobHighlight {
 
         entities.add(mobEntity)
 
+        val rarityColor = scInfo?.let { HexColorCodes.getHexColorForRarity(it.rarityColorCode) }?.rgbColorCode
         val color = when {
-            scInfo?.rarityColorCode == ColorCodes.COMMON.code -> HexColorCodes.COMMON.rgbColorCode
-            scInfo?.rarityColorCode == ColorCodes.UNCOMMON.code -> HexColorCodes.UNCOMMON.rgbColorCode
-            scInfo?.rarityColorCode == ColorCodes.RARE.code -> HexColorCodes.RARE.rgbColorCode
-            scInfo?.rarityColorCode == ColorCodes.EPIC.code -> HexColorCodes.EPIC.rgbColorCode
-            scInfo?.rarityColorCode == ColorCodes.LEGENDARY.code -> HexColorCodes.LEGENDARY.rgbColorCode
-            scInfo?.rarityColorCode == ColorCodes.MYTHIC.code -> HexColorCodes.MYTHIC.rgbColorCode
-            scInfo?.rarityColorCode == ColorCodes.DIVINE.code -> HexColorCodes.DIVINE.rgbColorCode
-            scInfo?.rarityColorCode == ColorCodes.SPECIAL.code -> HexColorCodes.SPECIAL.rgbColorCode
+            rarityColor != null -> rarityColor
             cleanName == HighlightableSeaCreatureTypes.FLIPFLOPPER.displayName || cleanName == HighlightableSeaCreatureTypes.SEASHINE.displayName ->
                 HexColorCodes.DIVINE.rgbColorCode
             cleanName == HighlightableSeaCreatureTypes.JAWBUS_FOLLOWER.displayName || cleanName == HighlightableSeaCreatureTypes.WIKI_TIKI_LASER_TOTEM.displayName ->

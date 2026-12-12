@@ -1,6 +1,6 @@
 # Feesh Mod
 
-`Feesh` is a Fabric 26.1 / 26.2 / 26.3 mod for Hypixel Skyblock. It introduces many fishing-related QOL features. Do `/feesh`, set up the mod, and enjoy fishing! <3
+`Feesh` is a Fabric 26.2 / 26.3 mod for Hypixel Skyblock. It introduces many fishing-related QOL features. Do `/feesh`, set up the mod, and enjoy fishing! <3
 
 This mod is an evolution of [FeeshNotifier ChatTriggers module](https://chattriggers.com/modules/v/FeeshNotifier) made for earlier MC versions.
 
@@ -30,13 +30,6 @@ If you want early access to the pre-releases, GitHub automatically builds every 
 If you want early access to the pre-releases, Github automatically builds every version pushed to `develop` branch. They can be found in Actions - (select latest action) - Artifacts - find attached `.zip` which contains `.jar` file(s). **THOSE MAY BE UNSTABLE** as they are features in active development, probably not tested enough.
 
 ## Dependencies
-
-### 26.1
-
-Required Minecraft version is **26.1.x** (Fabric loader 0.19.2+).
-
-This mod requires [Fabric API](https://modrinth.com/mod/fabric-api) and [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin) mods for 26.1.x.
-Required Java version is 25+.
 
 ### 26.2
 
@@ -93,6 +86,7 @@ Required Java version is 25+.
 - **Trophy Frog discovered alert** — Alerts when a new Trophy Frog is discovered.
 - **Trophy Fish discovered alert** — Alerts when a new Trophy Fish is discovered.
 - **Alert when out of air** — Alerts when you are almost out of air (Moonglade Marsh, Torrhus Canyon).
+- **Alert when trying to fish with a rod-like tool** — Alerts when trying to fish with a Grappling Hook, Zombie Commander Whip.
 
 ### Chat
 
@@ -142,7 +136,6 @@ Required Java version is 25+.
 ## Items
 
 - **Trash enchanted books** — Highlights slots containing trash enchanted books flooding your inventory while fishing. Helps quickly find books to throw away or insta-sell.
-- **Wrong pets offered to Kat** — Highlights Kat's GUI slot when potentially wrong pets (e.g. Epic Megalodon) are offered by mistake.
 - **Thunder Bottle charge progress** — Renders Thunder / Storm / Hurricane Bottle charge percentage in the item slot.
 - **Moby-Duck progress** — Renders Moby-Duck evolving percentage in the item slot.
 - **Auto-recomb flag** — Renders recomb upgrade flag (`R`) for auto-recombobulated fishing drops in the item slot.

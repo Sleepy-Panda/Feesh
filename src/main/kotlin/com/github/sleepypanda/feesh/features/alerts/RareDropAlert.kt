@@ -17,7 +17,6 @@ import com.github.sleepypanda.feesh.utils.CommonUtils
 import com.github.sleepypanda.feesh.utils.PlayerUtils
 import com.github.sleepypanda.feesh.utils.WorldUtils
 import com.github.sleepypanda.feesh.utils.PriceUtils
-import com.github.sleepypanda.feesh.utils.data.CustomSoundsManager
 import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.*
 import com.github.sleepypanda.feesh.utils.enums.PricingModeWithNpc
@@ -26,10 +25,10 @@ import com.github.sleepypanda.feesh.utils.ChatUtils.removeFormatting
 object RareDropAlert {
     // {price} includes its sign and color: green + for NORMAL, green +x2 for DOUBLED, red - for DELETED.
     // {highClassHelmetProc} resolves to a leading-space-prefixed colored DOUBLED/DELETED text, or an empty string for NORMAL.
-    val DEFAULT_TITLE_OWN = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber} ${GRAY}({price} ${GOLD}coins${GRAY})$RESET{highClassHelmetProc}"
-    val DEFAULT_SUBTITLE_OWN = "{playerName}$RESET{highClassHelmetProc}"
-    val DEFAULT_TITLE_PARTY = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber}$RESET{highClassHelmetProc}"
-    val DEFAULT_SUBTITLE_PARTY = "{playerName}$RESET{highClassHelmetProc}"
+    val DEFAULT_TITLE_OWN = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber}$RESET"
+    val DEFAULT_SUBTITLE_OWN = "${GREEN}+ ${GOLD}{price} ${WHITE}coins$RESET"
+    val DEFAULT_TITLE_PARTY = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber}$RESET"
+    val DEFAULT_SUBTITLE_PARTY = "{playerName}$RESET"
     const val DEFAULT_DURATION_TICKS = 80 // 4 seconds
 
     // §9Компания §8> §b[MVP] PivoTheSadFisher§f: --> A Deep Sea Orb has dropped <--
@@ -103,11 +102,10 @@ object RareDropAlert {
             RareDropGamblingOutcome.NORMAL -> ""
         }
 
-        val soundFileName = CustomSoundsManager.getDropSoundData(dropInfo.id)?.source
         val sound = when {
             General.soundMode == SoundMode.MEME && gamblingOutcome == RareDropGamblingOutcome.DELETED -> AlertUtils.SoundConfig.CustomSound(Sounds.FEESH_SAD_TROMBONE)
-            General.soundMode == SoundMode.MEME -> AlertUtils.SoundConfig.CustomSound(soundFileName)
-            General.soundMode == SoundMode.NORMAL && !isOwnDrop -> AlertUtils.SoundConfig.McSound() // SkyBlock already plays the rare drop sound for own drops.
+            General.soundMode == SoundMode.MEME -> AlertUtils.SoundConfig.CustomSound(Alerts.customRareDropAlertSounds.getRareDropSound(dropInfo.id))
+            General.soundMode == SoundMode.NORMAL -> AlertUtils.SoundConfig.McSound()
             else -> null
         }
 

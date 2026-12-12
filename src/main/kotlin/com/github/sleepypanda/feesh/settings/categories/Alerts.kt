@@ -7,6 +7,8 @@ import com.github.sleepypanda.feesh.constants.ModVersionConstants
 import com.github.sleepypanda.feesh.constants.RareDropTypes
 import com.github.sleepypanda.feesh.features.alerts.RareCatchAlert
 import com.github.sleepypanda.feesh.features.alerts.RareDropAlert
+import com.github.sleepypanda.feesh.settings.models.CustomRareDropSoundSettings
+import com.github.sleepypanda.feesh.settings.models.CustomSeaCreatureSoundSettings
 import com.github.sleepypanda.feesh.utils.enums.DeployableTypes
 import com.github.sleepypanda.feesh.utils.enums.PricingModeWithNpc
 import com.github.sleepypanda.feesh.utils.enums.WeatherEventTypes
@@ -64,7 +66,7 @@ object Alerts : CategoryKt("Alerts") {
     }
 
     private val seaCreatureAlertPlaceholders =
-        "${WHITE}{scName}${GRAY} - sea creature name, ${WHITE}{scRarityColor}${GRAY} - sea creature's rarity color; ${WHITE}{playerName}${GRAY} - player name (own or party member)."
+        "${WHITE}{scName}${GRAY} - sea creature name, ${WHITE}{scRarityColor}${GRAY} - sea creature's rarity color; ${WHITE}{scRarityName}${GRAY} - sea creature's rarity (Legendary, Mythic, etc.); ${WHITE}{playerName}${GRAY} - player name (own or party member)."
 
     val ownSeaCreatureAlertTemplates by obj(SeaCreatureAlertTemplateSettings(
         catchTitle = RareCatchAlert.DEFAULT_TITLE_OWN,
@@ -113,6 +115,12 @@ object Alerts : CategoryKt("Alerts") {
                 openUriCompat("https://github.com/Sleepy-Panda/Feesh/blob/develop/docs/Colors%20and%20formatting%20guide.md")
             }
         }
+    }
+
+    val customSeaCreatureAlertSounds by obj(CustomSeaCreatureSoundSettings()) {
+        this.name = Translated("Sea creature alert sounds")
+        this.description = Translated("Sound played for each sea creature alert when in Meme sound mode.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0)
     }
 
     init {
@@ -190,6 +198,12 @@ object Alerts : CategoryKt("Alerts") {
                 openUriCompat("https://github.com/Sleepy-Panda/Feesh/blob/develop/docs/Colors%20and%20formatting%20guide.md")
             }
         }
+    }
+
+    val customRareDropAlertSounds by obj(CustomRareDropSoundSettings()) {
+        this.name = Translated("Rare drop alert sounds")
+        this.description = Translated("Sound played for each rare drop alert when in Meme sound mode.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0)
     }
 
     init {
@@ -528,6 +542,12 @@ object Alerts : CategoryKt("Alerts") {
     var alertOnWormTheFishCaught by boolean(false) {
         this.name = Translated("Alert when a Worm the Fish is caught")
         this.description = Translated("Shows a title and plays a sound when a Worm the Fish is detected in the world (Dirt Rod fishing).")
+    }
+
+    var alertOnFishingWithWrongTool by boolean(false) {
+        this.name = Translated("Alert when trying to fish with a rod-like tool")
+        this.description = Translated("Shows a title and plays a sound when you cast a rod-like tool (Grappling Hook, Zombie Commander Whip) into a fluid for a few seconds. For those who have items looking like a vanilla rod because of resource pack.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_19_0)
     }
 }
 

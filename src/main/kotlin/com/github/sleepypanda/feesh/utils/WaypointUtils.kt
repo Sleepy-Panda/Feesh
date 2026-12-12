@@ -7,12 +7,10 @@ import com.github.sleepypanda.feesh.events.models.LevelCollectSubmitsEvent
 import com.github.sleepypanda.feesh.events.models.WorldChangedEvent
 import com.mojang.blaze3d.vertex.PoseStack
 import net.minecraft.client.gui.Font
-//#if MC >= 26.2
-//$$ import net.fabricmc.fabric.api.client.rendering.v1.FabricOrderedSubmitNodeCollector
-//$$ import net.fabricmc.fabric.api.client.rendering.v1.SubmitRenderPhases
-//$$ import net.minecraft.client.renderer.feature.TextFeatureRenderer
-//$$ import org.joml.Matrix4f
-//#endif
+import net.fabricmc.fabric.api.client.rendering.v1.FabricOrderedSubmitNodeCollector
+import net.fabricmc.fabric.api.client.rendering.v1.SubmitRenderPhases
+import net.minecraft.client.renderer.feature.TextFeatureRenderer
+import org.joml.Matrix4f
 import net.minecraft.client.renderer.SubmitNodeCollector
 import net.minecraft.client.renderer.blockentity.BeaconRenderer
 import net.minecraft.client.renderer.state.level.CameraRenderState
@@ -233,51 +231,35 @@ object WaypointUtils {
         matrices.scale(scale, -scale, scale)
         val formatted = FormattedCharSequence { sink -> StringDecomposer.iterateFormatted(text, Style.EMPTY, sink) }
         val x = -FeeshMod.mc.font.width(text) / 2f
-        //#if MC >= 26.2
-        //$$ val mode = if (throughWalls) Font.DisplayMode.SEE_THROUGH else Font.DisplayMode.POLYGON_OFFSET
-        //$$ if (throughWalls) {
-        //$$     (collector as FabricOrderedSubmitNodeCollector).submitCustom(
-        //$$         SubmitRenderPhases.AFTER_TERRAIN,
-        //#if MC >= 26.3
-        //$$         TextFeatureRenderer.Submit(
-        //$$             Matrix4f(matrices.last().pose()),
-        //$$             mode,
-        //$$             LightCoordsUtil.FULL_BRIGHT,
-        //$$             TextFeatureRenderer.Content.Text(x, 1f, formatted, shadow, TEXT_COLOR, 0, 0),
-        //$$         ),
-        //#else
-        //$$         TextFeatureRenderer.Submit(
-        //$$             Matrix4f(matrices.last().pose()),
-        //$$             x,
-        //$$             1f,
-        //$$             formatted,
-        //$$             shadow,
-        //$$             mode,
-        //$$             LightCoordsUtil.FULL_BRIGHT,
-        //$$             TEXT_COLOR,
-        //$$             0,
-        //$$             0,
-        //$$         ),
-        //#endif
-        //$$     )
-        //$$ } else {
-        //$$     collector.submitText(matrices, x, 1f, formatted, shadow, mode, LightCoordsUtil.FULL_BRIGHT, TEXT_COLOR, 0, 0)
-        //$$ }
-        //#else
-        val mode = if (throughWalls) Font.DisplayMode.SEE_THROUGH else Font.DisplayMode.NORMAL
-        collector.submitText(
-            matrices,
-            x,
-            1f,
-            formatted,
-            shadow,
-            mode,
-            LightCoordsUtil.FULL_BRIGHT,
-            TEXT_COLOR,
-            0,
-            0,
-        )
-        //#endif
+        val mode = if (throughWalls) Font.DisplayMode.SEE_THROUGH else Font.DisplayMode.POLYGON_OFFSET
+        if (throughWalls) {
+            (collector as FabricOrderedSubmitNodeCollector).submitCustom(
+                SubmitRenderPhases.AFTER_TERRAIN,
+                //#if MC >= 26.3
+                //$$ TextFeatureRenderer.Submit(
+                //$$     Matrix4f(matrices.last().pose()),
+                //$$     mode,
+                //$$     LightCoordsUtil.FULL_BRIGHT,
+                //$$     TextFeatureRenderer.Content.Text(x, 1f, formatted, shadow, TEXT_COLOR, 0, 0),
+                //$$ ),
+                //#else
+                TextFeatureRenderer.Submit(
+                    Matrix4f(matrices.last().pose()),
+                    x,
+                    1f,
+                    formatted,
+                    shadow,
+                    mode,
+                    LightCoordsUtil.FULL_BRIGHT,
+                    TEXT_COLOR,
+                    0,
+                    0,
+                ),
+                //#endif
+            )
+        } else {
+            collector.submitText(matrices, x, 1f, formatted, shadow, mode, LightCoordsUtil.FULL_BRIGHT, TEXT_COLOR, 0, 0)
+        }
     }
 
     private fun removeCloseWaypoints() {

@@ -17,18 +17,17 @@ import com.github.sleepypanda.feesh.utils.AlertUtils
 import com.github.sleepypanda.feesh.utils.CommonUtils
 import com.github.sleepypanda.feesh.utils.PlayerUtils
 import com.github.sleepypanda.feesh.utils.WorldUtils
-import com.github.sleepypanda.feesh.utils.data.CustomSoundsManager
 import com.github.sleepypanda.feesh.utils.enums.ColorCodes.RED
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.BOLD
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.RESET
 
 object RareCatchAlert {
     val DEFAULT_TITLE_OWN = "{scRarityColor}$BOLD{scName}$RESET"
-    val DEFAULT_SUBTITLE_OWN = "{playerName}$RESET"
+    val DEFAULT_SUBTITLE_OWN = ""
     val DEFAULT_TITLE_OWN_DOUBLE_HOOK = "{scRarityColor}$BOLD{scName}$RESET $RED${BOLD}X2$RESET"
-    val DEFAULT_SUBTITLE_OWN_DOUBLE_HOOK = "{playerName}$RESET"
+    val DEFAULT_SUBTITLE_OWN_DOUBLE_HOOK = ""
     val DEFAULT_TITLE_OWN_COCOON = "{scRarityColor}$BOLD{scName} ${RED}cocooned$RESET"
-    val DEFAULT_SUBTITLE_OWN_COCOON = "{playerName}$RESET"
+    val DEFAULT_SUBTITLE_OWN_COCOON = ""
     val DEFAULT_TITLE_PARTY = "{scRarityColor}$BOLD{scName}$RESET"
     val DEFAULT_SUBTITLE_PARTY = "{playerName}$RESET"
     val DEFAULT_TITLE_PARTY_DOUBLE_HOOK = "{scRarityColor}$BOLD{scName}$RESET $RED${BOLD}X2$RESET"
@@ -134,9 +133,8 @@ object RareCatchAlert {
 
         val subtitleTemplate = if (isDoubleHook) settings.doubleHookSubtitleTemplate else settings.catchSubtitleTemplate
 
-        val soundFileName = CustomSoundsManager.getCatchSoundData(seaCreatureInfo.name)?.source
         val sound = when (General.soundMode) {
-            SoundMode.MEME -> AlertUtils.SoundConfig.CustomSound(soundFileName)
+            SoundMode.MEME -> AlertUtils.SoundConfig.CustomSound(Alerts.customSeaCreatureAlertSounds.getSeaCreatureSound(seaCreatureInfo.name))
             SoundMode.NORMAL -> AlertUtils.SoundConfig.McSound()
             else -> null
         }
@@ -204,5 +202,6 @@ object RareCatchAlert {
             .replace("{playerName}", playerName)
             .replace("{scName}", seaCreatureInfo.name)
             .replace("{scRarityColor}", seaCreatureInfo.rarityColorCode)
+            .replace("{scRarityName}", seaCreatureInfo.scRarityName)
     }
 }

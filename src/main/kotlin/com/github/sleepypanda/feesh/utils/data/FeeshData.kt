@@ -17,6 +17,7 @@ import com.github.sleepypanda.feesh.features.shared.RareDropCounter
 data class FeeshData(
     var isWelcomeMessageShown: Boolean = false,
     var lastChangelogShown: String = "0.0.0",
+    val appliedMigrations: MutableList<String> = mutableListOf(),
     var isFishingBagEnabled: Boolean? = null, // Null for unknown state,
     val jerryWorkshop: JerryWorkshopTracker.JerryWorkshopTrackerData = JerryWorkshopTracker.JerryWorkshopTrackerData(),
     val treasureFishing: TreasureFishingTracker.TreasureFishingData = TreasureFishingTracker.TreasureFishingData(),

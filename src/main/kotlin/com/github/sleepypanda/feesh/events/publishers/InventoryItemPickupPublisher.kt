@@ -307,13 +307,6 @@ object InventoryItemPickupPublisher {
             if (bookName.isNotBlank()) {
                 slotItemName += " ($bookName)"
             }
-        } else if (slotItemName.endsWith("Exp Boost")) {
-            val loreLines = ItemUtils.getUnformattedLoreLines(stack)
-            val petItemLine = loreLines.find { it.endsWith("PET ITEM") }
-            if (petItemLine != null) {
-                val description = petItemLine.split(" ").firstOrNull() ?: ""
-                slotItemName += " ($description)"
-            }
         } else if (isPet(slotItemName)) {
             val customData = ItemUtils.getCustomData(stack)
             if (customData != null && ItemUtils.getCustomDataId(customData) == "PET") {
@@ -401,6 +394,13 @@ object InventoryItemPickupPublisher {
         fun wasPotentiallyClaimedFromPetMenu(chestName: String?, fishingProfitItemName: String): Boolean {
             if (chestName == null) return false
             if (chestName.endsWith("Pets") && isPet(fishingProfitItemName)) return true
+            return false
+        }
+
+        // Clicking on Dye name results in fake item appearing in the inventory
+        fun wasPotentiallyClaimedFromVincent(chestName: String?, categories: List<String>): Boolean {
+            if (chestName == null) return false
+            if (chestName.contains("Dye", ignoreCase = false) && categories.contains(FishingProfitDrops.DYE_CATEGORY)) return true
             return false
         }
 
@@ -504,6 +504,7 @@ object InventoryItemPickupPublisher {
 
         if (wasPotentiallyClaimedFromBazaar(dropInfo)) return true
         if (wasPotentiallyClaimedFromPetMenu(chestName, dropInfo.itemName)) return true
+        if (wasPotentiallyClaimedFromVincent(chestName, dropInfo.categories)) return true
         if (wasPotentiallyClaimedFromHuntingBox(chestName, dropInfo.categories)) return true
         if (wasPotentiallyCaughtAsTreasureShard(dropInfo)) return true
         if (wasPotentiallyClaimedFromFishingBag(chestName, dropInfo.categories)) return true

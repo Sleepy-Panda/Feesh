@@ -21,6 +21,11 @@ object SacksItemPickupPublisher {
     // 30 seconds is the maximum time to receive "[Sacks] +..." message after items were added to the sack
     private const val MAX_SACKS_MESSAGE_DELAY_MS = 35_000L
 
+    // [Bazaar] Claimed 64x Carrot worth 38.4 coins bought for 0.6 each!
+    // Claim from BZ into Sacks
+    private var lastBazaarMessage: String? = null
+    private var lastBazaarItemAt: Date? = null
+
     // You Supercrafted Polished Pumpkin x7!
     private val SUPERCRAFTED_PATTERN = Regex("^You Supercrafted .*")
     private var lastSupercraftedMessage: String? = null
@@ -51,6 +56,11 @@ object SacksItemPickupPublisher {
                     if (items.isNotEmpty() || removedItems.isNotEmpty()) {
                         EventBus.publish(SacksProfitItemsPickupEvent(addedItems = items, removedItems = removedItems))
                     }
+                }
+
+                text.startsWith("[Bazaar] Claimed") -> {
+                    lastBazaarMessage = text
+                    lastBazaarItemAt = Date()
                 }
 
                 SUPERCRAFTED_PATTERN.matches(text) -> {
@@ -107,6 +117,13 @@ object SacksItemPickupPublisher {
             return false
         }
 
+        fun wasPotentiallyClaimedFromBazaar(dropInfo: FishingProfitDropInfo): Boolean {
+            val bazaarMessage = lastBazaarMessage ?: return false
+            if (lastBazaarItemAt == null || now - lastBazaarItemAt!!.time >= MAX_SACKS_MESSAGE_DELAY_MS) return false
+            if (isItemContainedInText(dropInfo.itemName, dropInfo.itemAlternateNames, bazaarMessage)) return true
+            return false
+        }
+
         fun wasPotentiallySupercrafted(dropInfo: FishingProfitDropInfo): Boolean {
             val supercraftedMessage = lastSupercraftedMessage ?: return false
             if (lastSupercraftedAt == null || now - lastSupercraftedAt!!.time >= MAX_SACKS_MESSAGE_DELAY_MS) return false
@@ -114,6 +131,7 @@ object SacksItemPickupPublisher {
         }
 
         if (wasPotentiallyFilletedTrophy(dropInfo.itemId)) return true
+        if (wasPotentiallyClaimedFromBazaar(dropInfo)) return true
         if (wasPotentiallySupercrafted(dropInfo)) return true
 
         return false

@@ -7,6 +7,7 @@ import com.github.sleepypanda.feesh.utils.PriceUtils
 import com.github.sleepypanda.feesh.utils.CommonUtils
 import com.github.sleepypanda.feesh.utils.ItemUtils
 import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
+import com.github.sleepypanda.feesh.utils.enums.Rarity.*
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.*
 
 object PetLevelUpPricesCommand {
@@ -38,6 +39,7 @@ object PetLevelUpPricesCommand {
         PetInfo("${LEGENDARY}Ammonite", 1),
         PetInfo("${LEGENDARY}Squid", 1),
         PetInfo("${LEGENDARY}Dolphin", 1),
+        PetInfo("${MYTHIC}Dolphin", 1),
         PetInfo("${LEGENDARY}Reindeer", 2), // 2x faster to level up
         PetInfo("${LEGENDARY}Hermit Crab", 1),
         PetInfo("${MYTHIC}Hermit Crab", 1),

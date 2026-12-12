@@ -29,6 +29,7 @@ import com.github.sleepypanda.feesh.settings.categories.SoundMode
 import com.github.sleepypanda.feesh.settings.categories.General
 import com.github.sleepypanda.feesh.settings.categories.Overlays
 import com.github.sleepypanda.feesh.settings.categories.CrimsonIsleTrashGearDropsPriceMode
+import com.github.sleepypanda.feesh.utils.BaitUtils
 import com.github.sleepypanda.feesh.utils.ChatUtils
 import com.github.sleepypanda.feesh.utils.CommonUtils
 import com.github.sleepypanda.feesh.utils.PriceUtils
@@ -45,6 +46,7 @@ import com.github.sleepypanda.feesh.utils.data.PersistentDataManager
 import com.github.sleepypanda.feesh.utils.enums.PricingModeWithNpc
 import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.*
+import com.github.sleepypanda.feesh.utils.enums.Rarity.*
 import com.github.sleepypanda.feesh.utils.SoundUtils
 import com.github.sleepypanda.feesh.utils.ItemUtils
 import com.github.sleepypanda.feesh.features.overlays.base.IResettableViewModeTracker
@@ -157,6 +159,18 @@ object FishingProfitTracker : IResettableViewModeTracker {
         EventBus.subscribe(BaitConsumedEvent::class, ::onBaitConsumed)
         EventBus.subscribe(ShurikenUsedEvent::class, ::onShurikenUsed)
         EventBus.subscribe(MobyDuckConsumedEvent::class, ::onMobyDuckConsumed)
+    }
+
+    fun migrateLegacyBaitCostItemNames() {
+        listOf(data.total, data.session).forEach { source ->
+            if (!source.costItems.any()) return@forEach
+            source.costItems.forEach { (itemId, entry) ->
+                val modernName = BaitUtils.LEGACY_BAIT_TO_MODERN_NAMES[itemId] ?: return@forEach
+                if (entry.itemName != modernName) {
+                    entry.itemName = modernName
+                }
+            }
+        }
     }
 
     override fun onBeforeReset() {
@@ -1167,7 +1181,7 @@ object FishingProfitTracker : IResettableViewModeTracker {
         val elapsedHours = sourceObj.elapsedSeconds / 3600.0
         val profitPerHour = if (elapsedHours > 0) sourceObj.totalProfit / elapsedHours else 0.0
         val costEntries = sourceObj.costItems.values.map { v ->
-            CostEntryData(v.itemId, v.itemName, v.amount, v.totalItemCost)
+            CostEntryData(v.itemId, BaitUtils.resolveModernBaitName(v.itemId, v.itemName), v.amount, v.totalItemCost)
         }.sortedByDescending { it.cost }
         val netProfit = sourceObj.totalProfit - sourceObj.totalCost
         val netProfitPerHour = if (elapsedHours > 0) netProfit / elapsedHours else 0.0
