@@ -626,7 +626,7 @@ object FishingProfitTracker : IResettableViewModeTracker {
             val amount = when (event.gamblingOutcome) {
                 RareDropGamblingOutcome.DOUBLED -> 2
                 RareDropGamblingOutcome.DELETED -> 0
-                RareDropGamblingOutcome.NORMAL -> 1
+                else -> 1
             }
             if (amount > 0) {
                 addProfitTrackerItem(dropInfo.itemId, dropInfo.itemName, amount, null)

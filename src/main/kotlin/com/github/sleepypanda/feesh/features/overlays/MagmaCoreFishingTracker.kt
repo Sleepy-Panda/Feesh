@@ -207,7 +207,7 @@ object MagmaCoreFishingTracker : IResettableViewModeTracker {
             val amount = when (event.gamblingOutcome) { // High Class Archfiend Helmet can double or delete the drop
                 RareDropGamblingOutcome.DOUBLED -> 2
                 RareDropGamblingOutcome.DELETED -> 0
-                RareDropGamblingOutcome.NORMAL -> 1
+                else -> 1
             }
             if (amount == 0) return
 

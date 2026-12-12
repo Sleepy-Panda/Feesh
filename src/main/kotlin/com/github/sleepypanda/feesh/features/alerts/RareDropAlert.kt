@@ -23,12 +23,15 @@ import com.github.sleepypanda.feesh.utils.enums.PricingModeWithNpc
 import com.github.sleepypanda.feesh.utils.ChatUtils.removeFormatting
 
 object RareDropAlert {
-    // {price} includes its sign and color: green + for NORMAL, green +x2 for DOUBLED, red - for DELETED.
-    // {highClassHelmetProc} resolves to a leading-space-prefixed colored DOUBLED/DELETED text, or an empty string for NORMAL.
-    val DEFAULT_TITLE_OWN = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber}$RESET"
+    val DEFAULT_TITLE_OWN = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber} ${GREEN}${BOLD}{multiplier}$RESET"
     val DEFAULT_SUBTITLE_OWN = "${GREEN}+ ${GOLD}{price} ${WHITE}coins$RESET"
-    val DEFAULT_TITLE_PARTY = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber}$RESET"
+    val DEFAULT_TITLE_OWN_DELETED = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber} ${RED}${BOLD}DELETED$RESET"
+    val DEFAULT_SUBTITLE_OWN_DELETED = "${RED}- ${GOLD}{price} ${WHITE}coins$RESET"
+    val DEFAULT_TITLE_PARTY = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber} ${GREEN}${BOLD}{multiplier}$RESET"
     val DEFAULT_SUBTITLE_PARTY = "{playerName}$RESET"
+    val DEFAULT_TITLE_PARTY_DELETED = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber} ${RED}${BOLD}DELETED${RESET}"
+    val DEFAULT_SUBTITLE_PARTY_DELETED = "{playerName}$RESET"
+
     const val DEFAULT_DURATION_TICKS = 80 // 4 seconds
 
     // §9Компания §8> §b[MVP] PivoTheSadFisher§f: --> A Deep Sea Orb has dropped <--
@@ -63,8 +66,8 @@ object RareDropAlert {
             val magicFind = metadata?.let { MAGIC_FIND_PATTERN.find(it)?.groups?.get("mf")?.value?.toIntOrNull() }
             val dropNumber = metadata?.let { DROP_NUMBER_PATTERN.find(it)?.groups?.get("num")?.value }
             val gamblingOutcome = metadata?.let { meta ->
-                RareDropGamblingOutcome.values().firstOrNull { it != RareDropGamblingOutcome.NORMAL && meta.contains(it.name) }
-            } ?: RareDropGamblingOutcome.NORMAL
+                RareDropGamblingOutcome.values().firstOrNull { meta.contains(it.name) }
+            }
 
             val me = PlayerUtils.getUnformattedName()
             if (me.isNullOrEmpty()) return@onPartyChatDrop
@@ -75,7 +78,7 @@ object RareDropAlert {
         }
     }
 
-    private fun showAlert(itemName: String, isOwnDrop: Boolean, magicFind: Int?, dropNumber: String? = null, gamblingOutcome: RareDropGamblingOutcome = RareDropGamblingOutcome.NORMAL, getPlayerNameFunc: () -> String?) {
+    private fun showAlert(itemName: String, isOwnDrop: Boolean, magicFind: Int?, dropNumber: String? = null, gamblingOutcome: RareDropGamblingOutcome? = null, getPlayerNameFunc: () -> String?) {
         val dropInfo = RareDrops.rareDrops.find { it.itemName == itemName || it.alternateNames.contains(itemName) } ?: return
         val type = RareDropTypes.values().find { it.displayName == dropInfo.itemName } ?: return // Rare drop not supported by the mod
 
@@ -84,22 +87,19 @@ object RareDropAlert {
 
         val settings = if (isOwnDrop) Alerts.ownRareDropAlertTemplates else Alerts.partyRareDropAlertTemplates
 
-        val titleTemplate = settings.dropTitleTemplate.firstOrNull() ?: ""
-        val subtitleTemplate = settings.dropSubtitleTemplate.firstOrNull() ?: ""
+        val isDeleted = gamblingOutcome == RareDropGamblingOutcome.DELETED
+        if (isDeleted && !Alerts.alertOnRareDropsDeleted) return
+        val titleTemplate = (if (isDeleted) settings.deletedDropTitleTemplate else settings.dropTitleTemplate).firstOrNull() ?: ""
+        val subtitleTemplate = (if (isDeleted) settings.deletedDropSubtitleTemplate else settings.dropSubtitleTemplate).firstOrNull() ?: ""
 
         val price = if ("{price}" in titleTemplate || "{price}" in subtitleTemplate) getPrice(dropInfo.id, dropInfo.npcPrice) else 0.0
-        // Sign and color are embedded into the price string, templates should not hardcode them
-        val priceStr = when (gamblingOutcome) {
-            RareDropGamblingOutcome.DOUBLED -> "${GREEN}+${GOLD}${CommonUtils.toShortNumber(price * 2) ?: "0"}"
-            RareDropGamblingOutcome.DELETED -> "${RED}-${GOLD}${CommonUtils.toShortNumber(price) ?: "0"}"
-            RareDropGamblingOutcome.NORMAL -> "${GREEN}+${GOLD}${CommonUtils.toShortNumber(price) ?: "0"}"
-        }
+        // Sign and color are hardcoded in the templates, so the price is always a bare formatted number
+        val priceStr = CommonUtils.toShortNumber(if (gamblingOutcome == RareDropGamblingOutcome.DOUBLED) price * 2 else price) ?: "0"
         val magicFindStr = magicFind?.toString() ?: "?"
         val dropNumberStr = dropNumber ?: "?"
-        val highClassHelmetProcStr = when (gamblingOutcome) {
-            RareDropGamblingOutcome.DELETED -> " ${RED}$BOLD${gamblingOutcome.name}$RESET"
-            RareDropGamblingOutcome.DOUBLED -> " ${GREEN}$BOLD${gamblingOutcome.name}$RESET"
-            RareDropGamblingOutcome.NORMAL -> ""
+        val multiplierStr = when (gamblingOutcome) {
+            RareDropGamblingOutcome.DOUBLED -> " ${GREEN}${BOLD}x2$RESET"
+            else -> ""
         }
 
         val sound = when {
@@ -111,8 +111,8 @@ object RareDropAlert {
 
         AlertUtils.alert(
             title = AlertUtils.TitleConfig(
-                title = buildStringFromTemplate(titleTemplate, dropInfo, playerName, priceStr, magicFindStr, dropNumberStr, highClassHelmetProcStr),
-                subtitle = buildStringFromTemplate(subtitleTemplate, dropInfo, playerName, priceStr, magicFindStr, dropNumberStr, highClassHelmetProcStr),
+                title = buildStringFromTemplate(titleTemplate, dropInfo, playerName, priceStr, magicFindStr, dropNumberStr, multiplierStr),
+                subtitle = buildStringFromTemplate(subtitleTemplate, dropInfo, playerName, priceStr, magicFindStr, dropNumberStr, multiplierStr),
                 stay = Alerts.rareDropAlertDurationTicks,
             ),
             sound = sound,
@@ -127,16 +127,16 @@ object RareDropAlert {
         price: String,
         magicFind: String,
         dropNumber: String,
-        highClassHelmetProc: String = ""
+        multiplier: String = ""
     ): String =
         template
             .replace("{playerName}", playerName)
             .replace("{dropName}", dropInfo.itemName.substringBefore(" (")) // Flying Fish (Legendary) -> Flying Fish
             .replace("{dropRarityColor}", dropInfo.rarityColorCode)
             .replace("{price}", price)
-            .replace("{magicFind}", magicFind) // Can be not applicable (pets) or not reported by the party member in pchat message
+            .replace("{magicFind}", magicFind) // Can be not applicable or not reported by the party member in pchat message
             .replace("{dropNumber}", dropNumber) // Can be not reported by the party member in pchat message
-            .replace("{highClassHelmetProc}", highClassHelmetProc) // DOUBLED/DELETED outcome from High Class Archfiend Helmet, empty for normal drops
+            .replace("{multiplier}", multiplier) // Drop multiplier, e.g. x2 for DOUBLED outcome from High Class Archfiend Helmet, empty for a single drop
 
     // TODO: Move this into PriceUtils and reuse
     private fun getPrice(itemId: String, npcPrice: Int?): Double {

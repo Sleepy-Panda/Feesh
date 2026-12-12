@@ -66,7 +66,12 @@ object Alerts : CategoryKt("Alerts") {
     }
 
     private val seaCreatureAlertPlaceholders =
-        "${WHITE}{scName}${GRAY} - sea creature name, ${WHITE}{scRarityColor}${GRAY} - sea creature's rarity color; ${WHITE}{scRarityName}${GRAY} - sea creature's rarity (Legendary, Mythic, etc.); ${WHITE}{playerName}${GRAY} - player name (own or party member)."
+        """
+        ${WHITE}{scName}${GRAY} - sea creature name
+        ${WHITE}{scRarityColor}${GRAY} - sea creature's rarity color
+        ${WHITE}{scRarityName}${GRAY} - sea creature's rarity (Legendary, Mythic, etc.)
+        ${WHITE}{playerName}${GRAY} - player name (own or party member)
+        """.trimIndent()
 
     val ownSeaCreatureAlertTemplates by obj(SeaCreatureAlertTemplateSettings(
         catchTitle = RareCatchAlert.DEFAULT_TITLE_OWN,
@@ -140,6 +145,11 @@ object Alerts : CategoryKt("Alerts") {
         this.searchTerms = RareDropTypes.entries.map { it.displayName }.toList()
     }
 
+    var alertOnRareDropsDeleted by boolean(true) {
+        this.name = Translated("Alert on rare drops DELETED by High Class Archfiend Helmet")
+        this.description = Translated("Shows a title and plays a sound when your or your party member's rare drop is DELETED by the High Class Archfiend Helmet. The regular rare drop alert is not played for a deleted drop - this alert replaces it.")
+    }
+
     var alertOnRareDropsSource by enum(AlertSource.OWN) {
         this.name = Translated("Alert source")
         this.description = Translated("\"Own and party\" = your drops and party members' drops; \"Own\" = only your drops.")
@@ -157,11 +167,21 @@ object Alerts : CategoryKt("Alerts") {
     }
 
     private val rareDropAlertPlaceholders =
-        "${WHITE}{dropName}${GRAY} - dropped item name; ${WHITE}{dropRarityColor}${GRAY} - item's rarity color; ${WHITE}{playerName}${GRAY} - player name player name (own or party member); ${WHITE}{price}${GRAY} - item price with sign and color, 0 if unknown (doubled for DOUBLED outcome, red - for DELETED outcome); ${WHITE}{magicFind}${GRAY} - magic find, ? if unknown; ${WHITE}{dropNumber}${GRAY} - drop's ordinal number in this session, ? if unknown; ${WHITE}{highClassHelmetProc}${GRAY} - DOUBLED/DELETED outcome text from High Class Archfiend Helmet, empty for normal drops."
+        """
+        ${WHITE}{dropName}${GRAY} - dropped item name
+        ${WHITE}{dropRarityColor}${GRAY} - item's rarity color
+        ${WHITE}{multiplier}${GRAY} - gained items count, empty for single drop, x2 for DOUBLED outcome from High Class Archfiend Helmet
+        ${WHITE}{playerName}${GRAY} - player name (own or party member)
+        ${WHITE}{price}${GRAY} - items price, 0 if unknown
+        ${WHITE}{magicFind}${GRAY} - magic find, ? if unknown
+        ${WHITE}{dropNumber}${GRAY} - drop's ordinal number in this session, ? if unknown
+        """.trimIndent()
 
     val ownRareDropAlertTemplates by obj(RareDropAlertTemplateSettings(
         dropTitle = RareDropAlert.DEFAULT_TITLE_OWN,
         dropSubtitle = RareDropAlert.DEFAULT_SUBTITLE_OWN,
+        deletedDropTitle = RareDropAlert.DEFAULT_TITLE_OWN_DELETED,
+        deletedDropSubtitle = RareDropAlert.DEFAULT_SUBTITLE_OWN_DELETED,
         placeholders = rareDropAlertPlaceholders,
         editTitleKey = "feesh.config.alerts.editRareDropOwnAlertTemplates",
     )) {
@@ -173,6 +193,8 @@ object Alerts : CategoryKt("Alerts") {
     val partyRareDropAlertTemplates by obj(RareDropAlertTemplateSettings(
         dropTitle = RareDropAlert.DEFAULT_TITLE_PARTY,
         dropSubtitle = RareDropAlert.DEFAULT_SUBTITLE_PARTY,
+        deletedDropTitle = RareDropAlert.DEFAULT_TITLE_PARTY_DELETED,
+        deletedDropSubtitle = RareDropAlert.DEFAULT_SUBTITLE_PARTY_DELETED,
         placeholders = rareDropAlertPlaceholders,
         editTitleKey = "feesh.config.alerts.editRareDropPartyAlertTemplates",
     )) {
@@ -600,6 +622,8 @@ class SeaCreatureAlertTemplateSettings(
 class RareDropAlertTemplateSettings(
     dropTitle: String,
     dropSubtitle: String,
+    deletedDropTitle: String,
+    deletedDropSubtitle: String,
     placeholders: String,
     private val editTitleKey: String,
 ) : ObjectKt(), Translatable {
@@ -614,5 +638,15 @@ class RareDropAlertTemplateSettings(
     var dropSubtitleTemplate by strings(dropSubtitle) {
         this.name = Translated("Drop subtitle")
         this.description = Translated("${GRAY}Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
+    }
+
+    var deletedDropTitleTemplate by strings(deletedDropTitle) {
+        this.name = Translated("Deleted drop title")
+        this.description = Translated("${GRAY}Shown when the drop is DELETED by the High Class Archfiend Helmet. Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
+    }
+
+    var deletedDropSubtitleTemplate by strings(deletedDropSubtitle) {
+        this.name = Translated("Deleted drop subtitle")
+        this.description = Translated("${GRAY}Shown when the drop is DELETED by the High Class Archfiend Helmet. Reset to default. Leave empty to not show this text. Placeholders: $placeholders")
     }
 }

@@ -1,5 +1,6 @@
 package com.github.sleepypanda.feesh.events.publishers
 
+import com.github.sleepypanda.feesh.FeeshMod
 import com.github.sleepypanda.feesh.events.EventBus
 import com.github.sleepypanda.feesh.events.models.ChatEvent
 import com.github.sleepypanda.feesh.events.models.RareDropEvent
@@ -10,6 +11,9 @@ import com.github.sleepypanda.feesh.utils.PlayerUtils
 import com.github.sleepypanda.feesh.utils.enums.Rarity.*
 import com.github.sleepypanda.feesh.utils.ChatUtils.removeFormatting
 import com.github.sleepypanda.feesh.utils.CommonUtils
+import java.util.concurrent.Executors
+import java.util.concurrent.ScheduledExecutorService
+import java.util.concurrent.TimeUnit
 
 object RareDropsPublisher {
     // §6§lRARE DROP! §dRadioactive Vial §b(§b+178 Magic Find§b)
@@ -40,19 +44,28 @@ object RareDropsPublisher {
 
     // High Class Archfiend Helmet:
     // WOMP WOMP! You just DELETED a Isopod Husk!
-    val DROP_DELETED_PATTERN = Regex("^WOMP WOMP! You just DELETED (a |an )?(?<item>.+)!$")
+    // WOMP WOMP! You just DELETED a Prismarine Crystals x32!
+    val DROP_DELETED_PATTERN = Regex("^WOMP WOMP! You just DELETED (?:a |an )?(?<item>.+?)(?: x(?<count>\\d+))?!$")
 
     // JACKPOT! You just DOUBLED a [Lvl 1] Flying Fish!
-    // JACKPOT! You just DOUBLED a Enchanted Mangrove Log!
-    val DROP_DOUBLED_PATTERN = Regex("^JACKPOT! You just DOUBLED (a |an )?(?<item>.+)!$")
-
+    // JACKPOT! You just DOUBLED a Enchanted Raw Cod x8!
+    val DROP_DOUBLED_PATTERN = Regex("^JACKPOT! You just DOUBLED (?:a |an )?(?<item>.+?)(?: x(?<count>\\d+))?!$")
 
     private data class PendingDyeDrop(val itemName: String, val itemDisplayName: String, val timestamp: Long)
 
     private data class PendingRareDrop(val itemName: String, val itemDisplayName: String, val magicFind: Int?)
 
+    // High Class Archfiend Helmet's DOUBLED/DELETED follow-up arrives after the drop message
+    private const val GAMBLING_OUTCOME_TIMEOUT_MS = 150L
+
     private var pendingDyeDrop: PendingDyeDrop? = null
     private var pendingRareDrop: PendingRareDrop? = null
+
+    private val scheduler: ScheduledExecutorService = Executors.newSingleThreadScheduledExecutor { r ->
+        Thread(r, "Feesh-RareDropsPublisher").apply {
+            isDaemon = true
+        }
+    }
 
     fun init() {
         EventBus.subscribe(ChatEvent::class, ::onChat)
@@ -80,21 +93,24 @@ object RareDropsPublisher {
                 EventBus.publish(RareDropEvent(dyeDrop.itemName, dyeDrop.itemDisplayName, magicFind))
                 return@onChat
             }
-            
+
             // High Class Archfiend Helmet optionally sends a DOUBLED/DELETED follow-up message right after the drop message
+            // So we wait for it to happen to enrich rare drop event with the gambling outcome
             val rareDrop = pendingRareDrop
             if (rareDrop != null) {
                 pendingRareDrop = null
-                val gamblingOutcome = when {
-                    matchesDropFollowUp(DROP_DOUBLED_PATTERN, event.unformattedText, rareDrop.itemName) -> RareDropGamblingOutcome.DOUBLED
-                    matchesDropFollowUp(DROP_DELETED_PATTERN, event.unformattedText, rareDrop.itemName) -> RareDropGamblingOutcome.DELETED
-                    else -> RareDropGamblingOutcome.NORMAL
-                }
-                if (gamblingOutcome != RareDropGamblingOutcome.NORMAL) {
+                val doubledMatch = if (event.unformattedText.startsWith("JACKPOT!"))
+                    DROP_DOUBLED_PATTERN.matchEntire(event.unformattedText) else null
+                val deletedMatch = if (doubledMatch == null && event.unformattedText.startsWith("WOMP WOMP!"))
+                    DROP_DELETED_PATTERN.matchEntire(event.unformattedText) else null
+                val gamblingMatch = doubledMatch ?: deletedMatch
+                val gambledItemName = gamblingMatch?.groups?.get("item")?.value?.let { resolveItemNameFromGamblingMessage(it, rareDrop) }
+                if (gamblingMatch != null && gambledItemName == rareDrop.itemName) {
+                    val gamblingOutcome = if (doubledMatch != null) RareDropGamblingOutcome.DOUBLED else RareDropGamblingOutcome.DELETED
                     EventBus.publish(RareDropEvent(rareDrop.itemName, rareDrop.itemDisplayName, rareDrop.magicFind, gamblingOutcome))
                     return@onChat
                 }
-                EventBus.publish(RareDropEvent(rareDrop.itemName, rareDrop.itemDisplayName, rareDrop.magicFind, RareDropGamblingOutcome.NORMAL))
+                EventBus.publish(RareDropEvent(rareDrop.itemName, rareDrop.itemDisplayName, rareDrop.magicFind))
                 // Current message is not a helmet follow-up - continue processing it
             }
 
@@ -107,7 +123,7 @@ object RareDropsPublisher {
 
                     if (itemNameUnformatted.startsWith("Enchanted Book")) {
                         val bookDisplayName = itemNameFormatted.substringAfter("(").substringBeforeLast(")")
-                        EventBus.publish(RareDropEvent(bookDisplayName.removeFormatting(), bookDisplayName, magicFind))
+                        publishOrDeferRareDrop(bookDisplayName.removeFormatting(), bookDisplayName, magicFind)
                         return@onChat
                     }
 
@@ -116,13 +132,10 @@ object RareDropsPublisher {
                         val petDisplayName = itemNameFormatted.removeSuffix(" Pet")
                         val rarityStr = CommonUtils.getRarityDescription(petDisplayName.substring(0, 2))
                         val petName = "${petDisplayName.removeFormatting()} ($rarityStr)"
-                        EventBus.publish(RareDropEvent(petName, petDisplayName, magicFind))
+                        publishOrDeferRareDrop(petName, petDisplayName, magicFind)
                         return@onChat
                     }
-
-                    publishOrDeferRareDrop(item.removeFormatting(), item, magicFind)
-                    EventBus.publish(RareDropEvent(itemNameUnformatted, itemNameFormatted, magicFind))
-                    return@onChat
+                    publishOrDeferRareDrop(itemNameUnformatted, itemNameFormatted, magicFind)
                 }
             }
     
@@ -162,23 +175,40 @@ object RareDropsPublisher {
     }
 
     /*
-     * Publishes a RareDropEvent, or defers it to the next chat message when the player is wearing a High Class Archfiend Helmet -
-     * Its DOUBLED/DELETED follow-up message arrives right after the drop message.
+     * Helmet follow-up messages name pets as "[Lvl 1] Flying Fish" while the RARE DROP! message names them "Flying Fish (Legendary)".
+     * Rebuilds the pet name using the rarity color from the pending drop's display name, returns the item name unchanged for non-pets.
      */
-    private fun publishOrDeferRareDrop(itemName: String, itemDisplayName: String, magicFind: Int?) {
-        if (PlayerUtils.isInHighClassArchfiendHelmet()) {
-            pendingRareDrop = PendingRareDrop(itemName, itemDisplayName, magicFind)
-        } else {
-            EventBus.publish(RareDropEvent(itemName, itemDisplayName, magicFind, RareDropGamblingOutcome.NORMAL))
-        }
+    private fun resolveItemNameFromGamblingMessage(itemName: String, rareDrop: PendingRareDrop): String {
+        if (!itemName.startsWith("[Lvl 1] ")) return itemName
+        val petName = itemName.removePrefix("[Lvl 1] ")
+        val rarityStr = CommonUtils.getRarityDescription(rareDrop.itemDisplayName.take(2))
+        return "$petName ($rarityStr)"
     }
 
     /*
-     * Checks that the message matches the helmet follow-up pattern AND names the same item as the pending drop.
-     * TODO will not work for Pets/Books etc?
+     * Publishes a RareDropEvent, or defers it to the next chat message when the player is wearing a High Class Archfiend Helmet -
+     * Its DOUBLED/DELETED follow-up message arrives right after the drop message.
+     * If no follow-up arrives within [GAMBLING_OUTCOME_TIMEOUT_MS], the drop is published with a null gambling outcome.
      */
-    private fun matchesDropFollowUp(pattern: Regex, unformattedText: String, itemName: String): Boolean {
-        val followUpItem = pattern.matchEntire(unformattedText)?.groups?.get("item")?.value ?: return false
-        return followUpItem == itemName
+    private fun publishOrDeferRareDrop(itemName: String, itemDisplayName: String, magicFind: Int?) {
+        if (!PlayerUtils.isInHighClassArchfiendHelmet()) {
+            EventBus.publish(RareDropEvent(itemName, itemDisplayName, magicFind))
+            return
+        }
+
+        // If next DELETED/DOUBLED message did not arrive by timeout after RARE DROP
+        // Can be the case if some drop has no follow-up message,
+        // Or "Is in High Class Archfiend Helmet" detection was stale
+        val pending = PendingRareDrop(itemName, itemDisplayName, magicFind)
+        pendingRareDrop = pending
+        scheduler.schedule({
+            FeeshMod.mc.schedule {
+                CommonUtils.runWithCatching("Failed to publish deferred Rare Drop event") {
+                    if (pendingRareDrop !== pending) return@runWithCatching
+                    pendingRareDrop = null
+                    EventBus.publish(RareDropEvent(pending.itemName, pending.itemDisplayName, pending.magicFind)) 
+                }
+            }
+        }, GAMBLING_OUTCOME_TIMEOUT_MS, TimeUnit.MILLISECONDS)
     }
 }

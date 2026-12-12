@@ -25,12 +25,12 @@ object RareDropMessage {
             if (!Chat.messageOnRareDropTypes.contains(RareDropTypes.ALL) && !Chat.messageOnRareDropTypes.contains(type)) return
 
             var metadata = listOf<String>()
-            if (event.gamblingOutcome != RareDropGamblingOutcome.NORMAL) {
-                metadata += event.gamblingOutcome.name // DOUBLED or DELETED by High Class Archfiend Helmet
-            }
             if (event.dropNumber > 0 && Chat.includeDropNumberIntoDropMessage) {
                 metadata += "#${event.dropNumber}"
             }
+
+            event.gamblingOutcome?.let { metadata += it.name } // DOUBLED or DELETED by High Class Archfiend Helmet
+            
             if (event.magicFind != null && Chat.includeMagicFindIntoRareDropMessage) {
                 metadata += "+${event.magicFind}✯ Magic Find"
             }

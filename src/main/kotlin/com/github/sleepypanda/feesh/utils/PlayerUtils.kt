@@ -35,7 +35,7 @@ object PlayerUtils {
 
     private var tickCounter = 0
 
-    private const val TICKS_PER_UPDATE = 5
+    private const val TICKS_PER_UPDATE = 4
 
     private val TROPHY_ARMOR_ID_PREFIXES = listOf(
         "FROGGLES", "RED_SWEATER",
