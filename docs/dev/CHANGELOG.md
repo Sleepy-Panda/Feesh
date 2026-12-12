@@ -6,6 +6,7 @@ Released on: ???
 
 - Custom sounds for sea creature catch alerts and rare drop alerts are now configured in the mod settings (`Alerts` -> `Sea creature sounds` / `Rare drop sounds`).
   - No more editing `userCatchSounds.json` / `userDropSounds.json` files.
+- Added option to filter out useless hotspots by perk for "Hotspot spawned" alert/waypoint.
 
 ## Bugfixes
 
