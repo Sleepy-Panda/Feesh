@@ -2,6 +2,11 @@
 
 Released on: ???
 
+## Features
+
+- Custom sounds for sea creature catch alerts and rare drop alerts are now configured in the mod settings (`Alerts` -> `Sea creature sounds` / `Rare drop sounds`).
+  - No more editing `userCatchSounds.json` / `userDropSounds.json` files.
+
 ## Bugfixes
 
 - Fixed NPC prices for new common pets.

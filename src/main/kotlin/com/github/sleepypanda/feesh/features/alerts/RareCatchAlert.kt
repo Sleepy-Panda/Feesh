@@ -17,7 +17,6 @@ import com.github.sleepypanda.feesh.utils.AlertUtils
 import com.github.sleepypanda.feesh.utils.CommonUtils
 import com.github.sleepypanda.feesh.utils.PlayerUtils
 import com.github.sleepypanda.feesh.utils.WorldUtils
-import com.github.sleepypanda.feesh.utils.data.CustomSoundsManager
 import com.github.sleepypanda.feesh.utils.enums.ColorCodes.RED
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.BOLD
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.RESET
@@ -134,9 +133,8 @@ object RareCatchAlert {
 
         val subtitleTemplate = if (isDoubleHook) settings.doubleHookSubtitleTemplate else settings.catchSubtitleTemplate
 
-        val soundFileName = CustomSoundsManager.getCatchSoundData(seaCreatureInfo.name)?.source
         val sound = when (General.soundMode) {
-            SoundMode.MEME -> AlertUtils.SoundConfig.CustomSound(soundFileName)
+            SoundMode.MEME -> AlertUtils.SoundConfig.CustomSound(Alerts.customSeaCreatureAlertSounds.getSeaCreatureSound(seaCreatureInfo.name))
             SoundMode.NORMAL -> AlertUtils.SoundConfig.McSound()
             else -> null
         }

@@ -15,7 +15,6 @@ import com.github.sleepypanda.feesh.utils.CommonUtils
 import com.github.sleepypanda.feesh.utils.PlayerUtils
 import com.github.sleepypanda.feesh.utils.WorldUtils
 import com.github.sleepypanda.feesh.utils.PriceUtils
-import com.github.sleepypanda.feesh.utils.data.CustomSoundsManager
 import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.*
 import com.github.sleepypanda.feesh.utils.enums.PricingModeWithNpc
@@ -86,10 +85,9 @@ object RareDropAlert {
         val magicFindStr = magicFind?.toString() ?: "?"
         val dropNumberStr = dropNumber ?: "?"
 
-        val soundFileName = CustomSoundsManager.getDropSoundData(dropInfo.id)?.source
         val sound = when {
-            General.soundMode == SoundMode.MEME -> AlertUtils.SoundConfig.CustomSound(soundFileName)
-            General.soundMode == SoundMode.NORMAL && !isOwnDrop -> AlertUtils.SoundConfig.McSound() // SkyBlock already plays the rare drop sound for own drops.
+            General.soundMode == SoundMode.MEME -> AlertUtils.SoundConfig.CustomSound(Alerts.customRareDropAlertSounds.getRareDropSound(dropInfo.id))
+            General.soundMode == SoundMode.NORMAL -> AlertUtils.SoundConfig.McSound()
             else -> null
         }
 
