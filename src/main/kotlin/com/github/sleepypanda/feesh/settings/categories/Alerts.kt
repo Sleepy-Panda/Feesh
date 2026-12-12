@@ -7,6 +7,8 @@ import com.github.sleepypanda.feesh.constants.ModVersionConstants
 import com.github.sleepypanda.feesh.constants.RareDropTypes
 import com.github.sleepypanda.feesh.features.alerts.RareCatchAlert
 import com.github.sleepypanda.feesh.features.alerts.RareDropAlert
+import com.github.sleepypanda.feesh.settings.models.CustomRareDropSoundSettings
+import com.github.sleepypanda.feesh.settings.models.CustomSeaCreatureSoundSettings
 import com.github.sleepypanda.feesh.utils.enums.DeployableTypes
 import com.github.sleepypanda.feesh.utils.enums.PricingModeWithNpc
 import com.github.sleepypanda.feesh.utils.enums.WeatherEventTypes
@@ -115,6 +117,12 @@ object Alerts : CategoryKt("Alerts") {
         }
     }
 
+    val customSeaCreatureAlertSounds by obj(CustomSeaCreatureSoundSettings()) {
+        this.name = Translated("Sea creature alert sounds")
+        this.description = Translated("Sound played for each sea creature alert when in Meme sound mode.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0)
+    }
+
     init {
         separator {
             this.title = "${AQUA}${BOLD}Rare drops"
@@ -190,6 +198,12 @@ object Alerts : CategoryKt("Alerts") {
                 openUriCompat("https://github.com/Sleepy-Panda/Feesh/blob/develop/docs/Colors%20and%20formatting%20guide.md")
             }
         }
+    }
+
+    val customRareDropAlertSounds by obj(CustomRareDropSoundSettings()) {
+        this.name = Translated("Rare drop alert sounds")
+        this.description = Translated("Sound played for each rare drop alert when in Meme sound mode.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0)
     }
 
     init {

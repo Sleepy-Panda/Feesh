@@ -9,6 +9,8 @@
   "feesh.config.alerts.editSeaCreatureOwnAlertTemplates": "Customize own sea creature alert",
   "feesh.config.alerts.editSeaCreaturePartyAlertTemplates": "Customize party sea creature alert",
   "feesh.config.alerts.editRareDropOwnAlertTemplates": "Customize own rare drop alert",
-  "feesh.config.alerts.editRareDropPartyAlertTemplates": "Customize party rare drop alert"
+  "feesh.config.alerts.editRareDropPartyAlertTemplates": "Customize party rare drop alert",
+  "feesh.config.alerts.editCustomSeaCreatureAlertSounds": "Customize sea creature alert sounds",
+  "feesh.config.alerts.editCustomRareDropAlertSounds": "Customize rare drop alert sounds"
 }
 
