@@ -187,7 +187,7 @@ object SeaCreatureHpTracker {
                 !mobs.any { m -> m.baseMobName == cm.baseMobName }
             }
 
-            if (currentMobs.size > mobs.size && !addedMobNames.all { it.baseMobName == HpTrackableSeaCreatureTypes.REINDRAKE.displayName }) {
+            if (currentMobs.size > mobs.size && !addedMobNames.all { it.baseMobName == HpTrackableSeaCreatureTypes.REINDRAKE.displayName } && Overlays.seaCreaturesHpOverlayPlaySoundOnNewMob) {
                 // Reindrake flies around and goes out of nametags render distance periodically
                 SoundUtils.playMcSound()
             }

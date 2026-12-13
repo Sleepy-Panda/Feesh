@@ -506,6 +506,12 @@ Hidden if you have no fishing rod in your hotbar!""".trimIndent())
         this.slider = true
     }
 
+    var seaCreaturesHpOverlayPlaySoundOnNewMob by boolean(true) {
+        this.name = Translated("Play sound on new sea creature")
+        this.description = Translated("Plays a sound when a new sea creature appears in the Sea creatures HP overlay.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0)
+    }
+
     var seaCreaturesHpCustomStyle by boolean(true) {
         this.name = Translated("Apply custom style")
         this.description = Translated(getCustomStyleDescription("Sea creatures HP"))
