@@ -136,18 +136,22 @@ object Alerts : CategoryKt("Alerts") {
 
     var alertOnRareDrops by boolean(true) {
         this.name = Translated("Alert on rare drops")
-        this.description = Translated("Shows a title and plays a sound when a rare item has dropped by you or your party members. Sound can be customized for each item from the list.")
+        this.description = Translated(
+        """
+        Shows a title and plays a sound when a rare item has dropped by you or your party members. Sound can be customized for each item from the list.
+        ${YELLOW}Does not trigger if item got DELETED by the High Class Archfiend Helmet.
+        """.trimIndent())
+    }
+
+    var alertOnRareDropsDeleted by boolean(true) {
+        this.name = Translated("Alert on deleted rare drops")
+        this.description = Translated("Shows a title and plays a sound when your or your party member's rare drop is DELETED by the High Class Archfiend Helmet.")
     }
 
     var alertOnRareDropTypes by select(RareDropTypes.ALL, *RareDropTypes.entries.toTypedArray()) {
         this.name = Translated("Select rare drops to be alerted on")
         this.description = Translated("ALL is equivalent of selecting all items in the list below - you can select it once, to enable all existing and future items in the list.")
         this.searchTerms = RareDropTypes.entries.map { it.displayName }.toList()
-    }
-
-    var alertOnRareDropsDeleted by boolean(true) {
-        this.name = Translated("Alert on rare drops DELETED by High Class Archfiend Helmet")
-        this.description = Translated("Shows a title and plays a sound when your or your party member's rare drop is DELETED by the High Class Archfiend Helmet. The regular rare drop alert is not played for a deleted drop - this alert replaces it.")
     }
 
     var alertOnRareDropsSource by enum(AlertSource.OWN) {
@@ -170,11 +174,10 @@ object Alerts : CategoryKt("Alerts") {
         """
         ${WHITE}{dropName}${GRAY} - dropped item name
         ${WHITE}{dropRarityColor}${GRAY} - item's rarity color
-        ${WHITE}{multiplier}${GRAY} - gained items count, empty for single drop, x2 for DOUBLED outcome from High Class Archfiend Helmet
         ${WHITE}{playerName}${GRAY} - player name (own or party member)
         ${WHITE}{price}${GRAY} - items price, 0 if unknown
         ${WHITE}{magicFind}${GRAY} - magic find, ? if unknown
-        ${WHITE}{dropNumber}${GRAY} - drop's ordinal number in this session, ? if unknown
+        ${WHITE}{dropNumber}${GRAY} - gained/deleted items count in this session, ? if unknown
         """.trimIndent()
 
     val ownRareDropAlertTemplates by obj(RareDropAlertTemplateSettings(
@@ -224,7 +227,7 @@ object Alerts : CategoryKt("Alerts") {
 
     val customRareDropAlertSounds by obj(CustomRareDropSoundSettings()) {
         this.name = Translated("Rare drop alert sounds")
-        this.description = Translated("Sound played for each rare drop alert when in Meme sound mode.")
+        this.description = Translated("Sound played rare drop / deleted rare drop alert when in Meme sound mode.")
         this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0)
     }
 

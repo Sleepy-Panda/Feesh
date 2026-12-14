@@ -17,7 +17,11 @@ object RareDropMessage {
 
     private fun onDrop(event: RareDropCountedEvent) {
         CommonUtils.runWithCatching("Failed to send rare drop message") {
-            if (!WorldUtils.isInSkyblock() || !Chat.messageOnRareDrops) return
+            if (!WorldUtils.isInSkyblock()) return
+
+            val isDeleted = event.gamblingOutcome == RareDropGamblingOutcome.DELETED
+            if (isDeleted && !Chat.messageOnRareDropsDeleted) return
+            if (!isDeleted && !Chat.messageOnRareDrops) return
 
             val dropInfo = RareDrops.rareDrops.find { it.itemName == event.itemName || it.alternateNames.contains(event.itemName) } ?: return
             val type = RareDropTypes.values().find { it.displayName == dropInfo.itemName } ?: return // Rare drop not supported by the mod
@@ -25,11 +29,12 @@ object RareDropMessage {
             if (!Chat.messageOnRareDropTypes.contains(RareDropTypes.ALL) && !Chat.messageOnRareDropTypes.contains(type)) return
 
             var metadata = listOf<String>()
+
+            event.gamblingOutcome?.let { metadata += it.name } // DOUBLED or DELETED by High Class Archfiend Helmet
+
             if (event.dropNumber > 0 && Chat.includeDropNumberIntoDropMessage) {
                 metadata += "#${event.dropNumber}"
             }
-
-            event.gamblingOutcome?.let { metadata += it.name } // DOUBLED or DELETED by High Class Archfiend Helmet
             
             if (event.magicFind != null && Chat.includeMagicFindIntoRareDropMessage) {
                 metadata += "+${event.magicFind}✯ Magic Find"
