@@ -6,6 +6,7 @@ import com.github.sleepypanda.feesh.events.models.PartyChatEvent
 import com.github.sleepypanda.feesh.events.models.WorldChangedEvent
 import com.github.sleepypanda.feesh.features.overlays.EfficiencyTrackerPartyCommands
 import com.github.sleepypanda.feesh.features.overlays.FishingProfitTrackerPartyCommands
+import com.github.sleepypanda.feesh.features.overlays.SeaCreaturesTrackerPartyCommands
 import com.github.sleepypanda.feesh.features.overlays.base.TrackerViewMode
 import com.github.sleepypanda.feesh.settings.categories.Chat
 import com.github.sleepypanda.feesh.utils.ChatUtils
@@ -39,6 +40,7 @@ object PartyChatCommands {
         "${AQUA}!feesh profittotal <item name> ${GRAY}- first match by full/partial item name for Fishing profit tracker [Total]",
         "${AQUA}!feesh c/h ${GRAY}or ${AQUA}!feesh catches/h ${GRAY}- catches/h from Efficiency tracker or Fishing profit tracker [Session]",
         "${AQUA}!feesh sc/h ${GRAY}- sea creatures/h from Efficiency tracker",
+        "${AQUA}!feesh dhc ${GRAY}- double hook stat (DH) from Sea creatures tracker [Session]",
     )
 
     fun init() {
@@ -77,6 +79,7 @@ object PartyChatCommands {
                 commandWithArgs == "c/h" || commandWithArgs == "catches/h" -> EfficiencyTrackerPartyCommands.getCatchesPerHourChatMessage()
                     ?: FishingProfitTrackerPartyCommands.getCatchesPerHourChatMessage()
                 commandWithArgs == "sc/h" -> EfficiencyTrackerPartyCommands.getSeaCreaturesPerHourChatMessage()
+                commandWithArgs == "dhc" -> SeaCreaturesTrackerPartyCommands.getDoubleHookChanceChatMessage()
                 commandWithArgs == "profit" -> FishingProfitTrackerPartyCommands.getProfitChatMessage(TrackerViewMode.SESSION)
                 commandWithArgs == "profittotal" -> FishingProfitTrackerPartyCommands.getProfitChatMessage(TrackerViewMode.TOTAL)
                 commandWithArgs == "profit top1" -> FishingProfitTrackerPartyCommands.getTopProfitItemChatMessage(TrackerViewMode.SESSION)

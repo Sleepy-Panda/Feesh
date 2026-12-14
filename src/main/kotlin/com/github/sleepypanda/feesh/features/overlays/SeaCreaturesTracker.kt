@@ -230,7 +230,7 @@ object SeaCreaturesTracker : IResettableViewModeTracker {
         saveData()
     }
 
-    private fun getSourceObject(viewMode: TrackerViewMode): SeaCreaturesData {
+    internal fun getSourceObject(viewMode: TrackerViewMode): SeaCreaturesData {
         return when (viewMode) {
             TrackerViewMode.SESSION -> data.session
             TrackerViewMode.TOTAL -> data.total
@@ -760,7 +760,7 @@ object SeaCreaturesTracker : IResettableViewModeTracker {
         return percent
     }
 
-    private fun getTotalLineInfo(sourceObj: SeaCreaturesData): TotalTrackerEntry {
+    internal fun getTotalLineInfo(sourceObj: SeaCreaturesData): TotalTrackerEntry {
 
         fun getDoubleHookCatches(catches: MutableMap<String, SeaCreatureCatchData>): Int {
             var doubleHookSum = 0
@@ -854,7 +854,7 @@ object SeaCreaturesTracker : IResettableViewModeTracker {
         val doubleHookPercentFormatted: String
     )
 
-    private data class TotalTrackerEntry(
+    internal data class TotalTrackerEntry(
         // All sea creatures without rare filtering
         val allTotalAmount: Int,
         val allTotalAmountFormatted: String,
