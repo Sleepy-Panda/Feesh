@@ -10,7 +10,7 @@ object SeaCreaturesTrackerPartyCommands {
         if (!Overlays.seaCreaturesTrackerOverlay || !WorldUtils.isInSkyblock()) return null
 
         val sourceObj = SeaCreaturesTracker.getSourceObject(TrackerViewMode.SESSION)
-        if (sourceObj.catches.isEmpty()) return null
+        if (sourceObj.catches.isEmpty() || sourceObj.totalCount <= 0) return null
 
         val totalInfo = SeaCreaturesTracker.getTotalLineInfo(sourceObj)
         val seaCreaturesFilterLabel = when (Overlays.seaCreaturesTrackerMode) {
