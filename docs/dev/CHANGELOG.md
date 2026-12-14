@@ -8,6 +8,7 @@ Released on: ???
   - No more editing `userCatchSounds.json` / `userDropSounds.json` files.
 - Added option to filter out useless hotspots by perk for "Hotspot spawned" alert/waypoint.
 - Added `!f` as an alias to `!feesh` party chat command.
+- Added Frog Prince to "Share rare sea creatures location to the ALL chat" setting dropdown.
 - Added toggle to disable sound played when new sea creature appears in the HP tracker: `Play sound on new sea creature`.
 
 ## Bugfixes
