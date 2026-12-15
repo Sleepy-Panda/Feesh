@@ -2,6 +2,7 @@ package com.github.sleepypanda.feesh.mixin;
 
 import com.github.sleepypanda.feesh.events.EventBus;
 import com.github.sleepypanda.feesh.events.models.SoundPlayedEvent;
+import com.github.sleepypanda.feesh.features.sounds.MuteDolphinStunnedSound;
 import com.github.sleepypanda.feesh.features.sounds.MuteJadeDragonSound;
 import com.github.sleepypanda.feesh.features.sounds.MuteReindrakeGifts;
 import net.minecraft.client.resources.sounds.AbstractSoundInstance;
@@ -41,9 +42,13 @@ public class SoundEngineMixin {
 
     private boolean shouldCancel(SoundInstance sound) {
         float volume = sound instanceof AbstractSoundInstance
-                ? ((AbstractSoundInstanceAccessor) sound).feesh$getRawVolume()
-                : 1.0f;
+            ? ((AbstractSoundInstanceAccessor) sound).feesh$getRawVolume()
+            : 1.0f;
+        float pitch = sound instanceof AbstractSoundInstance
+            ? ((AbstractSoundInstanceAccessor) sound).feesh$getRawPitch()
+            : 1.0f;
         return MuteJadeDragonSound.shouldCancel(sound.getIdentifier())
-                || MuteReindrakeGifts.shouldCancel(sound.getIdentifier(), volume);
+            || MuteReindrakeGifts.shouldCancel(sound.getIdentifier(), volume)
+            || MuteDolphinStunnedSound.shouldCancel(sound.getIdentifier(), volume, pitch);
     }
 }

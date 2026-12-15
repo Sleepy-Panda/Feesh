@@ -11,6 +11,7 @@ Released on: ???
 - Added `!f` as an alias to `!feesh` party chat command.
 - Added Frog Prince to "Share rare sea creatures location to the ALL chat" setting dropdown.
 - Added toggle to disable sound played when new sea creature appears in the HP tracker: `Play sound on new sea creature`.
+- Added `Mute Dolphin's stunned sound` setting to mute sound of Dolphin pet stunning sea creatures [disabled by default].
 
 ## Bugfixes
 
