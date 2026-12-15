@@ -27,6 +27,7 @@ import com.github.sleepypanda.feesh.features.overlays.TreasureFishingTracker
 import com.github.sleepypanda.feesh.features.overlays.BayouTracker
 import com.github.sleepypanda.feesh.features.overlays.WaterHotspotsTracker
 import com.github.sleepypanda.feesh.features.overlays.MoongladeMarshWaterTracker
+import com.github.sleepypanda.feesh.features.overlays.HubTracker
 import com.github.sleepypanda.feesh.features.overlays.LotusAtollTracker
 import com.github.sleepypanda.feesh.features.overlays.TorrhusCanyonTracker
 import com.github.sleepypanda.feesh.features.overlays.SeaCreatureHpTracker
@@ -801,7 +802,7 @@ ${GRAY}To reset: ${WHITE}/${MoongladeMarshWaterTracker.RESET_COMMAND}
         this.name = Translated("Apply custom style")
         this.description = Translated(getCustomStyleDescription("Moonglade Marsh water tracker"))
     }
-  
+
     init {
         separator {
             this.title = "${AQUA}${BOLD}Torrhus Canyon tracker"
@@ -846,6 +847,33 @@ ${GRAY}To reset: ${WHITE}/${LotusAtollTracker.RESET_COMMAND}
     var resetLotusAtollTrackerOnGameClosed by boolean(false) {
         this.name = Translated("Autoreset on closing game")
         this.description = Translated("Automatically reset the Lotus Atoll tracker when you close Minecraft.")
+    }
+
+    init {
+        separator {
+            this.title = "${AQUA}${BOLD}Hub tracker"
+        }
+    }
+
+    var hubTrackerOverlay by boolean(false) {
+        this.name = Translated("Hub tracker")
+        this.description = Translated("""
+${GRAY}Shows an overlay with Hub Guardian and Water Hydra catch statistics while fishing in Hub.
+${GRAY}To reset: ${WHITE}/${HubTracker.RESET_COMMAND}
+        """.trimIndent())
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0)
+    }
+
+    var resetHubTrackerOnGameClosed by boolean(false) {
+        this.name = Translated("Autoreset on closing game")
+        this.description = Translated("Automatically reset the Hub tracker when you close Minecraft.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0)   
+    }
+
+    var hubTrackerCustomStyle by boolean(true) {
+        this.name = Translated("Apply custom style")
+        this.description = Translated(getCustomStyleDescription("Hub tracker"))
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0)    
     }
 
     init {

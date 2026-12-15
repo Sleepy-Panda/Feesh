@@ -171,6 +171,7 @@ class FeeshMod : ClientModInitializer {
         MoongladeMarshWaterTracker.init()
         TorrhusCanyonTracker.init()
         LotusAtollTracker.init()
+        HubTracker.init()
         ArchfiendDiceProfitTracker.init()
         FishingFestivalTracker.init()
         FishingProfitTracker.init()
