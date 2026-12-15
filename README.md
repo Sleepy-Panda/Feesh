@@ -151,6 +151,7 @@ Required Java version is 25+.
 - **Hide Tadgang nametags** — Hides Tadgang tadpoles nametags in Moonglade Marsh.
 - **Mute Jade Dragon** — Mutes Jade dragon sounds while you are in dragon's cave.
 - **Mute Reindrake gifts** — Mutes loud 'totem used' sounds while picking up gifts from a Reindrake.
+- **Mute Dolphin stunned sound** — Mutes the sound played when a Dolphin pet stuns the sea creatures.
 
 ### Personal Best
 
