@@ -45,6 +45,11 @@ object RareCatchAlert {
     val FEESH_PCHAT_COCOON_PATTERN = Regex("^--> (A|An) (?<uppercaseScName>(.*)) was cocooned (.*)<--$")
     val SH_PCHAT_PATTERN = Regex("^(?<dh>(DOUBLE HOOK: )?)I caught (a|an) (?<scName>(.*))!$")
     val SH_COCOON_PCHAT_PATTERN = Regex("^My (?<scName>(.*)) has been cocooned!$")
+    // WOAH! A Water Hydra just surfaced! Catch #707 after 22h 37m 49s!
+    // WOAH! A Water Hydra just surfaced! (Double Hook) Catch #334 after 18m 30s!
+    val RFU_PCHAT_PATTERN = Regex("^WOAH! (A|An) (?<scName>(.*)) just surfaced!(?<dh>( \\(Double Hook\\))?).*$")
+    // WOAH! A Water Hydra was cocooned!
+    val RFU_COCOON_PCHAT_PATTERN = Regex("^WOAH! (A|An) (?<scName>(.*)) was cocooned!$")
 
     fun init() {
         EventBus.subscribe(OwnSeaCreatureCaughtEvent::class, ::onOwnSeaCreature)
@@ -109,6 +114,18 @@ object RareCatchAlert {
             SH_COCOON_PCHAT_PATTERN.matchEntire(message)?.let { match ->
                 if (!Alerts.alertOnSeaCreaturesIncludeCocooned) return
                 val scName = getSkyHanniScName(match) ?: return
+                showCocoonAlert(scName, isOwn = false) { playerName }
+                return
+            }
+            RFU_PCHAT_PATTERN.matchEntire(message)?.let { match ->
+                val dh = match.groups["dh"]?.value ?: return
+                val scName = match.groups["scName"]?.value ?: return
+                showCaughtAlert(scName, dh.isNotEmpty(), isOwn = false) { playerName }
+                return
+            }
+            RFU_COCOON_PCHAT_PATTERN.matchEntire(message)?.let { match ->
+                if (!Alerts.alertOnSeaCreaturesIncludeCocooned) return
+                val scName = match.groups["scName"]?.value ?: return
                 showCocoonAlert(scName, isOwn = false) { playerName }
                 return
             }
