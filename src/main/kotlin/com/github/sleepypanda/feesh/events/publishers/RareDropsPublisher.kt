@@ -28,13 +28,12 @@ object RareDropsPublisher {
     // SUPER WOW! [MVP+] MoonTheSadFisher lootshared an Iceberg Dye!
     val DYE_LOOTSHARE_PATTERN = Regex("^SUPER WOW! (?<playerAndRank>.+?) lootshared( (a|an))? (?<dyeName>.+?)( #\\d+)?!$")
 
-    // Magic Find for dyes is sent as a separate chat message after the dye message:
+    // A chance message optionally includes Magic Find:
     // An unbelievable 1/100k (0.001%) chance! (+137✯ Magic Find) - text can vary
-    // Miraculously, this item was DOUBLED by their High Class Archfiend Helmet!
-    // Tragically, this item was DELETED by their High Class Archfiend Helmet!
-    val DYE_MAGIC_FIND_PATTERN = Regex("chance!.*\\+(?<mf>\\d+). Magic Find")
+    val DYE_MAGIC_FIND_PATTERN = Regex("chance!(?:.*\\+(?<mf>\\d+). Magic Find)?")
     private const val DYE_DOUBLED_MESSAGE = "Miraculously, this item was DOUBLED by their High Class Archfiend Helmet!"
     private const val DYE_DELETED_MESSAGE = "Tragically, this item was DELETED by their High Class Archfiend Helmet!"
+    private const val DYE_VINCENT_MESSAGE = "Talk to Vincent in the Artist's Abode to learn more about this dye!"
 
     // Get color codes between the article and the dye name in the formatted message.
     val DYE_LOOTSHARE_FORMATTING_PATTERN = Regex("lootshared( (a|an))? (?<formatting>(§.)+)")
@@ -62,9 +61,8 @@ object RareDropsPublisher {
     private data class PendingDyeDrop(
         val itemName: String,
         val itemDisplayName: String,
-        val timestamp: Long,
         val magicFind: Int? = null,
-        val waitForGamblingOutcome: Boolean = false,
+        val gamblingOutcome: RareDropGamblingOutcome? = null,
     )
 
     private data class PendingRareDrop(
@@ -95,30 +93,32 @@ object RareDropsPublisher {
             val playerName = PlayerUtils.getUnformattedName()
             if (playerName.isNullOrEmpty()) return@onChat
 
-            // Dye's Magic Find optionally arrives as the next chat message.
-            // With a High Class Archfiend Helmet, its DOUBLED/DELETED outcome can arrive after Magic Find.
+            // Dye follow-ups (chance and magic find, High Class Archfiend helmet result) update the pending drop until Vincent's message or an unrelated message arrives.
             val dyeDrop = pendingDyeDrop
             if (dyeDrop != null) {
-                if (!dyeDrop.waitForGamblingOutcome) {
-                    val magicFind = DYE_MAGIC_FIND_PATTERN.find(event.unformattedText)?.groups?.get("mf")?.value?.toIntOrNull()
-                    if (PlayerUtils.isInHighClassArchfiendHelmet()) {
-                        pendingDyeDrop = dyeDrop.copy(magicFind = magicFind, waitForGamblingOutcome = true)
-                    } else {
-                        pendingDyeDrop = null
-                        EventBus.publish(RareDropEvent(dyeDrop.itemName, dyeDrop.itemDisplayName, magicFind))
-                    }
+                val chanceAndMagicFindMatch = DYE_MAGIC_FIND_PATTERN.find(event.unformattedText)
+                if (chanceAndMagicFindMatch != null) {
+                    val magicFind = chanceAndMagicFindMatch.groups["mf"]?.value?.toIntOrNull()
+                    pendingDyeDrop = dyeDrop.copy(magicFind = magicFind)
                     return@onChat
                 }
 
-                pendingDyeDrop = null
                 val gamblingOutcome = when (event.unformattedText) {
                     DYE_DOUBLED_MESSAGE -> RareDropGamblingOutcome.DOUBLED
                     DYE_DELETED_MESSAGE -> RareDropGamblingOutcome.DELETED
                     else -> null
                 }
-                EventBus.publish(RareDropEvent(dyeDrop.itemName, dyeDrop.itemDisplayName, dyeDrop.magicFind, gamblingOutcome))
-                if (gamblingOutcome != null) return@onChat
-                // Current message is not a helmet follow-up - continue processing it
+                if (gamblingOutcome != null) {
+                    pendingDyeDrop = dyeDrop.copy(gamblingOutcome = gamblingOutcome)
+                    return@onChat
+                }
+
+                pendingDyeDrop = null
+                EventBus.publish(RareDropEvent(dyeDrop.itemName, dyeDrop.itemDisplayName, dyeDrop.magicFind, dyeDrop.gamblingOutcome))
+
+                val isVincentMessage = event.unformattedText == DYE_VINCENT_MESSAGE
+                if (isVincentMessage) return@onChat
+                // Current message is not a dye "Talk to Vincent" follow-up - continue processing it
             }
 
             // High Class Archfiend Helmet optionally sends a DOUBLED/DELETED follow-up message right after the drop message
@@ -183,7 +183,7 @@ object RareDropsPublisher {
                     val playerAndRankUnformatted = playerAndRank.removeFormatting()
                     if (playerAndRankUnformatted.contains(playerName, ignoreCase = false)) {
                         val dyeName = dyeMatch.groups["dyeName"]?.value ?: return@onChat
-                        pendingDyeDrop = PendingDyeDrop(dyeName.removeFormatting(), dyeName, System.currentTimeMillis())
+                        pendingDyeDrop = PendingDyeDrop(dyeName.removeFormatting(), dyeName)
                     }
                     return@onChat
                 }
@@ -194,7 +194,7 @@ object RareDropsPublisher {
                     if (playerAndRankUnformatted.contains(playerName, ignoreCase = false)) {
                         val dyeName = dyeLootshareMatch.groups["dyeName"]?.value ?: return@onChat
                         val formatting = DYE_LOOTSHARE_FORMATTING_PATTERN.find(event.formattedText)?.groups?.get("formatting")?.value ?: ""
-                        pendingDyeDrop = PendingDyeDrop(dyeName, formatting + dyeName, System.currentTimeMillis())
+                        pendingDyeDrop = PendingDyeDrop(dyeName, formatting + dyeName)
                     }
                     return@onChat
                 }    
