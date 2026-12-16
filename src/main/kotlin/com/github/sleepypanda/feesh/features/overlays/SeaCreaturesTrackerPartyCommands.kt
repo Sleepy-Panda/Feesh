@@ -13,10 +13,6 @@ object SeaCreaturesTrackerPartyCommands {
         if (sourceObj.catches.isEmpty() || sourceObj.totalCount <= 0) return null
 
         val totalInfo = SeaCreaturesTracker.getTotalLineInfo(sourceObj)
-        val seaCreaturesFilterLabel = when (Overlays.seaCreaturesTrackerMode) {
-            SeaCreaturesTrackerDisplayMode.ALL -> "All"
-            SeaCreaturesTrackerDisplayMode.ONLY_RARE -> "Rare"
-        }
-        return "DHC for All mobs: ${totalInfo.allDoubleHookPercentFormatted}%, Rare mobs: ${totalInfo.rareDoubleHookPercentFormatted}% [Session]"
+        return "DHC for All SC: ${totalInfo.allDoubleHookPercentFormatted}%, Rare SC: ${totalInfo.rareDoubleHookPercentFormatted}% [Session]"
     }
 }
