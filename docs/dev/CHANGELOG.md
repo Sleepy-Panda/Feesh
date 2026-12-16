@@ -8,6 +8,7 @@ Released on: ???
   - Alerts have new toggle, templates and custom sound for DELETED rare drops
   - There is separate counter in alert/pchat message for DELETED drops (how many deleted)
   - Counter for normal and DOUBLED drops now shows how many items you actually gained in the session
+  - Chat cleanup can hide DOUBLED/DELETED messages by item rarity or name, with item exceptions [disabled by default]
 - Custom sounds for sea creature catch alerts and rare drop alerts are now configured in the mod settings (`Alerts` -> `Sea creature sounds` / `Rare drop sounds`).
   - No more editing `userCatchSounds.json` / `userDropSounds.json` files.
 - Added Hub tracker with Hub Guardian/Water Hydra catch statistics [disabled by default].

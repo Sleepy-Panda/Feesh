@@ -146,6 +146,7 @@ class FeeshMod : ClientModInitializer {
         TrophyFishDiscoveredMessage.init()
         HideTrophyCatchMessages.init()
         HideLootshareMessages.init()
+        HideArchfiendHelmetSpam.init()
         PartyChatCommands.init()
 
         // PB
