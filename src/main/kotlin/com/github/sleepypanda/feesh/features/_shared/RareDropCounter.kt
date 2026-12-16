@@ -4,6 +4,7 @@ import com.github.sleepypanda.feesh.FeeshMod
 import com.github.sleepypanda.feesh.events.EventBus
 import com.github.sleepypanda.feesh.events.models.RareDropEvent
 import com.github.sleepypanda.feesh.events.models.RareDropCountedEvent
+import com.github.sleepypanda.feesh.events.models.RareDropGamblingOutcome
 import com.github.sleepypanda.feesh.events.models.GameClosedEvent
 import com.github.sleepypanda.feesh.constants.RareDrops
 import com.github.sleepypanda.feesh.utils.CommonUtils
@@ -15,7 +16,8 @@ object RareDropCounter {
     const val FEATURE_NAME = "Rare drop numbers"
 
     data class RareDropNotificationItem(
-        var count: Int = 0
+        var count: Int = 0, // Actually gained items, doubled drops count as 2
+        var deletedCount: Int = 0 // Items DELETED by the High Class Archfiend Helmet, counted separately
     )
 
     data class RareDropNotificationsData(
@@ -41,12 +43,16 @@ object RareDropCounter {
 
             val dropInfo = RareDrops.rareDrops.find { it.itemName == event.itemName || it.alternateNames.contains(event.itemName) } ?: return@runWithCatching
             val items = PersistentDataManager.feeshData.rareDropNotifications.items
-            val currentCount = items[dropInfo.id]?.count ?: 0
-            val dropNumber = currentCount + 1
-            items[dropInfo.id] = RareDropNotificationItem(dropNumber)
+            val item = items[dropInfo.id] ?: RareDropNotificationItem()
+            val dropNumber = when (event.gamblingOutcome) {
+                RareDropGamblingOutcome.DOUBLED -> { item.count += 2; item.count }
+                RareDropGamblingOutcome.DELETED -> { item.deletedCount += 1; item.deletedCount }
+                else -> { item.count += 1; item.count }
+            }
+            items[dropInfo.id] = item
             saveData()
 
-            EventBus.publish(RareDropCountedEvent(event.itemName, event.itemDisplayName, event.magicFind, dropNumber))
+            EventBus.publish(RareDropCountedEvent(event.itemName, event.itemDisplayName, event.magicFind, dropNumber, event.gamblingOutcome))
         }
     }
 

@@ -13,6 +13,7 @@ Newly released - https://hypixel.net/threads/hypixel-skyblock-0-24-5-assorted-qo
 
 ## Latest issues & feedback
 
+- Read dhc from sc tracker
 - Some issues with combat growth boost
 - Bingo/alpha -> separate trackers
 - Decouple any reindrake alert from templates

@@ -2,6 +2,7 @@ package com.github.sleepypanda.feesh.features.alerts
 
 import com.github.sleepypanda.feesh.events.EventBus
 import com.github.sleepypanda.feesh.events.models.RareDropCountedEvent
+import com.github.sleepypanda.feesh.events.models.RareDropGamblingOutcome
 import com.github.sleepypanda.feesh.constants.RareDropTypes
 import com.github.sleepypanda.feesh.constants.RareDrops
 import com.github.sleepypanda.feesh.constants.RareDrops.Companion.RareDropInfo
@@ -23,8 +24,13 @@ import com.github.sleepypanda.feesh.utils.ChatUtils.removeFormatting
 object RareDropAlert {
     val DEFAULT_TITLE_OWN = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber}$RESET"
     val DEFAULT_SUBTITLE_OWN = "${GREEN}+ ${GOLD}{price} ${WHITE}coins$RESET"
+    val DEFAULT_TITLE_OWN_DELETED = "${RED}${BOLD}DELETED {dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber}$RESET"
+    val DEFAULT_SUBTITLE_OWN_DELETED = "${RED}- ${GOLD}{price} ${WHITE}coins$RESET"
     val DEFAULT_TITLE_PARTY = "{dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber}$RESET"
     val DEFAULT_SUBTITLE_PARTY = "{playerName}$RESET"
+    val DEFAULT_TITLE_PARTY_DELETED = "${RED}${BOLD}DELETED {dropRarityColor}$BOLD{dropName}$RESET ${GRAY}#${WHITE}{dropNumber}${RESET}"
+    val DEFAULT_SUBTITLE_PARTY_DELETED = "{playerName}$RESET"
+
     const val DEFAULT_DURATION_TICKS = 80 // 4 seconds
 
     // §9Компания §8> §b[MVP] PivoTheSadFisher§f: --> A Deep Sea Orb has dropped <--
@@ -39,17 +45,19 @@ object RareDropAlert {
     }
 
     private fun onOwnDrop(event: RareDropCountedEvent) {
-        if (!WorldUtils.isInSkyblock() || !Alerts.alertOnRareDrops) return
+        if (!WorldUtils.isInSkyblock()) return
+        if (!Alerts.alertOnRareDrops && !Alerts.alertOnRareDropsDeleted) return
 
         CommonUtils.runWithCatching("Failed to show Own Rare Drop alert") {
-            showAlert(event.itemName, isOwnDrop = true, magicFind = event.magicFind, dropNumber = event.dropNumber.toString()) {
+            showAlert(event.itemName, isOwnDrop = true, magicFind = event.magicFind, dropNumber = event.dropNumber.toString(), gamblingOutcome = event.gamblingOutcome) {
                 PlayerUtils.getFormattedNameWithoutPrefix()
             }
         }
     }
 
     private fun onPartyChatDrop(event: PartyChatEvent) {
-        if (!WorldUtils.isInSkyblock() || !Alerts.alertOnRareDrops || Alerts.alertOnRareDropsSource != AlertSource.OWN_AND_PARTY) return
+        if (!WorldUtils.isInSkyblock() || Alerts.alertOnRareDropsSource != AlertSource.OWN_AND_PARTY) return
+        if (!Alerts.alertOnRareDrops && !Alerts.alertOnRareDropsDeleted) return
 
         CommonUtils.runWithCatching("Failed to show Party Rare Drop alert") {
             val message = event.messagePayload.removeFormatting()
@@ -58,17 +66,20 @@ object RareDropAlert {
             val metadata = match.groups.get("metadata")?.value
             val magicFind = metadata?.let { MAGIC_FIND_PATTERN.find(it)?.groups?.get("mf")?.value?.toIntOrNull() }
             val dropNumber = metadata?.let { DROP_NUMBER_PATTERN.find(it)?.groups?.get("num")?.value }
+            val gamblingOutcome = metadata?.let { meta ->
+                RareDropGamblingOutcome.values().firstOrNull { meta.contains(it.name) }
+            }
 
             val me = PlayerUtils.getUnformattedName()
             if (me.isNullOrEmpty()) return@onPartyChatDrop
             val playerName = PlayerUtils.getFormattedPlayerNameFromPartyChat(event.rankAndPlayer) ?: return@onPartyChatDrop
             if (!playerName.isEmpty() && playerName.removeFormatting().contains(me)) return@onPartyChatDrop
 
-            showAlert(itemName, isOwnDrop = false, magicFind = magicFind, dropNumber = dropNumber) { playerName }
+            showAlert(itemName, isOwnDrop = false, magicFind = magicFind, dropNumber = dropNumber, gamblingOutcome = gamblingOutcome) { playerName }
         }
     }
 
-    private fun showAlert(itemName: String, isOwnDrop: Boolean, magicFind: Int?, dropNumber: String? = null, getPlayerNameFunc: () -> String?) {
+    private fun showAlert(itemName: String, isOwnDrop: Boolean, magicFind: Int?, dropNumber: String? = null, gamblingOutcome: RareDropGamblingOutcome? = null, getPlayerNameFunc: () -> String?) {
         val dropInfo = RareDrops.rareDrops.find { it.itemName == itemName || it.alternateNames.contains(itemName) } ?: return
         val type = RareDropTypes.values().find { it.displayName == dropInfo.itemName } ?: return // Rare drop not supported by the mod
 
@@ -77,16 +88,24 @@ object RareDropAlert {
 
         val settings = if (isOwnDrop) Alerts.ownRareDropAlertTemplates else Alerts.partyRareDropAlertTemplates
 
-        val titleTemplate = settings.dropTitleTemplate.firstOrNull() ?: ""
-        val subtitleTemplate = settings.dropSubtitleTemplate.firstOrNull() ?: ""
+        val isDeleted = gamblingOutcome == RareDropGamblingOutcome.DELETED
+        if (isDeleted && !Alerts.alertOnRareDropsDeleted) return
+        if (!isDeleted && !Alerts.alertOnRareDrops) return
+        
+        val titleTemplate = (if (isDeleted) settings.deletedDropTitleTemplate else settings.dropTitleTemplate).firstOrNull() ?: ""
+        val subtitleTemplate = (if (isDeleted) settings.deletedDropSubtitleTemplate else settings.dropSubtitleTemplate).firstOrNull() ?: ""
 
         val price = if ("{price}" in titleTemplate || "{price}" in subtitleTemplate) getPrice(dropInfo.id, dropInfo.npcPrice) else 0.0
-        val priceStr = CommonUtils.toShortNumber(price) ?: "0"
+        // Sign and color are hardcoded in the templates, so the price is always a bare formatted number
+        val priceStr = CommonUtils.toShortNumber(if (gamblingOutcome == RareDropGamblingOutcome.DOUBLED) price * 2 else price) ?: "0"
         val magicFindStr = magicFind?.toString() ?: "?"
         val dropNumberStr = dropNumber ?: "?"
 
         val sound = when {
-            General.soundMode == SoundMode.MEME -> AlertUtils.SoundConfig.CustomSound(Alerts.customRareDropAlertSounds.getRareDropSound(dropInfo.id))
+            General.soundMode == SoundMode.MEME && gamblingOutcome == RareDropGamblingOutcome.DELETED ->
+                AlertUtils.SoundConfig.CustomSound(Alerts.customRareDropAlertSounds.getDeletedRareDropSound(dropInfo.id))
+            General.soundMode == SoundMode.MEME ->
+                AlertUtils.SoundConfig.CustomSound(Alerts.customRareDropAlertSounds.getRareDropSound(dropInfo.id))
             General.soundMode == SoundMode.NORMAL -> AlertUtils.SoundConfig.McSound()
             else -> null
         }
@@ -115,7 +134,7 @@ object RareDropAlert {
             .replace("{dropName}", dropInfo.itemName.substringBefore(" (")) // Flying Fish (Legendary) -> Flying Fish
             .replace("{dropRarityColor}", dropInfo.rarityColorCode)
             .replace("{price}", price)
-            .replace("{magicFind}", magicFind) // Can be not applicable (pets) or not reported by the party member in pchat message
+            .replace("{magicFind}", magicFind) // Can be not applicable or not reported by the party member in pchat message
             .replace("{dropNumber}", dropNumber) // Can be not reported by the party member in pchat message
 
     // TODO: Move this into PriceUtils and reuse

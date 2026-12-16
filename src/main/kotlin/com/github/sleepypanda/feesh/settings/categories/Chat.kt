@@ -80,7 +80,13 @@ ${YELLOW}Make sure to enable ${YELLOW}Skyblock Settings -> Personal -> Fishing S
 
     var messageOnRareDrops by boolean(true) {
         this.name = Translated("Share rare drops to the PARTY chat")
-        this.description = Translated("Sends a PARTY chat message when a rare item has dropped.")
+        this.description = Translated("Sends a PARTY chat message when a rare item has dropped. ${YELLOW}Does not trigger if item got DELETED by the High Class Archfiend Helmet.")
+    }
+
+    var messageOnRareDropsDeleted by boolean(true) {
+        this.name = Translated("Share deleted rare drops to the PARTY chat")
+        this.description = Translated("Sends a PARTY chat message when your rare drop is DELETED by the High Class Archfiend Helmet.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0)
     }
 
     var messageOnRareDropTypes by select(RareDropTypes.ALL, *RareDropTypes.values()) {
@@ -91,7 +97,7 @@ ${YELLOW}Make sure to enable ${YELLOW}Skyblock Settings -> Personal -> Fishing S
 
     var includeDropNumberIntoDropMessage by boolean(true) {
         this.name = Translated("Include drop number")
-        this.description = Translated("${GRAY}Send the drop's ordinal number for the current session in the party chat message.")
+        this.description = Translated("Send the gained/deleted drop's number for the current session in the party chat message.")
     }
 
     var includeMagicFindIntoRareDropMessage by boolean(true) {
