@@ -99,9 +99,15 @@ class CustomRareDropSoundSettings : CustomSoundSettings("feesh.config.alerts.edi
         RareDrops.rareDrops.forEach { dropInfo ->
             addSoundEntry(getEntryId(dropInfo.id), dropInfo.itemName, dropInfo.defaultSoundFileName)
         }
+
+        addSoundEntry(DELETED_DROP_ENTRY_ID, "Drop DELETED by High Class Archfiend Helmet", Sounds.FEESH_SAD_TROMBONE)
+        addSoundEntry(DELETED_DYE_ENTRY_ID, "Dye DELETED by High Class Archfiend Helmet", Sounds.FEESH_SAD_TROMBONE)
     }
 
     fun getRareDropSound(dropId: String): String? = getSoundByEntryId(getEntryId(dropId))
+
+    fun getDeletedRareDropSound(dropId: String): String? =
+        getSoundByEntryId(if (dropId.startsWith("DYE_")) DELETED_DYE_ENTRY_ID else DELETED_DROP_ENTRY_ID)
 
     fun setRareDropSound(dropId: String, soundFileName: String): Boolean {
         val entry = soundEntries[getEntryId(dropId)] ?: return false
@@ -110,6 +116,9 @@ class CustomRareDropSoundSettings : CustomSoundSettings("feesh.config.alerts.edi
     }
 
     companion object {
+        private const val DELETED_DROP_ENTRY_ID = "DELETED_DROP"
+        private const val DELETED_DYE_ENTRY_ID = "DELETED_DYE"
+
         // Drop IDs may contain characters like ';' (e.g. "BABY_YETI;0") - sanitize them for config entry ID
         // So far keep as is for "PHOENIX;?" ID
         private fun getEntryId(dropId: String): String = dropId.replace(';', '_')

@@ -127,6 +127,7 @@ Required Java version is 25+.
 - **Moonglade Marsh water tracker** — The Loch Emperor/Nessie catch statistics in Moonglade Marsh.
 - **Torrhus Canyon tracker** — Silkbreeze/Giant Isopod catch statistics in Torrhus Canyon.
 - **Lotus Atoll tracker** — The Frog Prince/Puddle Jumper catch statistics, and Prince's Crown Jewel drop statistics (in Lotus Atoll).
+- **Hub tracker** — Hub Guardian/Water Hydra catch statistics in Hub.
 - **Treasure fishing tracker** — Good/Great/Outstanding treasure catches and Treasure Dye drop statistics.
 - **Magma Core fishing tracker** — Lava Pigman/Lava Blaze catch stats and Magma Core drop profits (total and per hour), while in Crystal Hollows.
 - **Archfiend Dice profit tracker** — Archfiend Dice / High Class Archfiend Dice profit overlay with Session/Total modes.
@@ -150,6 +151,7 @@ Required Java version is 25+.
 - **Hide Tadgang nametags** — Hides Tadgang tadpoles nametags in Moonglade Marsh.
 - **Mute Jade Dragon** — Mutes Jade dragon sounds while you are in dragon's cave.
 - **Mute Reindrake gifts** — Mutes loud 'totem used' sounds while picking up gifts from a Reindrake.
+- **Mute Dolphin stunned sound** — Mutes the sound played when a Dolphin pet stuns the sea creatures.
 
 ### Personal Best
 

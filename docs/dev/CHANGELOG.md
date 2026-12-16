@@ -4,12 +4,18 @@ Released on: ???
 
 ## Features
 
+- Added support of High Class Archfiend helmet:
+  - Alerts have new toggle, templates and custom sound for DELETED rare drops
+  - There is separate counter in alert/pchat message for DELETED drops (how many deleted)
+  - Counter for normal and DOUBLED drops now shows how many items you actually gained in the session
 - Custom sounds for sea creature catch alerts and rare drop alerts are now configured in the mod settings (`Alerts` -> `Sea creature sounds` / `Rare drop sounds`).
   - No more editing `userCatchSounds.json` / `userDropSounds.json` files.
+- Added Hub tracker with Hub Guardian/Water Hydra catch statistics [disabled by default].
 - Added option to filter out useless hotspots by perk for "Hotspot spawned" alert/waypoint.
 - Added `!f` as an alias to `!feesh` party chat command.
 - Added Frog Prince to "Share rare sea creatures location to the ALL chat" setting dropdown.
 - Added toggle to disable sound played when new sea creature appears in the HP tracker: `Play sound on new sea creature`.
+- Added `Mute Dolphin's stunned sound` setting to mute sound of Dolphin pet stunning sea creatures [disabled by default].
 
 ## Bugfixes
 

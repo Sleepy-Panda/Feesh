@@ -7,6 +7,7 @@ import com.github.sleepypanda.feesh.features.overlays.BayouTracker
 import com.github.sleepypanda.feesh.features.overlays.WaterHotspotsTracker
 import com.github.sleepypanda.feesh.features.overlays.CrimsonIsleTracker
 import com.github.sleepypanda.feesh.features.overlays.MoongladeMarshWaterTracker
+import com.github.sleepypanda.feesh.features.overlays.HubTracker
 import com.github.sleepypanda.feesh.features.overlays.LotusAtollTracker
 import com.github.sleepypanda.feesh.features.overlays.TorrhusCanyonTracker
 import com.github.sleepypanda.feesh.features.overlays.ArchfiendDiceProfitTracker
@@ -28,6 +29,7 @@ data class FeeshData(
     val galateaWater: MoongladeMarshWaterTracker.MoongladeMarshWaterTrackerData = MoongladeMarshWaterTracker.MoongladeMarshWaterTrackerData(),
     val torrhusCanyon: TorrhusCanyonTracker.TorrhusCanyonTrackerData = TorrhusCanyonTracker.TorrhusCanyonTrackerData(),
     val lotusAtollTracker: LotusAtollTracker.LotusAtollTrackerData = LotusAtollTracker.LotusAtollTrackerData(),
+    val hubTracker: HubTracker.HubTrackerData = HubTracker.HubTrackerData(),   
     val archfiendDiceProfit: ArchfiendDiceProfitTracker.ArchfiendDiceProfitData = ArchfiendDiceProfitTracker.ArchfiendDiceProfitData(),
     val fishingProfit: FishingProfitTracker.FishingProfitData = FishingProfitTracker.FishingProfitData(),
     val magmaCoreFishing: MagmaCoreFishingTracker.MagmaCoreFishingData = MagmaCoreFishingTracker.MagmaCoreFishingData(),

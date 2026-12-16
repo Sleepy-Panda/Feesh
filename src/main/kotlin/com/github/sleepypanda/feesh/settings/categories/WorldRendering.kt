@@ -162,4 +162,10 @@ object WorldRendering : CategoryKt("World Rendering") {
         this.name = Translated("Mute Reindrake gifts")
         this.description = Translated("Mutes loud 'item.totem.use' sounds while picking up gifts from a Reindrake. ${YELLOW}If you use Sound Controller mod, this setting might be overridden by it!")
     }
+
+    var muteDolphinStunnedSound by boolean(false) {
+        this.name = Translated("Mute Dolphin's stunned sound")
+        this.description = Translated("Mutes 'entity.parrot.ambient' sound played when a Dolphin pet stuns a sea creature. ${YELLOW}If you use Sound Controller mod, this setting might be overridden by it!")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0) 
+    }
 }
