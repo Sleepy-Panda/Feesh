@@ -146,6 +146,7 @@ object Alerts : CategoryKt("Alerts") {
     var alertOnRareDropsDeleted by boolean(true) {
         this.name = Translated("Alert on deleted rare drops")
         this.description = Translated("Shows a title and plays a sound when your or your party member's rare drop is DELETED by the High Class Archfiend Helmet.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0)
     }
 
     var alertOnRareDropTypes by select(RareDropTypes.ALL, *RareDropTypes.entries.toTypedArray()) {

@@ -4,14 +4,6 @@
 
 - Test each release in 26.x
 
-## Archfiend helmet
-
-- Patch to change users config, in order to append {gambling} variable to title
-- Check for pets, dyes, books
-- Phoenix
-- What to do with world-specific trackers if you dropped item but deleted it? Same for doubled.
-- Check for is clover on rare drop instead of cache?
-
 ## 0.24.5
 
 Newly released - https://hypixel.net/threads/hypixel-skyblock-0-24-5-assorted-qol-changes.6094244/
