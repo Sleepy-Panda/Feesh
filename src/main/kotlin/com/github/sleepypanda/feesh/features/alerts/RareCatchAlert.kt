@@ -117,17 +117,19 @@ object RareCatchAlert {
                 showCocoonAlert(scName, isOwn = false) { playerName }
                 return
             }
-            RFU_PCHAT_PATTERN.matchEntire(message)?.let { match ->
-                val dh = match.groups["dh"]?.value ?: return
-                val scName = match.groups["scName"]?.value ?: return
-                showCaughtAlert(scName, dh.isNotEmpty(), isOwn = false) { playerName }
-                return
-            }
-            RFU_COCOON_PCHAT_PATTERN.matchEntire(message)?.let { match ->
-                if (!Alerts.alertOnSeaCreaturesIncludeCocooned) return
-                val scName = match.groups["scName"]?.value ?: return
-                showCocoonAlert(scName, isOwn = false) { playerName }
-                return
+            if (message.startsWith("WOAH! ")) {
+                RFU_PCHAT_PATTERN.matchEntire(message)?.let { match ->
+                    val dh = match.groups["dh"]?.value ?: return
+                    val scName = match.groups["scName"]?.value ?: return
+                    showCaughtAlert(scName, dh.isNotEmpty(), isOwn = false) { playerName }
+                    return
+                }
+                RFU_COCOON_PCHAT_PATTERN.matchEntire(message)?.let { match ->
+                    if (!Alerts.alertOnSeaCreaturesIncludeCocooned) return
+                    val scName = match.groups["scName"]?.value ?: return
+                    showCocoonAlert(scName, isOwn = false) { playerName }
+                    return
+                }
             }
         }
     }
