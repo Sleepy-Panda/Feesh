@@ -13,6 +13,6 @@ object SeaCreaturesTrackerPartyCommands {
         if (sourceObj.catches.isEmpty() || sourceObj.totalCount <= 0) return null
 
         val totalInfo = SeaCreaturesTracker.getTotalLineInfo(sourceObj)
-        return "DHC for All SC: ${totalInfo.allDoubleHookPercentFormatted}%, Rare SC: ${totalInfo.rareDoubleHookPercentFormatted}% [Session]"
+        return "DHC for All SC: ${totalInfo.allDoubleHookPercentFormatted}, Rare SC: ${totalInfo.rareDoubleHookPercentFormatted} [Session]"
     }
 }
