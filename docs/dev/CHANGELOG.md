@@ -15,6 +15,7 @@ Released on: ???
 - Added `Mute Dolphin's stunned sound` setting to mute sound of Dolphin pet stunning sea creatures [disabled by default].
 - Added integration with RFU pchat sea creature messages - they also trigger rare catch alert now.
 - Added `!f` as an alias to `!feesh` party chat command.
+- Added `!feesh dhc` party chat command (sends DH% from Sea creatures tracker [Session]).
 - Added "Include max level pets" toggle to Fishing profit tracker.
 - Added Frog Prince to "Share rare sea creatures location to the ALL chat" setting dropdown.
 - Added toggle to disable sound played when new sea creature appears in the HP tracker: `Play sound on new sea creature`.
