@@ -147,11 +147,10 @@ class MoveGuisScreen : Screen(Component.literal("Feesh Move Guis")) {
     }
     
     override fun keyPressed(keyEvent: KeyEvent): Boolean {
-        val mc = minecraft ?: return super.keyPressed(keyEvent)
         val keyCode = keyEvent.key()
         
         if (InputUtils.isEscapeKey(keyCode)) {
-            mc.setScreenCompat(null)
+            onClose()
             return true
         }
         
