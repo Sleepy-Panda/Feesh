@@ -189,10 +189,11 @@ object CommonUtils {
 
     /**
      * Generates a random message ID to avoid "You cannot send the same message twice" in all chat.
+     * Set of used characters is limited to avoid generating "words" that might break rules, e.g. "f4g" or "kkk".
      * @return The message ID.
      */
     fun getMessageId(): String {
-        return "@" + (1..10).map { (('0'..'9') + ('a'..'z') + ('A'..'Z')).random() }.joinToString("")
+        return "@" + (1..10).map { "0123456789cdlmqrxzjvwyCDLMQRXZJVWY-".random() }.joinToString("")
     }
 
     /**

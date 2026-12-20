@@ -2,6 +2,10 @@
 
 Released on: ???
 
+## Bugfixes
+
+- Changed the way how random message ID is created, to avoid generating random letters sequence that contains "prohibited" word. 
+
 # 1.21.0
 
 Released on: 2026-12-18
