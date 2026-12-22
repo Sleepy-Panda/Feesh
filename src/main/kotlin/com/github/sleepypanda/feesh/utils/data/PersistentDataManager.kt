@@ -2,6 +2,7 @@ package com.github.sleepypanda.feesh.utils.data
 
 import com.github.sleepypanda.feesh.FeeshMod
 import com.github.sleepypanda.feesh.events.EventBus
+import com.github.sleepypanda.feesh.events.models.ClientTickEvent
 import com.github.sleepypanda.feesh.events.models.GameClosedEvent
 import com.github.sleepypanda.feesh.utils.CommonUtils
 import com.github.sleepypanda.feesh.utils.FileUtils
@@ -17,9 +18,10 @@ import java.io.FileOutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.ConcurrentModificationException
+import java.util.concurrent.Callable
+import java.util.concurrent.ExecutionException
+import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
-import java.util.concurrent.ScheduledExecutorService
-import java.util.concurrent.TimeUnit
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
@@ -32,6 +34,7 @@ object PersistentDataManager {
     private const val CONFIG_FILE_NAME = "config.jsonc"
     private const val BACKUP_DIR_NAME = "backup"
     private const val MAX_BACKUPS = 20
+    private const val SAVE_INTERVAL_TICKS = 20 * 5
 
     private val backupFileNames = listOf(
         DATA_FILE_NAME,
@@ -48,26 +51,49 @@ object PersistentDataManager {
     private val overlayCoordsFile: File = File(feeshConfigDir, OVERLAY_COORDS_FILE_NAME)
 
     private val saveLock = Any()
-    private val saveStateLock = Any() // For debouncing intensive file saves
-    private val saveDebounceMs = 1000L
-    private var isFeeshDataSaveScheduled = false
-    private var lastFeeshDataSaveAtMs = 0L
+    private val saveStateLock = Any()
+    private var tickCounter = 0
+
+    private var isFeeshDataDirty = false
+    private var feeshDataRevision = 0L
+    private var lastSavedFeeshDataJson: String? = null
+
+    private var isOverlayCoordsDataDirty = false
+    private var overlayCoordsDataRevision = 0L
+    private var lastSavedOverlayCoordsDataJson: String? = null
 
     private val gson: Gson = GsonBuilder()
         .setPrettyPrinting()
         .registerTypeAdapter(Date::class.java, UtcDateTypeAdapter)
         .create()
-        
-    private val executor: ScheduledExecutorService = Executors.newSingleThreadScheduledExecutor { r ->
+
+    private val executor: ExecutorService = Executors.newSingleThreadExecutor { r ->
         Thread(r, "Feesh-Data-Saver").apply {
             isDaemon = true
         }
     }
+
+    private data class JsonSnapshot(val json: String, val revision: Long)
     
     fun init() {
         loadFeeshDataFromFile()
         loadOverlayCoordsDataFromFile()
-        EventBus.subscribe(GameClosedEvent::class, ::onGameClosed)
+        EventBus.subscribe(ClientTickEvent::class, ::onClientTick)
+    }
+
+    fun registerGameClosedHandler() {
+        EventBus.subscribe(GameClosedEvent::class, ::onGameClosed) // After all other game close handlers in features
+    }
+
+    private fun onClientTick(@Suppress("UNUSED_PARAMETER") event: ClientTickEvent) {
+        tickCounter++
+        if (tickCounter < SAVE_INTERVAL_TICKS) return
+        tickCounter = 0
+
+        CommonUtils.runWithCatching("Failed to save Feesh data.") {
+            saveDirtyFeeshDataToFileAsync()
+            saveDirtyOverlayCoordsDataToFileAsync()
+        }
     }
 
     private fun onGameClosed(@Suppress("UNUSED_PARAMETER") event: GameClosedEvent) {
@@ -78,7 +104,7 @@ object PersistentDataManager {
         CommonUtils.runWithCatching("Failed to save and backup data on game close") {
             val startNanos = System.nanoTime()
 
-            FileUtils.saveJsonToFileSync(overlayCoordsFile, overlayCoordsData, gson, saveLock, "Overlay coords")
+            saveOverlayCoordsDataToFileSync()
             forceSaveFeeshDataToFileSync()
             backupFiles()
 
@@ -92,13 +118,14 @@ object PersistentDataManager {
         val filesToBackup = backupFileNames.map { File(feeshConfigDir, it) }
         val missing = filesToBackup.filter { !it.exists() }
         if (missing.isNotEmpty()) {
-            FeeshMod.LOGGER.warn("[Feesh] Not all config files exist to backup. Missing: ${missing.map { it.name }.joinToString(", ")}")
+            FeeshMod.LOGGER.warn("[Feesh] Not all config files exist to backup. Missing: ${missing.joinToString(", ") { it.name }}")
         }
 
         val backupDir = File(feeshConfigDir, BACKUP_DIR_NAME)
         val dateFormat = SimpleDateFormat("yyyy-MM-dd-HHmmss")
         val zipName = "feesh-backup-${dateFormat.format(Date())}.zip"
         val zipFile = File(backupDir, zipName)
+
         CommonUtils.runWithCatching("Failed to backup config files") {
             backupDir.mkdirs()
             FileOutputStream(zipFile).use { fileOut ->
@@ -112,6 +139,7 @@ object PersistentDataManager {
                     }
                 }
             }
+
             FeeshMod.LOGGER.info("[Feesh] Config backup succeeded: ${zipFile.absolutePath}")
             pruneOldBackups(backupDir)
         }
@@ -140,7 +168,10 @@ object PersistentDataManager {
     fun updateOverlayCoordsData(key: String, x: Int, y: Int, scale: Float, alignment: Alignment) {
         synchronized(saveLock) {
             overlayCoordsData[key] = OverlayCoordsData(x, y, scale, alignment)
-            saveOverlayCoordsDataToFileAsync()
+        }
+        synchronized(saveStateLock) {
+            overlayCoordsDataRevision++
+            isOverlayCoordsDataDirty = true
         }
     }
     
@@ -148,6 +179,7 @@ object PersistentDataManager {
         val type = object : TypeToken<Map<String, OverlayCoordsData>>() {}.type
         val loaded: Map<String, OverlayCoordsData>? = FileUtils.loadJsonFromFile(overlayCoordsFile, type, gson, "Overlay coords")
         overlayCoordsData = loaded?.toMutableMap() ?: mutableMapOf()
+        lastSavedOverlayCoordsDataJson = if (loaded != null) serializeOverlayCoordsDataToJson() else null
         FeeshGui.applyOverlayCoordsToAllGuis()
 
         if (loaded != null) {
@@ -159,55 +191,159 @@ object PersistentDataManager {
         val type = object : TypeToken<FeeshData>() {}.type
         val loaded: FeeshData? = FileUtils.loadJsonFromFile(feeshDataFile, type, gson, "Feesh data")
         feeshData = loaded ?: FeeshData()
+        lastSavedFeeshDataJson = if (loaded != null) serializeFeeshDataToJson() else null
         if (loaded != null) {
             FeeshMod.LOGGER.info("[Feesh] Successfully loaded Feesh data entries")
         }
     }
 
-    private fun saveOverlayCoordsDataToFileAsync() {
-        FileUtils.saveJsonToFileAsync(overlayCoordsFile, overlayCoordsData, gson, executor, saveLock, "Overlay coords")
-    }
-
-    /*
-     * Schedules save of feeshData to JSON file asynchronously.
-     * Debounces saves to prevent too often file writes.
-     */
-    fun saveFeeshDataToFileAsync() {
-        synchronized(saveStateLock) {
-            if (isFeeshDataSaveScheduled) return
-
-            val now = System.currentTimeMillis()
-            val delayMs = (saveDebounceMs - (now - lastFeeshDataSaveAtMs)).coerceAtLeast(0L)
-            isFeeshDataSaveScheduled = true
-            
-            executor.schedule({
-                val json = serializeFeeshDataToJson()
-                if (json != null) {
-                    FileUtils.saveJsonTextToFileAsync(feeshDataFile, json, executor, saveLock, "Feesh data")
-                    synchronized(saveStateLock) {
-                        isFeeshDataSaveScheduled = false
-                        lastFeeshDataSaveAtMs = System.currentTimeMillis()
-                    }
-                } else {
-                    FeeshMod.LOGGER.error("[Feesh] Failed to serialize Feesh data, skipped saving.")
-                    synchronized(saveStateLock) {
-                        isFeeshDataSaveScheduled = false
-                    }
-                }
-            }, delayMs, TimeUnit.MILLISECONDS)
+    private fun saveDirtyOverlayCoordsDataToFileAsync() {
+        val snapshot = createOverlayCoordsDataSnapshot(requireDirty = true) ?: return
+        executor.execute {
+            writeOverlayCoordsDataSnapshot(snapshot)
         }
     }
 
-    /*
-     * Forces immediate save of feeshData to JSON file synchronously. Applicable for cases when we need to save data immediately, e.g. on game closed.
-     * No debouncing is applied.
+    private fun saveOverlayCoordsDataToFileSync(): Boolean {
+        val snapshot = createOverlayCoordsDataSnapshot(requireDirty = false)
+        if (snapshot == null) {
+            synchronized(saveStateLock) {
+                isOverlayCoordsDataDirty = true
+            }
+            return false
+        }
+
+        return runWriteAndWait("Failed to save Overlay coords data on game close") {
+            writeOverlayCoordsDataSnapshot(snapshot)
+        }
+    }
+
+    private fun createOverlayCoordsDataSnapshot(requireDirty: Boolean): JsonSnapshot? {
+        val revision = synchronized(saveStateLock) {
+            if (requireDirty && !isOverlayCoordsDataDirty) return null
+            overlayCoordsDataRevision
+        }
+        val json = serializeOverlayCoordsDataToJson() ?: return null
+        return JsonSnapshot(json, revision)
+    }
+
+    private fun writeOverlayCoordsDataSnapshot(snapshot: JsonSnapshot): Boolean {
+        if (snapshot.json == lastSavedOverlayCoordsDataJson) {
+            markOverlayCoordsDataSaved(snapshot.revision)
+            return true
+        }
+
+        val saved = FileUtils.saveJsonTextToFileSync(overlayCoordsFile, snapshot.json, saveLock, "Overlay coords")
+        if (saved) {
+            lastSavedOverlayCoordsDataJson = snapshot.json
+            markOverlayCoordsDataSaved(snapshot.revision)
+        } else {
+            synchronized(saveStateLock) {
+                isOverlayCoordsDataDirty = true
+            }
+        }
+        return saved
+    }
+
+    private fun markOverlayCoordsDataSaved(revision: Long) {
+        synchronized(saveStateLock) {
+            if (overlayCoordsDataRevision == revision) {
+                isOverlayCoordsDataDirty = false
+            }
+        }
+    }
+
+    private fun serializeOverlayCoordsDataToJson(): String? {
+        return try {
+            synchronized(saveLock) {
+                gson.toJson(overlayCoordsData)
+            }
+        } catch (ex: Exception) {
+            FeeshMod.LOGGER.error("[Feesh] Failed to serialize Overlay coords data.", ex)
+            null
+        }
+    }
+
+    /**
+     * Marks Feesh data for the next 5-second save check. Does not serialize or write immediately.
+     */
+    fun saveFeeshDataToFileAsync() {
+        synchronized(saveStateLock) {
+            feeshDataRevision++
+            isFeeshDataDirty = true
+        }
+    }
+
+    private fun saveDirtyFeeshDataToFileAsync() {
+        val snapshot = createFeeshDataSnapshot(requireDirty = true) ?: return
+        executor.execute {
+            writeFeeshDataSnapshot(snapshot)
+        }
+    }
+
+    /**
+     * Serializes current Feesh data and waits until all earlier writes and this write finish.
      */
     fun forceSaveFeeshDataToFileSync() {
-        val json = serializeFeeshDataToJson()
-        if (json != null) {
-            FileUtils.saveJsonTextToFileSync(feeshDataFile, json, saveLock, "Feesh data")
-        } else {
+        val snapshot = createFeeshDataSnapshot(requireDirty = false)
+        if (snapshot == null) {
+            synchronized(saveStateLock) {
+                isFeeshDataDirty = true
+            }
             FeeshMod.LOGGER.error("[Feesh] Failed to serialize Feesh data, skipped force saving.")
+            return
+        }
+
+        runWriteAndWait("Failed to force save Feesh data") {
+            writeFeeshDataSnapshot(snapshot)
+        }
+    }
+
+    private fun createFeeshDataSnapshot(requireDirty: Boolean): JsonSnapshot? {
+        val revision = synchronized(saveStateLock) {
+            if (requireDirty && !isFeeshDataDirty) return null
+            feeshDataRevision
+        }
+        val json = serializeFeeshDataToJson() ?: return null
+        return JsonSnapshot(json, revision)
+    }
+
+    private fun writeFeeshDataSnapshot(snapshot: JsonSnapshot): Boolean {
+        if (snapshot.json == lastSavedFeeshDataJson) {
+            markFeeshDataSaved(snapshot.revision)
+            return true
+        }
+
+        val saved = FileUtils.saveJsonTextToFileSync(feeshDataFile, snapshot.json, saveLock, "Feesh data")
+        if (saved) {
+            lastSavedFeeshDataJson = snapshot.json
+            markFeeshDataSaved(snapshot.revision)
+        } else {
+            synchronized(saveStateLock) {
+                isFeeshDataDirty = true
+            }
+        }
+        return saved
+    }
+
+    private fun markFeeshDataSaved(revision: Long) {
+        synchronized(saveStateLock) {
+            if (feeshDataRevision == revision) {
+                isFeeshDataDirty = false
+            }
+        }
+    }
+
+    private fun runWriteAndWait(errorMessage: String, write: () -> Boolean): Boolean {
+        return try {
+            executor.submit(Callable { write() }).get()
+        } catch (e: InterruptedException) {
+            Thread.currentThread().interrupt()
+            FeeshMod.LOGGER.error("[Feesh] $errorMessage", e)
+            false
+        } catch (e: ExecutionException) {
+            FeeshMod.LOGGER.error("[Feesh] $errorMessage", e.cause ?: e)
+            false
         }
     }
 
