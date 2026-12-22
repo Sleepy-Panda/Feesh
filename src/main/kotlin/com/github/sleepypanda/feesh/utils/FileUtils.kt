@@ -15,10 +15,10 @@ import java.nio.file.StandardOpenOption
 
 object FileUtils {
     @Volatile
-    private var loggedPlainRename = false
+    private var isPlainRenameLogged = false
 
     @Volatile
-    private var loggedDirectoryFlushFailure = false
+    private var isDirectoryFlushFailureLogged = false
 
     /**
      * Loads JSON data from a file and deserializes it to the specified type.
@@ -54,11 +54,12 @@ object FileUtils {
     }
     
     /**
-     * Saves pre-serialized JSON text to a file synchronously using a flushed draft and rename.
+     * Saves serialized JSON text to a file synchronously using a flushed draft (data.json.tmp) and rename into data.json.
+     * This approach is chosen to avoid file being corrupted on power-off when saving the file.
      * @param file The file to write to
      * @param jsonText The JSON text to save
      * @param saveLock Lock object for synchronization
-     * @param logPrefix Prefix for log messages (e.g., "Catch sounds", "Drop sounds")
+     * @param logPrefix Prefix for log messages
      * @return true if the draft was written and renamed successfully
      */
     fun saveJsonTextToFileSync(
@@ -78,6 +79,12 @@ object FileUtils {
         }
     }
 
+    /**
+     * 1 - write data.json.abc.tmp.
+     * 2 - flush the temp file with draft (reach the storage).
+     * 3 - rename it to data.json. This changes the directory's files list.
+     * 4 - flush the directory to request persistence of that rename.
+     */
     private fun saveByRename(file: File, text: String) {
         val target = file.toPath().toAbsolutePath()
         val parent = target.parent ?: throw IOException("JSON file has no parent directory: $target")
@@ -92,7 +99,7 @@ object FileUtils {
                 }
                 channel.force(true)
             }
-            renameDraft(draft, target)
+            renameTempFile(draft, target)
             flushDirectory(parent)
         } catch (e: Exception) {
             try {
@@ -104,7 +111,7 @@ object FileUtils {
         }
     }
 
-    private fun renameDraft(source: Path, target: Path) {
+    private fun renameTempFile(source: Path, target: Path) {
         try {
             Files.move(
                 source,
@@ -113,8 +120,8 @@ object FileUtils {
                 StandardCopyOption.ATOMIC_MOVE
             )
         } catch (_: AtomicMoveNotSupportedException) {
-            if (!loggedPlainRename) {
-                loggedPlainRename = true
+            if (!isPlainRenameLogged) {
+                isPlainRenameLogged = true
                 FeeshMod.LOGGER.warn(
                     "[Feesh] This drive cannot rename ${target.fileName} in one step. Using a plain replace instead."
                 )
@@ -127,8 +134,8 @@ object FileUtils {
         try {
             FileChannel.open(directory, StandardOpenOption.READ).use { it.force(true) }
         } catch (e: Exception) {
-            if (!loggedDirectoryFlushFailure) {
-                loggedDirectoryFlushFailure = true
+            if (!isDirectoryFlushFailureLogged) {
+                isDirectoryFlushFailureLogged = true
                 FeeshMod.LOGGER.warn("[Feesh] This system cannot flush a directory after renaming a file.", e)
             }
         }

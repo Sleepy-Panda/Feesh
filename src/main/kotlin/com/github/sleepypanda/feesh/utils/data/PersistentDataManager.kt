@@ -82,7 +82,7 @@ object PersistentDataManager {
     }
 
     fun registerGameClosedHandler() {
-        EventBus.subscribe(GameClosedEvent::class, ::onGameClosed)
+        EventBus.subscribe(GameClosedEvent::class, ::onGameClosed) // After all other game close handlers in features
     }
 
     private fun onClientTick(@Suppress("UNUSED_PARAMETER") event: ClientTickEvent) {
@@ -118,13 +118,14 @@ object PersistentDataManager {
         val filesToBackup = backupFileNames.map { File(feeshConfigDir, it) }
         val missing = filesToBackup.filter { !it.exists() }
         if (missing.isNotEmpty()) {
-            FeeshMod.LOGGER.warn("[Feesh] Not all config files exist to backup. Missing: ${missing.map { it.name }.joinToString(", ")}")
+            FeeshMod.LOGGER.warn("[Feesh] Not all config files exist to backup. Missing: ${missing.joinToString(", ") { it.name }}")
         }
 
         val backupDir = File(feeshConfigDir, BACKUP_DIR_NAME)
         val dateFormat = SimpleDateFormat("yyyy-MM-dd-HHmmss")
         val zipName = "feesh-backup-${dateFormat.format(Date())}.zip"
         val zipFile = File(backupDir, zipName)
+
         CommonUtils.runWithCatching("Failed to backup config files") {
             backupDir.mkdirs()
             FileOutputStream(zipFile).use { fileOut ->
@@ -138,6 +139,7 @@ object PersistentDataManager {
                     }
                 }
             }
+
             FeeshMod.LOGGER.info("[Feesh] Config backup succeeded: ${zipFile.absolutePath}")
             pruneOldBackups(backupDir)
         }

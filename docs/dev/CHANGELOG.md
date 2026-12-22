@@ -5,6 +5,7 @@ Released on: ???
 ## Bugfixes
 
 - Changed the way how random message ID is created, to avoid generating random letters sequence that contains "prohibited" word. 
+- Hopefully fixed issues with mod data reset when PC crashed/power outage happened.
 
 # 1.21.0
 
