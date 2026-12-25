@@ -126,6 +126,7 @@ object CommonUtils {
         }
 
         formattedNumber = formattedNumber.replace("1000k", "1M")
+        formattedNumber = formattedNumber.replace("1000M", "1B")
 
         return if (isNegative) "-$formattedNumber" else formattedNumber
     }
