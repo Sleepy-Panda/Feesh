@@ -2,6 +2,15 @@
 
 Released on: ???
 
+## Features
+
+- Merged 8 area-specific trackers (Hub, Jerry's Workshop, Bayou, Water Hotspots, Crimson Isle, Moonglade Marsh water, Torrhus Canyon, Lotus Atoll) into 2 unified trackers [disabled by default]:
+  - **Sea creature catches tracker** - catch statistics for rare sea creatures relevant to your current world.
+  - **Rare drops tracker** - rare drop statistics relevant to your current world.
+  - You can select which sea creatures / drops are tracked and shown in each tracker.
+  - Your existing tracker data is migrated automatically.
+  - Old reset commands and per-world tracker settings were removed, use `/feeshResetSeaCreatureCatchesTracker` and `/feeshResetRareDropsTracker`.
+
 ## Bugfixes
 
 - Changed the way how random message ID is created, to avoid generating random letters sequence that contains "prohibited" word. 

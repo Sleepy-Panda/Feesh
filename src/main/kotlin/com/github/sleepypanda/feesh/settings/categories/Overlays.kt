@@ -17,21 +17,17 @@ import com.github.sleepypanda.feesh.features.overlays.ArchfiendDiceProfitTracker
 import com.github.sleepypanda.feesh.features.overlays.BarnFishingTimer
 import com.github.sleepypanda.feesh.features.overlays.FishingProfitTracker
 import com.github.sleepypanda.feesh.features.overlays.FishingProfitTrackerCommands
-import com.github.sleepypanda.feesh.features.overlays.CrimsonIsleTracker
 import com.github.sleepypanda.feesh.features.overlays.FishingFestivalTracker
-import com.github.sleepypanda.feesh.features.overlays.JerryWorkshopTracker
 import com.github.sleepypanda.feesh.features.overlays.MagmaCoreFishingTracker
 import com.github.sleepypanda.feesh.features.overlays.EfficiencyTracker
 import com.github.sleepypanda.feesh.features.overlays.SeaCreaturesTracker
+import com.github.sleepypanda.feesh.features.overlays.SeaCreatureCatchesTracker
+import com.github.sleepypanda.feesh.features.overlays.RareDropsTracker
 import com.github.sleepypanda.feesh.features.overlays.TreasureFishingTracker
-import com.github.sleepypanda.feesh.features.overlays.BayouTracker
-import com.github.sleepypanda.feesh.features.overlays.WaterHotspotsTracker
-import com.github.sleepypanda.feesh.features.overlays.MoongladeMarshWaterTracker
-import com.github.sleepypanda.feesh.features.overlays.HubTracker
-import com.github.sleepypanda.feesh.features.overlays.LotusAtollTracker
-import com.github.sleepypanda.feesh.features.overlays.TorrhusCanyonTracker
 import com.github.sleepypanda.feesh.features.overlays.SeaCreatureHpTracker
 import com.github.sleepypanda.feesh.settings.models.HpTrackableSeaCreatureTypes
+import com.github.sleepypanda.feesh.settings.models.TrackableSeaCreatureTypes
+import com.github.sleepypanda.feesh.settings.models.TrackableRareDropTypes
 import com.github.sleepypanda.feesh.constants.ModVersionConstants
 import com.github.sleepypanda.feesh.settings.models.EfficiencyStatTypes
 import com.github.sleepypanda.feesh.utils.gui.MoveGuis
@@ -664,51 +660,68 @@ ${GRAY}To reset: ${WHITE}/${FishingFestivalTracker.RESET_COMMAND}
 
     init {
         separator {
-            this.title = "${AQUA}${BOLD}Jerry's Workshop"
+            this.title = "${AQUA}${BOLD}Sea creature catches tracker"
         }
     }
 
-    var jerryWorkshopTrackerOverlay by boolean(false) {
-        this.name = Translated("Jerry's Workshop tracker")
+    var seaCreatureCatchesTrackerOverlay by boolean(false) {
+        this.name = Translated("Sea creature catches tracker")
         this.description = Translated("""
-${GRAY}Shows an overlay with Yeti / Reindrake catch statistics while in the Jerry Workshop.
-${GRAY}To reset: ${WHITE}/${JerryWorkshopTracker.RESET_COMMAND}
-""".trimIndent())
+${GRAY}Shows catch statistics for rare sea creatures relevant to your current world (catches since last catch, average, last catch date).
+${GRAY}To reset: ${WHITE}/${SeaCreatureCatchesTracker.RESET_COMMAND}
+        """.trimIndent())
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_22_0)
     }
 
-    var resetJerryWorkshopTrackerOnGameClosed by boolean(false) {
+    var seaCreatureCatchesTrackerCreatures by select(*TrackableSeaCreatureTypes.entries.toTypedArray()) {
+        this.name = Translated("Select sea creatures to track and show")
+        this.description = Translated("Only selected sea creatures are counted and shown in the Sea creature catches tracker.")
+        this.searchTerms = TrackableSeaCreatureTypes.entries.map { it.displayName }.toList() + ModVersionConstants.VERSION_1_22_0
+    }
+
+    var resetSeaCreatureCatchesTrackerOnGameClosed by boolean(false) {
         this.name = Translated("Autoreset on closing game")
-        this.description = Translated("Automatically reset the Jerry Workshop tracker when you close Minecraft.")
+        this.description = Translated("Automatically reset the Sea creature catches tracker when you close Minecraft.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_22_0)
     }
 
-    var jerryWorkshopTrackerCustomStyle by boolean(true) {
+    var seaCreatureCatchesTrackerCustomStyle by boolean(true) {
         this.name = Translated("Apply custom style")
-        this.description = Translated(getCustomStyleDescription("Jerry's Workshop tracker"))
+        this.description = Translated(getCustomStyleDescription("Sea creature catches tracker"))
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_22_0)
     }
 
     init {
         separator {
-            this.title = "${AQUA}${BOLD}Bayou tracker"
+            this.title = "${AQUA}${BOLD}Rare drops tracker"
         }
     }
 
-    var bayouTrackerOverlay by boolean(false) {
-        this.name = Translated("Bayou tracker")
+    var rareDropsTrackerOverlay by boolean(false) {
+        this.name = Translated("Rare drops tracker")
         this.description = Translated("""
-${GRAY}Shows Titanoboa catch statistics, Titanoboa Shed and Snake Eyes drop statistics while fishing in Backwater Bayou.
-${GRAY}To reset: ${WHITE}/${BayouTracker.RESET_COMMAND}
+${GRAY}Shows rare drop statistics relevant to your current world (count, last drop date, sea creatures caught since last drop).
+${GRAY}To reset: ${WHITE}/${RareDropsTracker.RESET_COMMAND}
         """.trimIndent())
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_22_0)
     }
 
-    var resetBayouTrackerOnGameClosed by boolean(false) {
+    var rareDropsTrackerDrops by select(*TrackableRareDropTypes.entries.toTypedArray()) {
+        this.name = Translated("Select rare drops to track and show")
+        this.description = Translated("Only selected rare drops are counted and shown in the Rare drops tracker.")
+        this.searchTerms = TrackableRareDropTypes.entries.map { it.displayName }.toList() + ModVersionConstants.VERSION_1_22_0
+    }
+
+    var resetRareDropsTrackerOnGameClosed by boolean(false) {
         this.name = Translated("Autoreset on closing game")
-        this.description = Translated("Automatically reset the Bayou tracker when you close Minecraft.")
+        this.description = Translated("Automatically reset the Rare drops tracker when you close Minecraft.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_22_0)
     }
 
     init {
         button {
             title = "Editing tracker drops guide"
-            description = "Opens a guide on how to initialize drop statistics for the Bayou tracker."
+            description = "Opens a guide on how to initialize drop statistics for the Rare drops tracker."
             text = "Click to open"
             onClick {
                 openUriCompat(SetTrackerDropsCommand.GUIDE_URL)
@@ -716,192 +729,10 @@ ${GRAY}To reset: ${WHITE}/${BayouTracker.RESET_COMMAND}
         }
     }
 
-    var bayouTrackerCustomStyle by boolean(true) {
+    var rareDropsTrackerCustomStyle by boolean(true) {
         this.name = Translated("Apply custom style")
-        this.description = Translated(getCustomStyleDescription("Bayou tracker"))
-    }
-
-    init {
-        separator {
-            this.title = "${AQUA}${BOLD}Water Hotspots tracker"
-        }
-    }
-
-    var waterHotspotsTrackerOverlay by boolean(false) {
-        this.name = Translated("Water Hotspots tracker")
-        this.description = Translated("""
-${GRAY}Shows Wiki Tiki catch statistics and Tiki Mask drop statistics while fishing in a Water Hotspot.
-${GRAY}To reset: ${WHITE}/${WaterHotspotsTracker.RESET_COMMAND}
-        """.trimIndent())
-    }
-
-    var resetWaterHotspotsTrackerOnGameClosed by boolean(false) {
-        this.name = Translated("Autoreset on closing game")
-        this.description = Translated("Automatically reset the Water Hotspots tracker when you close Minecraft.")
-    }
-
-    init {
-        button {
-            title = "Editing tracker drops guide"
-            description = "Opens a guide on how to initialize drop statistics for the Water Hotspots tracker."
-            text = "Click to open"
-            onClick {
-                openUriCompat(SetTrackerDropsCommand.GUIDE_URL)
-            }
-        }
-    }
-
-    var waterHotspotsTrackerCustomStyle by boolean(true) {
-        this.name = Translated("Apply custom style")
-        this.description = Translated(getCustomStyleDescription("Water Hotspots tracker"))
-    }
-
-    init {
-        separator {
-            this.title = "${AQUA}${BOLD}Crimson Isle tracker"
-        }
-    }
-
-    var crimsonIsleTrackerOverlay by boolean(false) {
-        this.name = Translated("Crimson Isle tracker")
-        this.description = Translated("""
-${GRAY}Shows an overlay with Fiery Scuttler & Ragnarok (when fishing in hotspot), Plhlegblast (when in Plhlegblast Pool), Thunder & Lord Jawbus catch statistics. Also has Radioactive Vial drop statistics.
-${GRAY}To reset: ${WHITE}/${CrimsonIsleTracker.RESET_COMMAND}
-        """.trimIndent())
-    }
-
-    var resetCrimsonIsleTrackerOnGameClosed by boolean(false) {
-        this.name = Translated("Autoreset on closing game")
-        this.description = Translated("Automatically reset the Crimson Isle tracker when you close Minecraft.")
-    }
-
-    init {
-        button {
-            title = "Editing tracker drops guide"
-            description = "Opens a guide on how to initialize drop statistics for the Crimson Isle tracker."
-            text = "Click to open"
-            onClick {
-                openUriCompat(SetTrackerDropsCommand.GUIDE_URL)
-            }
-        }
-    }
-
-    var crimsonIsleTrackerCustomStyle by boolean(true) {
-        this.name = Translated("Apply custom style")
-        this.description = Translated(getCustomStyleDescription("Crimson Isle tracker"))
-    }
-
-    init {
-        separator {
-            this.title = "${AQUA}${BOLD}Moonglade Marsh water tracker"
-        }
-    }
-
-    var galateaWaterTrackerOverlay by boolean(false) {
-        this.name = Translated("Moonglade Marsh water tracker")
-        this.description = Translated("""
-${GRAY}Shows an overlay with The Loch Emperor and Nessie catch statistics while fishing in Moonglade Marsh's water.
-${GRAY}To reset: ${WHITE}/${MoongladeMarshWaterTracker.RESET_COMMAND}
-        """.trimIndent())
-    }
-
-    var resetGalateaWaterTrackerOnGameClosed by boolean(false) {
-        this.name = Translated("Autoreset on closing game")
-        this.description = Translated("Automatically reset the Moonglade Marsh water tracker when you close Minecraft.")
-    }
-
-    var galateaWaterTrackerCustomStyle by boolean(true) {
-        this.name = Translated("Apply custom style")
-        this.description = Translated(getCustomStyleDescription("Moonglade Marsh water tracker"))
-    }
-
-    init {
-        separator {
-            this.title = "${AQUA}${BOLD}Torrhus Canyon tracker"
-        }
-    }
-
-    var torrhusCanyonTrackerOverlay by boolean(false) {
-        this.name = Translated("Torrhus Canyon tracker")
-        this.description = Translated("""
-${GRAY}Shows an overlay with Silkbreeze and Giant Isopod catch statistics while fishing in Torrhus Canyon.
-${GRAY}To reset: ${WHITE}/${TorrhusCanyonTracker.RESET_COMMAND}
-        """.trimIndent())
-        this.searchTerms = listOf(ModVersionConstants.VERSION_1_11_0)
-    }
-
-    var resetTorrhusCanyonTrackerOnGameClosed by boolean(false) {
-        this.name = Translated("Autoreset on closing game")
-        this.description = Translated("Automatically reset the Torrhus Canyon tracker when you close Minecraft.")
-        this.searchTerms = listOf(ModVersionConstants.VERSION_1_11_0)
-    }
-
-    var torrhusCanyonTrackerCustomStyle by boolean(true) {
-        this.name = Translated("Apply custom style")
-        this.description = Translated(getCustomStyleDescription("Torrhus Canyon tracker"))
-        this.searchTerms = listOf(ModVersionConstants.VERSION_1_11_0)
-    }
-
-    init {
-        separator {
-            this.title = "${AQUA}${BOLD}Lotus Atoll tracker"
-        }
-    }
-
-    var lotusAtollTrackerOverlay by boolean(false) {
-        this.name = Translated("Lotus Atoll tracker")
-        this.description = Translated("""
-${GRAY}Shows an overlay with Frog Prince and Puddle Jumper catch statistics, and Prince's Crown Jewel drop statistics while fishing on Lotus Atoll.
-${GRAY}To reset: ${WHITE}/${LotusAtollTracker.RESET_COMMAND}
-        """.trimIndent())
-    }
-
-    var resetLotusAtollTrackerOnGameClosed by boolean(false) {
-        this.name = Translated("Autoreset on closing game")
-        this.description = Translated("Automatically reset the Lotus Atoll tracker when you close Minecraft.")
-    }
-
-    init {
-        separator {
-            this.title = "${AQUA}${BOLD}Hub tracker"
-        }
-    }
-
-    var hubTrackerOverlay by boolean(false) {
-        this.name = Translated("Hub tracker")
-        this.description = Translated("""
-${GRAY}Shows an overlay with Hub Guardian and Water Hydra catch statistics while fishing in Hub.
-${GRAY}To reset: ${WHITE}/${HubTracker.RESET_COMMAND}
-        """.trimIndent())
-        this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0)
-    }
-
-    var resetHubTrackerOnGameClosed by boolean(false) {
-        this.name = Translated("Autoreset on closing game")
-        this.description = Translated("Automatically reset the Hub tracker when you close Minecraft.")
-        this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0)   
-    }
-
-    var hubTrackerCustomStyle by boolean(true) {
-        this.name = Translated("Apply custom style")
-        this.description = Translated(getCustomStyleDescription("Hub tracker"))
-        this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0)    
-    }
-
-    init {
-        button {
-            title = "Editing tracker drops guide"
-            description = "Opens a guide on how to initialize drop statistics for the Lotus Atoll tracker."
-            text = "Click to open"
-            onClick {
-                openUriCompat(SetTrackerDropsCommand.GUIDE_URL)
-            }
-        }
-    }
-
-    var lotusAtollTrackerCustomStyle by boolean(true) {
-        this.name = Translated("Apply custom style")
-        this.description = Translated(getCustomStyleDescription("Lotus Atoll tracker"))
+        this.description = Translated(getCustomStyleDescription("Rare drops tracker"))
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_22_0)
     }
 
     init {

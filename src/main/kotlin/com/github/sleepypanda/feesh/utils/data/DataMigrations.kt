@@ -3,6 +3,7 @@ package com.github.sleepypanda.feesh.utils.data
 import com.github.sleepypanda.feesh.FeeshMod
 import com.github.sleepypanda.feesh.features.overlays.FishingProfitTracker
 import com.github.sleepypanda.feesh.utils.CommonUtils
+import com.github.sleepypanda.feesh.utils.data.migrations.UnifiedTrackersMigration
 import com.github.sleepypanda.feesh.utils.data.migrations.UserCatchSoundsJsonToConfigMigration
 import com.github.sleepypanda.feesh.utils.data.migrations.UserDropSoundsJsonToConfigMigration
 
@@ -17,6 +18,7 @@ object DataMigrations {
         LEGACY_BAIT_ITEM_NAMES to { FishingProfitTracker.migrateLegacyBaitCostItemNames() },
         UserCatchSoundsJsonToConfigMigration.ID to { UserCatchSoundsJsonToConfigMigration.migrate() },
         UserDropSoundsJsonToConfigMigration.ID to { UserDropSoundsJsonToConfigMigration.migrate() },
+        UnifiedTrackersMigration.ID to { UnifiedTrackersMigration.migrate() },
     )
 
     fun runMigrations() {

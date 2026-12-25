@@ -120,14 +120,8 @@ Required Java version is 25+.
 - **Fishing hook timer** — Displays hook timer and fish arrival indicator. Requires Skyblock Fishing Timer enabled.
 - **Efficiency tracker** — Shows various stats such as sea creatures per hour or catches per hour, and total catches per session.
 - **Fishing Festival tracker** — Shows Great White, Tiger, Blue and Nurse shark counts caught during the Fishing Festival.
-- **Jerry's Workshop tracker** — Yeti/Reindrake catch statistics in Jerry Workshop.
-- **Bayou tracker** — Titanoboa catch and Titanoboa Shed / Snake Eyes drop statistics for Backwater Bayou.
-- **Water hotspots tracker** — Wiki Tiki catch and Tiki Mask drop statistics for Water Hotspots.
-- **Crimson Isle tracker** — Fiery Scuttler, Ragnarok, Plhlegblast, Thunder, Lord Jawbus catch and Radioactive Vial drop statistics.
-- **Moonglade Marsh water tracker** — The Loch Emperor/Nessie catch statistics in Moonglade Marsh.
-- **Torrhus Canyon tracker** — Silkbreeze/Giant Isopod catch statistics in Torrhus Canyon.
-- **Lotus Atoll tracker** — The Frog Prince/Puddle Jumper catch statistics, and Prince's Crown Jewel drop statistics (in Lotus Atoll).
-- **Hub tracker** — Hub Guardian/Water Hydra catch statistics in Hub.
+- **Sea creature catches tracker** — Catch statistics for rare sea creatures relevant to your current world. You can select which sea creatures are tracked and shown.
+- **Rare drops tracker** — Rare drop statistics relevant to your current world. You can select which drops are tracked and shown.
 - **Treasure fishing tracker** — Good/Great/Outstanding treasure catches and Treasure Dye drop statistics.
 - **Magma Core fishing tracker** — Lava Pigman/Lava Blaze catch stats and Magma Core drop profits (total and per hour), while in Crystal Hollows.
 - **Archfiend Dice profit tracker** — Archfiend Dice / High Class Archfiend Dice profit overlay with Session/Total modes.

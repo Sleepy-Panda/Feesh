@@ -4,10 +4,8 @@ import com.github.sleepypanda.feesh.utils.RegisterUtils
 import com.github.sleepypanda.feesh.utils.ChatUtils
 import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.*
-import com.github.sleepypanda.feesh.features.overlays.BayouTracker
-import com.github.sleepypanda.feesh.features.overlays.WaterHotspotsTracker
-import com.github.sleepypanda.feesh.features.overlays.CrimsonIsleTracker
-import com.github.sleepypanda.feesh.features.overlays.LotusAtollTracker
+import com.github.sleepypanda.feesh.constants.RareDropTypes
+import com.github.sleepypanda.feesh.features.overlays.RareDropsTracker
 import com.github.sleepypanda.feesh.features.overlays.TreasureFishingTracker
 import com.github.sleepypanda.feesh.features.overlays.TreasureFishingTracker.TreasureCatchesData
 import java.util.Date
@@ -62,11 +60,11 @@ object SetTrackerDropsCommand {
         val lastOn = if (lastOnStr.isNullOrEmpty()) null else parseLastOnDate(lastOnStr) ?: return
 
         when (dropId) {
-            "TITANOBOA_SHED" -> BayouTracker.setTitanoboaSheds(count, catchesSinceLast, lastOn)
-            "SNAKE_EYES" -> BayouTracker.setSnakeEyes(count, catchesSinceLast, lastOn)
-            "TIKI_MASK" -> WaterHotspotsTracker.setTikiMasks(count, catchesSinceLast, lastOn)
-            "RADIOACTIVE_VIAL" -> CrimsonIsleTracker.setRadioactiveVials(count, catchesSinceLast, lastOn)
-            "PRINCE_CROWN_JEWEL" -> LotusAtollTracker.setPrincesCrownJewels(count, catchesSinceLast, lastOn)
+            "TITANOBOA_SHED" -> RareDropsTracker.setDrop(RareDropTypes.TITANOBOA_SHED.displayName, count, catchesSinceLast, lastOn)
+            "SNAKE_EYES" -> RareDropsTracker.setDrop(RareDropTypes.SNAKE_EYES.displayName, count, catchesSinceLast, lastOn)
+            "TIKI_MASK" -> RareDropsTracker.setDrop(RareDropTypes.TIKI_MASK.displayName, count, catchesSinceLast, lastOn)
+            "RADIOACTIVE_VIAL" -> RareDropsTracker.setDrop(RareDropTypes.RADIOACTIVE_VIAL.displayName, count, catchesSinceLast, lastOn)
+            "PRINCE_CROWN_JEWEL" -> RareDropsTracker.setDrop(RareDropTypes.PRINCES_CROWN_JEWEL.displayName, count, catchesSinceLast, lastOn)
         }
     }
 

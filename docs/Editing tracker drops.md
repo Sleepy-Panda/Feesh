@@ -8,7 +8,7 @@
 
 ## Intro
 
-Several area-specific trackers show **rare drops statistics** alongside sea creature catch stats - when was the last drop and how many you got overall. Examples of those trackers are Bayou, Water Hotspots, Crimson Isle, Lotus Atoll trackers.
+The **Rare drops tracker** shows **rare drops statistics** alongside sea creature catch stats - when was the last drop and how many you got overall. Only drops relevant to your current world/area are shown (e.g. Titanoboa Shed in Backwater Bayou, Radioactive Vial in Crimson Isle).
 
 You can use `/feeshSetTrackerDrops` chat command to initialize drop count, sea creatures since last drop, and the last drop date.
 
@@ -18,7 +18,7 @@ Each drop line in the tracker typically shows:
 - Last drop time (e.g. `Last on: 7h 15m ago`)
 - Sea creatures caught since last drop (e.g. `Last on: 30 Titanoboas ago`)
 
-Make sure the relevant tracker is **enabled** and **visible** to verify the result.
+Make sure the Rare drops tracker is **enabled** and **visible** to verify the result.
 
 ## Command
 
@@ -35,10 +35,10 @@ Make sure the relevant tracker is **enabled** and **visible** to verify the resu
 
 `DROP_ID` should be one of the following:
 
-| Tracker | Drop | `DROP_ID` |
-|---------|------|-----------|
-| Bayou | Titanoboa Shed | `TITANOBOA_SHED` |
-| Bayou | Snake Eyes | `SNAKE_EYES` |
+| Area | Drop | `DROP_ID` |
+|------|------|-----------|
+| Backwater Bayou | Titanoboa Shed | `TITANOBOA_SHED` |
+| Backwater Bayou | Snake Eyes | `SNAKE_EYES` |
 | Water Hotspots | Tiki Mask | `TIKI_MASK` |
 | Crimson Isle | Radioactive Vial | `RADIOACTIVE_VIAL` |
 | Lotus Atoll | Prince's Crown Jewel | `PRINCE_CROWN_JEWEL` |

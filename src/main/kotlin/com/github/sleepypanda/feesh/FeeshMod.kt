@@ -155,7 +155,6 @@ class FeeshMod : ClientModInitializer {
         MobyDuckPersonalBest.init()
 
         // Overlays
-        JerryWorkshopTracker.init()
         NearbyEntitiesCounter.init()
         SeaCreaturesTracker.init()
         SeaCreatureHpTracker.init()
@@ -165,19 +164,15 @@ class FeeshMod : ClientModInitializer {
         BarnFishingTimer.init()
         DeployablesTimer.init()
         ConsumablesTimer.init()
-        BayouTracker.init()
-        WaterHotspotsTracker.init()
-        CrimsonIsleTracker.init()
-        MoongladeMarshWaterTracker.init()
-        TorrhusCanyonTracker.init()
-        LotusAtollTracker.init()
-        HubTracker.init()
+        SeaCreatureCatchesTracker.init()
+        RareDropsTracker.init()
         ArchfiendDiceProfitTracker.init()
         FishingFestivalTracker.init()
         FishingProfitTracker.init()
         MagmaCoreFishingTracker.init()
         EfficiencyTracker.init()
         WeatherTimer.init()
+        
         MuteReindrakeGifts.init()
 
         MoveGuis.init() // After all overlays are initialized and registered FeeshGui objects
