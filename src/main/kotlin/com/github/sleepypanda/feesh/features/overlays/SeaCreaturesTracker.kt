@@ -236,15 +236,15 @@ object SeaCreaturesTracker : IResettableViewModeTracker {
             TrackerViewMode.TOTAL -> data.total
         }
     }
-    
+
+    internal fun getKnownSeaCreatureInfo(nameOrKey: String): SeaCreatures.SeaCreatureInfo? {
+        val normalized = nameOrKey.trim()
+        return SeaCreatures.allSeaCreatures.find { it.name.equals(normalized, ignoreCase = true) }
+    }
+
     // Used to get the SeaCreatureInfo for a given key (if sea creature name exists in game),
     // or mock details for unknown/legacy entries where sea creature is deleted from the game
-    private fun getSeaCreatureInfo(key: String): SeaCreatures.SeaCreatureInfo {
- 
-        fun getKnownSeaCreatureInfo(nameOrKey: String): SeaCreatures.SeaCreatureInfo? {
-            val normalized = nameOrKey.trim()
-            return SeaCreatures.allSeaCreatures.find { it.name.equals(normalized, ignoreCase = true) }
-        }
+    fun getSeaCreatureInfo(key: String): SeaCreatures.SeaCreatureInfo {
     
         fun getUnknownSeaCreatureInfo(key: String): SeaCreatures.SeaCreatureInfo {
             val name = key.lowercase().split(" ").joinToString(" ") { word ->

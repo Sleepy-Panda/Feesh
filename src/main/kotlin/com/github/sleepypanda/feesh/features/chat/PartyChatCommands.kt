@@ -80,15 +80,25 @@ object PartyChatCommands {
                     ?: FishingProfitTrackerPartyCommands.getCatchesPerHourChatMessage()
                 commandWithArgs == "sc/h" -> EfficiencyTrackerPartyCommands.getSeaCreaturesPerHourChatMessage()
                 commandWithArgs == "dhc" -> SeaCreaturesTrackerPartyCommands.getDoubleHookChanceChatMessage()
-                commandWithArgs == "profit" -> FishingProfitTrackerPartyCommands.getProfitChatMessage(TrackerViewMode.SESSION)
-                commandWithArgs == "profittotal" -> FishingProfitTrackerPartyCommands.getProfitChatMessage(TrackerViewMode.TOTAL)
-                commandWithArgs == "profit top1" -> FishingProfitTrackerPartyCommands.getTopProfitItemChatMessage(TrackerViewMode.SESSION)
-                commandWithArgs == "profittotal top1" -> FishingProfitTrackerPartyCommands.getTopProfitItemChatMessage(TrackerViewMode.TOTAL)
-                commandWithArgs.startsWith("profittotal ") -> FishingProfitTrackerPartyCommands.getProfitItemChatMessage(
+                commandWithArgs == "sc" -> SeaCreaturesTrackerPartyCommands.getSeaCreatureChatMessage(TrackerViewMode.SESSION, "")
+                commandWithArgs == "sctotal" || commandWithArgs == "totalsc" -> SeaCreaturesTrackerPartyCommands.getSeaCreatureChatMessage(TrackerViewMode.TOTAL, "")
+                commandWithArgs.startsWith("sc ") -> SeaCreaturesTrackerPartyCommands.getSeaCreatureChatMessage(
+                    TrackerViewMode.SESSION,
+                    args.substringAfter(' ').trim()
+                )
+                commandWithArgs.startsWith("sctotal ") || commandWithArgs.startsWith("totalsc ") -> SeaCreaturesTrackerPartyCommands.getSeaCreatureChatMessage(
                     TrackerViewMode.TOTAL,
                     args.substringAfter(' ').trim()
                 )
-                commandWithArgs.startsWith("profit ") -> FishingProfitTrackerPartyCommands.getProfitItemChatMessage(
+                commandWithArgs == "profit" || commandWithArgs == "profits" -> FishingProfitTrackerPartyCommands.getProfitChatMessage(TrackerViewMode.SESSION)
+                commandWithArgs == "profittotal" || commandWithArgs == "totalprofit" || commandWithArgs == "totalprofits" -> FishingProfitTrackerPartyCommands.getProfitChatMessage(TrackerViewMode.TOTAL)
+                commandWithArgs == "profit top1" || commandWithArgs == "profits top1" -> FishingProfitTrackerPartyCommands.getTopProfitItemChatMessage(TrackerViewMode.SESSION)
+                commandWithArgs == "profittotal top1" || commandWithArgs == "totalprofit top1" || commandWithArgs == "totalprofits top1" -> FishingProfitTrackerPartyCommands.getTopProfitItemChatMessage(TrackerViewMode.TOTAL)
+                commandWithArgs.startsWith("profittotal ") || commandWithArgs.startsWith("totalprofit ") || commandWithArgs.startsWith("totalprofits ") -> FishingProfitTrackerPartyCommands.getProfitItemChatMessage(
+                    TrackerViewMode.TOTAL,
+                    args.substringAfter(' ').trim()
+                )
+                commandWithArgs.startsWith("profit ") || commandWithArgs.startsWith("profits ") -> FishingProfitTrackerPartyCommands.getProfitItemChatMessage(
                     TrackerViewMode.SESSION,
                     args.substringAfter(' ').trim()
                 )

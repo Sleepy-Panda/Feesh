@@ -28,7 +28,7 @@ object FishingProfitTrackerPartyCommands {
 
     fun getProfitItemChatMessage(viewMode: TrackerViewMode, query: String): String? {
         if (!Overlays.fishingProfitTrackerOverlay || !WorldUtils.isInSkyblock()) return null
-        if (query.isEmpty()) return null
+        if (query.isBlank()) return null
 
         val match = FishingProfitTracker.getSourceObject(viewMode).profitTrackerItems.values
             .filter { it.itemName.contains(query, ignoreCase = true) }
