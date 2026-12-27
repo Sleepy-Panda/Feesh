@@ -547,34 +547,8 @@ object SeaCreaturesTracker : IResettableViewModeTracker {
 
             val sorting = Overlays.seaCreaturesTrackerSorting
 
-            val entries = sourceObj.catches.mapNotNull { (key, value) ->
-                val seaCreatureInfo = getSeaCreatureInfo(key)
-                if (displayMode == SeaCreaturesTrackerDisplayMode.ONLY_RARE && !seaCreatureInfo.isRare) return@mapNotNull null
-
-                val caughtAmount = value.amount
-                val totalAmount = caughtAmount + value.cocoonedAmount
-                val percent = getPercentage(sourceObj, totalAmount)
-                val doubleHookPercent = getDoubleHookPercent(caughtAmount, value.doubleHookAmount)
-                val cocoonedPercent = getCocoonedPercent(totalAmount, value.cocoonedAmount)
-
-                SeaCreatureTrackerEntry(
-                    seaCreature = key,
-                    seaCreatureInfo = seaCreatureInfo,
-                    totalAmount = totalAmount,
-                    totalAmountFormatted = CommonUtils.formatNumberWithSpaces(totalAmount),
-                    caughtAmount = caughtAmount,
-                    caughtAmountFormatted = CommonUtils.formatNumberWithSpaces(caughtAmount),
-                    cocoonedAmount = value.cocoonedAmount,
-                    cocoonedAmountFormatted = CommonUtils.formatNumberWithSpaces(value.cocoonedAmount),
-                    percent = percent,
-                    percentFormatted = formatPercent(percent),
-                    cocoonedPercent = cocoonedPercent,
-                    cocoonedPercentFormatted = formatPercent(cocoonedPercent),
-                    doubleHookAmount = value.doubleHookAmount,
-                    doubleHookAmountFormatted = CommonUtils.formatNumberWithSpaces(value.doubleHookAmount),
-                    doubleHookPercent = doubleHookPercent,
-                    doubleHookPercentFormatted = formatPercent(doubleHookPercent),
-                )
+            val entries = getSeaCreatureEntriesInfo(sourceObj).filter {
+                displayMode != SeaCreaturesTrackerDisplayMode.ONLY_RARE || it.seaCreatureInfo.isRare
             }
 
             if (entries.isEmpty()) {
@@ -649,16 +623,16 @@ object SeaCreaturesTracker : IResettableViewModeTracker {
 
     private fun formatPercent(percent: Double): String = "${decimalFormat.format(percent)}%"
 
-    private fun getSortedSeaCreatureEntries(entries: List<SeaCreatureTrackerEntry>, sorting: SeaCreaturesTrackerSorting): List<SeaCreatureTrackerEntry> {
+    private fun getSortedSeaCreatureEntries(entries: List<SeaCreaturesTrackerEntryInfo>, sorting: SeaCreaturesTrackerSorting): List<SeaCreaturesTrackerEntryInfo> {
         val sorted = when (sorting) {
             SeaCreaturesTrackerSorting.CATCHES_COUNT_DESC -> entries.sortedByDescending { it.totalAmount }
             SeaCreaturesTrackerSorting.CATCHES_COUNT_ASC -> entries.sortedBy { it.totalAmount }
             SeaCreaturesTrackerSorting.RARITY_ASC -> entries.sortedWith(
-                compareBy<SeaCreatureTrackerEntry> { CommonUtils.getRarityNumericCode(it.seaCreatureInfo.rarityColorCode) }
+                compareBy<SeaCreaturesTrackerEntryInfo> { CommonUtils.getRarityNumericCode(it.seaCreatureInfo.rarityColorCode) }
                 .thenByDescending { it.totalAmount }
             )
             SeaCreaturesTrackerSorting.RARITY_DESC -> entries.sortedWith(
-                compareByDescending<SeaCreatureTrackerEntry> { CommonUtils.getRarityNumericCode(it.seaCreatureInfo.rarityColorCode) }
+                compareByDescending<SeaCreaturesTrackerEntryInfo> { CommonUtils.getRarityNumericCode(it.seaCreatureInfo.rarityColorCode) }
                 .thenByDescending { it.totalAmount }
             )
         }
@@ -683,7 +657,7 @@ object SeaCreaturesTracker : IResettableViewModeTracker {
         )
     }
 
-    private fun getSeaCreatureLineColumns(entry: SeaCreatureTrackerEntry): TrackerLineColumns {
+    private fun getSeaCreatureLineColumns(entry: SeaCreaturesTrackerEntryInfo): TrackerLineColumns {
         val showPercentage = Overlays.showSeaCreaturesPercentage
         val showDoubleHook = Overlays.showSeaCreaturesDoubleHookStatistics
         val showCocooned = Overlays.showCocoonedStatistics
@@ -704,7 +678,7 @@ object SeaCreaturesTracker : IResettableViewModeTracker {
         return TrackerLineColumns(main, dh, bs)
     }
 
-    private fun getTotalLineText(displayMode: SeaCreaturesTrackerDisplayMode, totalInfo: TotalTrackerEntry): String {
+    private fun getTotalLineText(displayMode: SeaCreaturesTrackerDisplayMode, totalInfo: SeaCreaturesTrackerTotalInfo): String {
         val showCocooned = Overlays.countCocoonedSeaCreatures
         return when (displayMode) {
             SeaCreaturesTrackerDisplayMode.ALL -> {
@@ -724,7 +698,7 @@ object SeaCreaturesTracker : IResettableViewModeTracker {
         }
     }
 
-    private fun getSeaCreatureLineTooltip(entry: SeaCreatureTrackerEntry): List<Component> {
+    private fun getSeaCreatureLineTooltip(entry: SeaCreaturesTrackerEntryInfo): List<Component> {
         val doubleHookText = if (entry.seaCreatureInfo.canBeDoubleHooked) {
             "${GRAY}Double hook: ${WHITE}${entry.doubleHookAmountFormatted} ${GRAY}(${WHITE}${entry.doubleHookPercentFormatted} ${GRAY}of catches)"
         } else null
@@ -760,7 +734,37 @@ object SeaCreaturesTracker : IResettableViewModeTracker {
         return percent
     }
 
-    internal fun getTotalLineInfo(sourceObj: SeaCreaturesData): TotalTrackerEntry {
+    internal fun getSeaCreatureEntriesInfo(sourceObj: SeaCreaturesData): List<SeaCreaturesTrackerEntryInfo> {
+        return sourceObj.catches.map { (key, value) ->
+            val seaCreatureInfo = getSeaCreatureInfo(key)
+            val caughtAmount = value.amount
+            val totalAmount = caughtAmount + value.cocoonedAmount
+            val percent = getPercentage(sourceObj, totalAmount)
+            val doubleHookPercent = getDoubleHookPercent(caughtAmount, value.doubleHookAmount)
+            val cocoonedPercent = getCocoonedPercent(totalAmount, value.cocoonedAmount)
+
+            SeaCreaturesTrackerEntryInfo(
+                seaCreature = key,
+                seaCreatureInfo = seaCreatureInfo,
+                totalAmount = totalAmount,
+                totalAmountFormatted = CommonUtils.formatNumberWithSpaces(totalAmount),
+                caughtAmount = caughtAmount,
+                caughtAmountFormatted = CommonUtils.formatNumberWithSpaces(caughtAmount),
+                cocoonedAmount = value.cocoonedAmount,
+                cocoonedAmountFormatted = CommonUtils.formatNumberWithSpaces(value.cocoonedAmount),
+                percent = percent,
+                percentFormatted = formatPercent(percent),
+                cocoonedPercent = cocoonedPercent,
+                cocoonedPercentFormatted = formatPercent(cocoonedPercent),
+                doubleHookAmount = value.doubleHookAmount,
+                doubleHookAmountFormatted = CommonUtils.formatNumberWithSpaces(value.doubleHookAmount),
+                doubleHookPercent = doubleHookPercent,
+                doubleHookPercentFormatted = formatPercent(doubleHookPercent),
+            )
+        }
+    }
+
+    internal fun getTotalLineInfo(sourceObj: SeaCreaturesData): SeaCreaturesTrackerTotalInfo {
 
         fun getDoubleHookCatches(catches: MutableMap<String, SeaCreatureCatchData>): Int {
             var doubleHookSum = 0
@@ -791,7 +795,7 @@ object SeaCreaturesTracker : IResettableViewModeTracker {
         val rareDoubleHookPercent = getDoubleHookPercent(rareTotalAmount, rareDoubleHookAmount)
         val rareCocoonedPercent = getCocoonedPercent(rareTotalAmount, rareCocoonedAmount)
 
-        return TotalTrackerEntry(
+        return SeaCreaturesTrackerTotalInfo(
             allTotalAmount = totalAmount,
             allTotalAmountFormatted = CommonUtils.formatNumberWithSpaces(totalAmount),
             allCaughtAmount = totalCaughtAmount,
@@ -819,7 +823,7 @@ object SeaCreaturesTracker : IResettableViewModeTracker {
         )
     }
     
-    private fun getTotalLineTooltip(totalInfo: TotalTrackerEntry): List<Component> {
+    private fun getTotalLineTooltip(totalInfo: SeaCreaturesTrackerTotalInfo): List<Component> {
         val lines = listOfNotNull(
             "${AQUA}Total",
             "${GRAY}All SC: ${WHITE}${totalInfo.allTotalAmountFormatted}",
@@ -835,7 +839,7 @@ object SeaCreaturesTracker : IResettableViewModeTracker {
         return lines.map { Component.literal(it) }
     }
 
-    private data class SeaCreatureTrackerEntry(
+    internal data class SeaCreaturesTrackerEntryInfo(
         val seaCreature: String,
         val seaCreatureInfo: SeaCreatures.SeaCreatureInfo,
         val totalAmount: Int,
@@ -854,7 +858,7 @@ object SeaCreaturesTracker : IResettableViewModeTracker {
         val doubleHookPercentFormatted: String
     )
 
-    internal data class TotalTrackerEntry(
+    internal data class SeaCreaturesTrackerTotalInfo(
         // All sea creatures without rare filtering
         val allTotalAmount: Int,
         val allTotalAmountFormatted: String,

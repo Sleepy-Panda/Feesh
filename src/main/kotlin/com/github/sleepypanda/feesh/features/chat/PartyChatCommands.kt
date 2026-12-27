@@ -26,6 +26,11 @@ object PartyChatCommands {
     private const val OWN_COMMAND_RESPONSE_DELAY_MS = 1_000L
 
     private val COMMAND_PATTERN = Regex("^!(?:feesh|f)\\s+(?<args>.+)$", RegexOption.IGNORE_CASE)
+    private val CATCHES_PER_HOUR_COMMAND_NAMES = listOf("c/h", "catch/h", "catches/h")
+    private val SESSION_PROFIT_COMMAND_NAMES = listOf("profit", "profits")
+    private val TOTAL_PROFIT_COMMAND_NAMES = listOf("profittotal", "profitstotal", "totalprofit", "totalprofits")
+    private val SESSION_SC_COMMAND_NAMES = listOf("sc")
+    private val TOTAL_SC_COMMAND_NAMES = listOf("sctotal", "totalsc")
 
     private var cooldownUntil = 0L
     private var scheduledMessage: String? = null
@@ -73,35 +78,18 @@ object PartyChatCommands {
             }
 
             val args = COMMAND_PATTERN.matchEntire(payload)?.groups?.get("args")?.value?.trim() ?: return
-            val commandWithArgs = args.lowercase()
+            val commandName = args.substringBefore(' ').lowercase()
+            val commandArgs = args.substringAfter(' ', "").trim()
     
             val message = when {
-                commandWithArgs == "c/h" || commandWithArgs == "catches/h" -> EfficiencyTrackerPartyCommands.getCatchesPerHourChatMessage()
+                commandName in CATCHES_PER_HOUR_COMMAND_NAMES -> EfficiencyTrackerPartyCommands.getCatchesPerHourChatMessage()
                     ?: FishingProfitTrackerPartyCommands.getCatchesPerHourChatMessage()
-                commandWithArgs == "sc/h" -> EfficiencyTrackerPartyCommands.getSeaCreaturesPerHourChatMessage()
-                commandWithArgs == "dhc" -> SeaCreaturesTrackerPartyCommands.getDoubleHookChanceChatMessage()
-                commandWithArgs == "sc" -> SeaCreaturesTrackerPartyCommands.getSeaCreatureChatMessage(TrackerViewMode.SESSION, "")
-                commandWithArgs == "sctotal" || commandWithArgs == "totalsc" -> SeaCreaturesTrackerPartyCommands.getSeaCreatureChatMessage(TrackerViewMode.TOTAL, "")
-                commandWithArgs.startsWith("sc ") -> SeaCreaturesTrackerPartyCommands.getSeaCreatureChatMessage(
-                    TrackerViewMode.SESSION,
-                    args.substringAfter(' ').trim()
-                )
-                commandWithArgs.startsWith("sctotal ") || commandWithArgs.startsWith("totalsc ") -> SeaCreaturesTrackerPartyCommands.getSeaCreatureChatMessage(
-                    TrackerViewMode.TOTAL,
-                    args.substringAfter(' ').trim()
-                )
-                commandWithArgs == "profit" || commandWithArgs == "profits" -> FishingProfitTrackerPartyCommands.getProfitChatMessage(TrackerViewMode.SESSION)
-                commandWithArgs == "profittotal" || commandWithArgs == "totalprofit" || commandWithArgs == "totalprofits" -> FishingProfitTrackerPartyCommands.getProfitChatMessage(TrackerViewMode.TOTAL)
-                commandWithArgs == "profit top1" || commandWithArgs == "profits top1" -> FishingProfitTrackerPartyCommands.getTopProfitItemChatMessage(TrackerViewMode.SESSION)
-                commandWithArgs == "profittotal top1" || commandWithArgs == "totalprofit top1" || commandWithArgs == "totalprofits top1" -> FishingProfitTrackerPartyCommands.getTopProfitItemChatMessage(TrackerViewMode.TOTAL)
-                commandWithArgs.startsWith("profittotal ") || commandWithArgs.startsWith("totalprofit ") || commandWithArgs.startsWith("totalprofits ") -> FishingProfitTrackerPartyCommands.getProfitItemChatMessage(
-                    TrackerViewMode.TOTAL,
-                    args.substringAfter(' ').trim()
-                )
-                commandWithArgs.startsWith("profit ") || commandWithArgs.startsWith("profits ") -> FishingProfitTrackerPartyCommands.getProfitItemChatMessage(
-                    TrackerViewMode.SESSION,
-                    args.substringAfter(' ').trim()
-                )
+                commandName == "sc/h" -> EfficiencyTrackerPartyCommands.getSeaCreaturesPerHourChatMessage()
+                commandName == "dhc" -> SeaCreaturesTrackerPartyCommands.getDoubleHookChanceChatMessage()
+                commandName in SESSION_SC_COMMAND_NAMES -> SeaCreaturesTrackerPartyCommands.getSeaCreatureChatMessage(TrackerViewMode.SESSION, commandArgs)
+                commandName in TOTAL_SC_COMMAND_NAMES -> SeaCreaturesTrackerPartyCommands.getSeaCreatureChatMessage(TrackerViewMode.TOTAL, commandArgs)
+                commandName in SESSION_PROFIT_COMMAND_NAMES -> getProfitCommandChatMessage(TrackerViewMode.SESSION, commandArgs)
+                commandName in TOTAL_PROFIT_COMMAND_NAMES -> getProfitCommandChatMessage(TrackerViewMode.TOTAL, commandArgs)
                 else -> null
             } ?: return
     
@@ -113,6 +101,14 @@ object PartyChatCommands {
             }
     
             ChatUtils.sendPartyChat(message)    
+        }
+    }
+
+    private fun getProfitCommandChatMessage(viewMode: TrackerViewMode, commandArgs: String): String? {
+        return when {
+            commandArgs.isBlank() -> FishingProfitTrackerPartyCommands.getProfitChatMessage(viewMode)
+            commandArgs.equals("top1", ignoreCase = true) -> FishingProfitTrackerPartyCommands.getTopProfitItemChatMessage(viewMode)
+            else -> FishingProfitTrackerPartyCommands.getProfitItemChatMessage(viewMode, commandArgs)
         }
     }
 
