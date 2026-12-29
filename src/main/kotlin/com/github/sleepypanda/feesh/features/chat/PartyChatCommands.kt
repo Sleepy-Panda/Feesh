@@ -45,6 +45,8 @@ object PartyChatCommands {
         "${AQUA}!feesh profittotal <item name> ${GRAY}- first match by full/partial item name for Fishing profit tracker [Total]",
         "${AQUA}!feesh c/h ${GRAY}or ${AQUA}!feesh catches/h ${GRAY}- catches/h from Efficiency tracker or Fishing profit tracker [Session]",
         "${AQUA}!feesh sc/h ${GRAY}- sea creatures/h from Efficiency tracker",
+        "${AQUA}!feesh sc <name> ${GRAY}- first match by full/partial sc name from Sea creatures tracker [Session]",
+        "${AQUA}!feesh sctotal <name> ${GRAY}- first match by full/partial sc name from Sea creatures tracker [Total]",
         "${AQUA}!feesh dhc ${GRAY}- double hook stat (DH) from Sea creatures tracker [Session]",
     )
 
