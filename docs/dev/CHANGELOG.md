@@ -2,6 +2,11 @@
 
 Released on: ???
 
+## Features
+
+- Added party chat command `!feesh sc <name>` / `!feesh sctotal <name>` to query how many of the specific sea creature was caught.
+- Added more aliases to different party chat commands (e.g. `profits` / `profit`, `totalprofit` / `profittotal`, etc.
+
 ## Bugfixes
 
 - Changed the way how random message ID is created, to avoid generating random letters sequence that contains "prohibited" word. 
