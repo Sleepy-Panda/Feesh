@@ -13,6 +13,8 @@ Newly released - https://hypixel.net/threads/hypixel-skyblock-0-24-5-assorted-qo
 
 ## Latest issues & feedback
 
+- Some buttons not clicking issue
+- 26.4.x
 - also a lootshare secured message would be very nice and helpful for some fishing activities just like SBO has for diana mobs
 - what would you think about a party stat feauture that tracks the rare sea creatures? Like how many did person XY got while in this party and for how long they were in the party. Like hey playerxy got 10 hub guardians in 20 minutes of party
 - Some issues with combat growth boost
