@@ -1,6 +1,6 @@
 # Feesh Mod
 
-`Feesh` is a Fabric 26.2 / 26.3 mod for Hypixel Skyblock. It introduces many fishing-related QOL features. Do `/feesh`, set up the mod, and enjoy fishing! <3
+`Feesh` is a Fabric 26.2 / 26.3 / 26.4.x mod for Hypixel Skyblock. It introduces many fishing-related QOL features. Do `/feesh`, set up the mod, and enjoy fishing! <3
 
 This mod is an evolution of [FeeshNotifier ChatTriggers module](https://chattriggers.com/modules/v/FeeshNotifier) made for earlier MC versions.
 
@@ -43,6 +43,13 @@ Required Java version is 25+.
 Required Minecraft version is **26.3** (Fabric loader 0.19.5+).
 
 This mod requires [Fabric API](https://modrinth.com/mod/fabric-api) and [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin) mods for 26.3.
+Required Java version is 25+.
+
+### 26.4 / 26.4.1
+
+Required Minecraft version is **26.4** or **26.4.1** (Fabric loader 0.20.1+). The same mod JAR supports both versions.
+
+This mod requires [Fabric API](https://modrinth.com/mod/fabric-api) and [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin) mods for 26.4.1.
 Required Java version is 25+.
 
 ## Features

@@ -5,7 +5,7 @@ pluginManagement {
         kotlin("jvm") version("2.3.0")
         // https://github.com/ReplayMod/preprocessor
         id("com.replaymod.preprocess-root") version(preprocessorVersion) // Applies preprocessing for multiple versions of Minecraft and/or multiple mod loaders.
-        id("net.fabricmc.fabric-loom") version("1.17.11")
+        id("net.fabricmc.fabric-loom") version("1.20.2")
     }
 
     repositories {
@@ -32,6 +32,7 @@ rootProject.buildFileName = "root.gradle.kts"
 listOf(
     "26.2-fabric",
     "26.3-fabric",
+    "26.4.1-fabric",
 ).forEach { version ->
     include(":$version")
     project(":$version").apply {

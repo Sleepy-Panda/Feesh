@@ -68,7 +68,8 @@ object SlotTextRendererManager {
             drawSlotText(
                 context,
                 textRenderer,
-                slot,
+                event.x,
+                event.y,
                 lines,
                 renderer.drawShadow(),
                 renderer.getPosition(),
@@ -84,7 +85,8 @@ object SlotTextRendererManager {
     private fun drawSlotText(
         context: GuiGraphics,
         textRenderer: Font,
-        slot: Slot,
+        slotX: Int,
+        slotY: Int,
         lines: List<SlotTextLine>,
         shadow: Boolean,
         position: SlotTextPosition,
@@ -98,11 +100,11 @@ object SlotTextRendererManager {
         context.pose().scale(scale, scale)
 
         lines.forEachIndexed { index, line ->
-            val x = slot.x + 1
+            val x = slotX + 1
             val y = when (position) {
-                SlotTextPosition.TOP_LEFT -> slot.y + 1 + index * scaledTextHeight
+                SlotTextPosition.TOP_LEFT -> slotY + 1 + index * scaledTextHeight
                 SlotTextPosition.BOTTOM_LEFT ->
-                    slot.y + 1 + DEFAULT_SLOT_SIZE - scaledTextHeight * (lines.size - index)
+                    slotY + 1 + DEFAULT_SLOT_SIZE - scaledTextHeight * (lines.size - index)
             }
 
             drawStringCompat(

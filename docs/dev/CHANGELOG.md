@@ -4,6 +4,7 @@ Released on: ???
 
 ## Features
 
+- Added 26.4.x support.
 - Added party chat command `!feesh sc <name>` / `!feesh sctotal <name>` to query how many of the specific sea creature was caught.
 - Added more aliases to different party chat commands (e.g. `profits` / `profit`, `totalprofit` / `profittotal`, etc.
 

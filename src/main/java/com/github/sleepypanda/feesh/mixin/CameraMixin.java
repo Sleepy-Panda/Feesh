@@ -14,7 +14,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(Camera.class)
 public abstract class CameraMixin {
+    //#if MC >= 26.4
+    //$$ @Inject(method = "calculateFogType", at = @At("RETURN"), cancellable = true)
+    //#else
     @Inject(method = "getFluidInCamera", at = @At("RETURN"), cancellable = true)
+    //#endif
     private void feesh$lavaCameraAsWater(CallbackInfoReturnable<FogType> cir) {
         if (cir.getReturnValue() != FogType.LAVA) return;
         if (!ReplaceAndTintLava.isLavaReplacementActive()) return;
