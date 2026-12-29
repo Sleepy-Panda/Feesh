@@ -7,7 +7,6 @@ import com.github.sleepypanda.feesh.utils.ChatUtils.getUnformattedString
 import com.github.sleepypanda.feesh.utils.WorldUtils
 import net.minecraft.client.gui.GuiGraphicsExtractor as GuiGraphics
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.inventory.Slot
 
 /**
  * Coordinates all [BaseBackgroundHighlighter] instances:
@@ -63,13 +62,11 @@ object BackgroundHighlighterManager {
                 highlighter.getItemStackBackgroundColor(stack, screen, slot)
             } ?: continue
 
-            drawBackground(context, slot, cachedColor)
+            drawBackground(context, event.x, event.y, cachedColor)
         }
     }
 
-    private fun drawBackground(context: GuiGraphics, slot: Slot, color: Int) {
-        val x = slot.x
-        val y = slot.y
+    private fun drawBackground(context: GuiGraphics, x: Int, y: Int, color: Int) {
         context.fill(x, y, x + DEFAULT_SLOT_SIZE, y + DEFAULT_SLOT_SIZE, color)
     }
 

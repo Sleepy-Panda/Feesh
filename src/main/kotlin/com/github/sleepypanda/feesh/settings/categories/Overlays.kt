@@ -543,7 +543,7 @@ Hidden if you have no fishing rod in your hotbar!""".trimIndent())
 
     var fishingHookTimerMode by enum(FishingHookTimerMode.UNTIL_REEL_IN) {
         this.name = Translated("Fishing hook timer mode")
-        this.description = Translated("'Until reel in' shows countdown while fish is swimming towards the fishing hook. 'Since casted' shows the timer while the fishing hook is casted.")
+        this.description = Translated("'Until reel in' shows countdown while fish is swimming towards the fishing hook. 'Since casted' shows the timer for how long the fishing hook is casted, useful for Slugfish.")
     }
 
     var fishingHookFishArrivedTemplate by string("§c§l!!!") {

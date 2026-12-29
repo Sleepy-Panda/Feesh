@@ -143,7 +143,7 @@ object WorldRendering : CategoryKt("World Rendering") {
 
     var hideTadgangNametags by boolean(false) {
         this.name = Translated("Hide Tadgang nametags")
-        this.description = Translated("Hides Tadgang tadpoles nametags in Moonglade Marsh. Tadgang frogs nametags are still visible!.")
+        this.description = Translated("Hides Tadgang tadpoles nametags in Moonglade Marsh. Tadgang frogs nametags are still visible.")
         this.searchTerms = listOf(ModVersionConstants.VERSION_1_12_0)
     }
 

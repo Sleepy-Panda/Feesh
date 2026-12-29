@@ -12,5 +12,7 @@ import net.minecraft.world.inventory.Slot
 data class AfterSlotRenderedEvent(
     val drawContext: GuiGraphics,
     val slot: Slot,
-    val screen: AbstractContainerScreen<*>
+    val screen: AbstractContainerScreen<*>,
+    val x: Int,
+    val y: Int
 )

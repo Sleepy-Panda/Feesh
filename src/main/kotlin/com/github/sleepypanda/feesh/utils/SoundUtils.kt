@@ -18,7 +18,11 @@ object SoundUtils {
         if (General.soundMode == SoundMode.OFF && !bypassSoundModeCheck) return
 
         val mc = FeeshMod.mc
+        //#if MC >= 26.4
+        //$$ mc.soundManager.play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(sound), pitch, volume))
+        //#else
         mc.soundManager.play(SimpleSoundInstance.forUI(sound, pitch, volume))
+        //#endif
     }
     
     fun playCustomSound(fileName: String?, bypassSoundModeCheck: Boolean = false) {

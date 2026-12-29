@@ -7,7 +7,7 @@ plugins {
     java
     kotlin("jvm")
     kotlin("plugin.serialization") version "2.3.0"
-    id("net.fabricmc.fabric-loom") version "1.17.11"
+    id("net.fabricmc.fabric-loom") version "1.20.2"
     id("com.replaymod.preprocess") // Must be applied after loom: it reads the loom extension to detect obfuscation
 }
 
@@ -76,6 +76,16 @@ dependencies {
                 "implementation",
             )
         }
+        "26.4.1-fabric" -> {
+            includeDependency(
+                "com.teamresourceful.resourcefulconfig:resourcefulconfig-fabric-26.4:${property("resourcefulconfig.version.26.4.1")}",
+                "implementation",
+            )
+            includeDependency(
+                "com.teamresourceful.resourcefulconfigkt:resourcefulconfigkt-26.1-rc-1:${property("resourcefulconfig-kt.version.26.4.1-rc-1")}",
+                "implementation",
+            )
+        }
         else -> error("Unsupported Minecraft project $mcProject")
     }
 }
@@ -97,12 +107,13 @@ tasks.named<ProcessResources>("processResources").configure {
     val modVersion = project.property("mod.version")
     val modDescription = project.property("mod.description")
     val mixinCompatibilityLevel = "JAVA_$javaVersion"
+    val minecraftVersionConstraint = if (mcVersion == "26.4.1") "26.4" else mcVersion
 
     inputs.property("mod_name", modName)
     inputs.property("mod_id", modId)
     inputs.property("mod_version", modVersion)
     inputs.property("mod_description", modDescription)
-    inputs.property("minor_mc_version", mcVersion)
+    inputs.property("minor_mc_version", minecraftVersionConstraint)
     inputs.property("java_version", mixinCompatibilityLevel)
     inputs.property("mod_java_version", javaVersion)
 
@@ -113,7 +124,7 @@ tasks.named<ProcessResources>("processResources").configure {
                 "mod_id" to modId,
                 "mod_version" to modVersion,
                 "mod_description" to modDescription,
-                "minor_mc_version" to mcVersion,
+                "minor_mc_version" to minecraftVersionConstraint,
                 "java_version" to mixinCompatibilityLevel,
                 "mod_java_version" to javaVersion,
             )
