@@ -4,10 +4,29 @@ import com.github.sleepypanda.feesh.FeeshMod
 import com.github.sleepypanda.feesh.events.EventBus
 import com.github.sleepypanda.feesh.events.models.ClientTickEvent
 import com.github.sleepypanda.feesh.events.models.GameClosedEvent
+import com.github.sleepypanda.feesh.events.models.GameModeChangedEvent
+import com.github.sleepypanda.feesh.features.overlays.ArchfiendDiceProfitTracker
+import com.github.sleepypanda.feesh.features.overlays.BayouTracker
+import com.github.sleepypanda.feesh.features.overlays.CrimsonIsleTracker
+import com.github.sleepypanda.feesh.features.overlays.FishingProfitTracker
+import com.github.sleepypanda.feesh.features.overlays.HubTracker
+import com.github.sleepypanda.feesh.features.overlays.JerryWorkshopTracker
+import com.github.sleepypanda.feesh.features.overlays.LotusAtollTracker
+import com.github.sleepypanda.feesh.features.overlays.MagmaCoreFishingTracker
+import com.github.sleepypanda.feesh.features.overlays.MoongladeMarshWaterTracker
+import com.github.sleepypanda.feesh.features.overlays.SeaCreaturesTracker
+import com.github.sleepypanda.feesh.features.overlays.TorrhusCanyonTracker
+import com.github.sleepypanda.feesh.features.overlays.TreasureFishingTracker
+import com.github.sleepypanda.feesh.features.overlays.WaterHotspotsTracker
+import com.github.sleepypanda.feesh.features.shared.RareDropCounter
+import com.github.sleepypanda.feesh.settings.categories.Overlays
+import com.github.sleepypanda.feesh.utils.ChatUtils
 import com.github.sleepypanda.feesh.utils.CommonUtils
 import com.github.sleepypanda.feesh.utils.FileUtils
 import com.github.sleepypanda.feesh.utils.gui.FeeshGui
 import com.github.sleepypanda.feesh.utils.enums.Alignment
+import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
+import com.github.sleepypanda.feesh.utils.enums.GameMode
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
@@ -29,23 +48,33 @@ object PersistentDataManager {
     private val configDir: File = FabricLoader.getInstance().configDir.toFile()
     private val feeshConfigDir: File = File(configDir, "feesh")
 
-    private const val DATA_FILE_NAME = "data.json"
     private const val OVERLAY_COORDS_FILE_NAME = "overlayCoordsData.json"
     private const val CONFIG_FILE_NAME = "config.jsonc"
     private const val BACKUP_DIR_NAME = "backup"
     private const val MAX_BACKUPS = 20
     private const val SAVE_INTERVAL_TICKS = 20 * 5
 
-    private val backupFileNames = listOf(
-        DATA_FILE_NAME,
+    private val backupFileNames = GameMode.entries.map { it.fileName } + listOf(
         CONFIG_FILE_NAME,
         OVERLAY_COORDS_FILE_NAME
     )
 
     val backupDir: File = File(feeshConfigDir, BACKUP_DIR_NAME) // MC/config/feesh/backup
 
-    var feeshData: FeeshData = FeeshData()
-    private val feeshDataFile: File = File(feeshConfigDir, DATA_FILE_NAME)
+    var activeGameMode: GameMode = GameMode.MAIN
+        private set
+
+    private data class FeeshDataState(
+        val data: FeeshData,
+        var lastSavedJson: String? = null,
+        var revision: Long = 0L,
+        var isDirty: Boolean = false,
+    )
+
+    private val feeshDataStore = mutableMapOf<GameMode, FeeshDataState>()
+
+    val feeshData: FeeshData
+        get() = getData(activeGameMode)
 
     private var overlayCoordsData: MutableMap<String, OverlayCoordsData> = mutableMapOf()
     private val overlayCoordsFile: File = File(feeshConfigDir, OVERLAY_COORDS_FILE_NAME)
@@ -53,10 +82,6 @@ object PersistentDataManager {
     private val saveLock = Any()
     private val saveStateLock = Any()
     private var tickCounter = 0
-
-    private var isFeeshDataDirty = false
-    private var feeshDataRevision = 0L
-    private var lastSavedFeeshDataJson: String? = null
 
     private var isOverlayCoordsDataDirty = false
     private var overlayCoordsDataRevision = 0L
@@ -73,12 +98,99 @@ object PersistentDataManager {
         }
     }
 
+    private val trackerGuiRefreshes: List<() -> Unit> = listOf(
+        { SeaCreaturesTracker.refreshGui() },
+        { FishingProfitTracker.refreshGui() },
+        { TreasureFishingTracker.refreshGui() },
+        { ArchfiendDiceProfitTracker.refreshGui() },
+        { MagmaCoreFishingTracker.refreshGui() },
+        { WaterHotspotsTracker.refreshGui() },
+        { JerryWorkshopTracker.refreshGui() },
+        { LotusAtollTracker.refreshGui() },
+        { MoongladeMarshWaterTracker.refreshGui() },
+        { BayouTracker.refreshGui() },
+        { TorrhusCanyonTracker.refreshGui() },
+        { CrimsonIsleTracker.refreshGui() },
+        { HubTracker.refreshGui() },
+    )
+
+    private val gameClosedResets: List<() -> Unit> = listOf(
+        { if (Overlays.resetSeaCreaturesTrackerSessionOnGameClosed) SeaCreaturesTracker.resetOnGameClosed() },
+        { if (Overlays.resetFishingProfitTrackerOnGameClosed) FishingProfitTracker.resetOnGameClosed() },
+        { if (Overlays.resetTreasureFishingTrackerSessionOnGameClosed) TreasureFishingTracker.resetOnGameClosed() },
+        { if (Overlays.resetArchfiendDiceProfitTrackerSessionOnGameClosed) ArchfiendDiceProfitTracker.resetOnGameClosed() },
+        { if (Overlays.resetMagmaCoreFishingTrackerSessionOnGameClosed) MagmaCoreFishingTracker.resetOnGameClosed() },
+        { if (Overlays.resetWaterHotspotsTrackerOnGameClosed) WaterHotspotsTracker.resetOnGameClosed() },
+        { if (Overlays.resetJerryWorkshopTrackerOnGameClosed) JerryWorkshopTracker.resetOnGameClosed() },
+        { if (Overlays.resetLotusAtollTrackerOnGameClosed) LotusAtollTracker.resetOnGameClosed() },
+        { if (Overlays.resetGalateaWaterTrackerOnGameClosed) MoongladeMarshWaterTracker.resetOnGameClosed() },
+        { if (Overlays.resetBayouTrackerOnGameClosed) BayouTracker.resetOnGameClosed() },
+        { if (Overlays.resetTorrhusCanyonTrackerOnGameClosed) TorrhusCanyonTracker.resetOnGameClosed() },
+        { if (Overlays.resetCrimsonIsleTrackerOnGameClosed) CrimsonIsleTracker.resetOnGameClosed() },
+        { if (Overlays.resetHubTrackerOnGameClosed) HubTracker.resetOnGameClosed() },
+        { RareDropCounter.resetOnGameClosed() },
+    )
+
     private data class JsonSnapshot(val json: String, val revision: Long)
-    
+    private data class FeeshDataSnapshot(
+        val gameMode: GameMode,
+        val state: FeeshDataState,
+        val json: String,
+        val revision: Long,
+    )
+
     fun init() {
-        loadFeeshDataFromFile()
+        getData(GameMode.MAIN)
         loadOverlayCoordsDataFromFile()
         EventBus.subscribe(ClientTickEvent::class, ::onClientTick)
+        EventBus.subscribe(GameModeChangedEvent::class, ::onGameModeChanged)
+    }
+
+    private fun getData(gameMode: GameMode): FeeshData = getState(gameMode).data
+
+    private fun getState(gameMode: GameMode): FeeshDataState {
+        return feeshDataStore.getOrPut(gameMode) {
+            val loaded = loadFeeshDataFromFile(gameMode)
+            if (loaded != null) {
+                FeeshMod.LOGGER.info("[Feesh] Successfully loaded Feesh data entries (${gameMode.fileName})")
+            }
+            FeeshDataState(
+                data = loaded ?: FeeshData(),
+                lastSavedJson = loaded?.let { serializeFeeshDataToJson(it) },
+            )
+        }
+    }
+
+    private fun gameModeFile(gameMode: GameMode): File = File(feeshConfigDir, gameMode.fileName)
+
+    private fun onGameModeChanged(event: GameModeChangedEvent) {
+        FeeshMod.mc.execute {
+            CommonUtils.runWithCatching("Failed to switch Feesh data game mode") {
+                val newGameMode = event.mode
+                if (newGameMode == activeGameMode) return@runWithCatching
+                if (!forceSaveFeeshDataToFileSync()) {
+                    FeeshMod.LOGGER.error("[Feesh] Kept ${activeGameMode.fileName} active because it could not be saved.")
+                    return@runWithCatching
+                }
+
+                activeGameMode = newGameMode
+                getData(newGameMode)
+
+                trackerGuiRefreshes.forEach { refresh ->
+                    CommonUtils.runWithCatching("Failed to refresh tracker GUI after game mode switch") { refresh() }
+                }
+                sendGameModeSwitchMessage(newGameMode)
+            }
+        }
+    }
+
+    private fun sendGameModeSwitchMessage(gameMode: GameMode) {
+        val message = when (gameMode) {
+            GameMode.MAIN -> "${YELLOW}Switched back to your ${WHITE}main${YELLOW} trackers data."
+            GameMode.ALPHA -> "${YELLOW}Alpha network: using ${WHITE}separate${YELLOW} trackers data, your main data stays untouched."
+            GameMode.BINGO -> "${YELLOW}Bingo game mode: using ${WHITE}separate${YELLOW} trackers data, your main data stays untouched."
+        }
+        ChatUtils.sendLocalChat(message, true)
     }
 
     fun registerGameClosedHandler() {
@@ -104,13 +216,33 @@ object PersistentDataManager {
         CommonUtils.runWithCatching("Failed to save and backup data on game close") {
             val startNanos = System.nanoTime()
 
+            resetSessionTrackersAndSaveAllGameModes()
             saveOverlayCoordsDataToFileSync()
-            forceSaveFeeshDataToFileSync()
             backupFiles()
 
             val elapsedMs = (System.nanoTime() - startNanos) / 1_000_000
             val elapsedSec = elapsedMs / 1000.0
             FeeshMod.LOGGER.info("[Feesh] Save and backup data finished in ${elapsedMs}ms (${elapsedSec}s).")
+        }
+    }
+
+    private fun resetSessionTrackersAndSaveAllGameModes() {
+        val previousGameMode = activeGameMode
+        try {
+            for (gameMode in GameMode.entries) {
+                if (!feeshDataStore.containsKey(gameMode) && !gameModeFile(gameMode).exists()) continue
+
+                activeGameMode = gameMode
+                getData(gameMode)
+                for (reset in gameClosedResets) {
+                    CommonUtils.runWithCatching("Failed to reset tracker on game closed (${gameMode.fileName})") { reset() }
+                }
+                if (!forceSaveFeeshDataToFileSync()) {
+                    FeeshMod.LOGGER.error("[Feesh] Failed to save ${gameMode.fileName} on game close.")
+                }
+            }
+        } finally {
+            activeGameMode = previousGameMode
         }
     }
 
@@ -131,6 +263,7 @@ object PersistentDataManager {
             FileOutputStream(zipFile).use { fileOut ->
                 ZipOutputStream(fileOut).use { zipOut ->
                     for (file in filesToBackup) {
+                        if (!file.exists()) continue
                         CommonUtils.runWithCatching("Failed to backup config file ${file.name}") {
                             ZipEntry(file.name).let { zipOut.putNextEntry(it) }
                             FileInputStream(file).use { it.copyTo(zipOut) }
@@ -187,14 +320,9 @@ object PersistentDataManager {
         }
     }
     
-    private fun loadFeeshDataFromFile() {
+    private fun loadFeeshDataFromFile(gameMode: GameMode): FeeshData? {
         val type = object : TypeToken<FeeshData>() {}.type
-        val loaded: FeeshData? = FileUtils.loadJsonFromFile(feeshDataFile, type, gson, "Feesh data")
-        feeshData = loaded ?: FeeshData()
-        lastSavedFeeshDataJson = if (loaded != null) serializeFeeshDataToJson() else null
-        if (loaded != null) {
-            FeeshMod.LOGGER.info("[Feesh] Successfully loaded Feesh data entries")
-        }
+        return FileUtils.loadJsonFromFile(gameModeFile(gameMode), type, gson, "Feesh data (${gameMode.fileName})")
     }
 
     private fun saveDirtyOverlayCoordsDataToFileAsync() {
@@ -268,9 +396,10 @@ object PersistentDataManager {
      * Marks Feesh data for the next 5-second save check. Does not serialize or write immediately.
      */
     fun saveFeeshDataToFileAsync() {
+        val state = getState(activeGameMode)
         synchronized(saveStateLock) {
-            feeshDataRevision++
-            isFeeshDataDirty = true
+            state.revision++
+            state.isDirty = true
         }
     }
 
@@ -284,52 +413,56 @@ object PersistentDataManager {
     /**
      * Serializes current Feesh data and waits until all earlier writes and this write finish.
      */
-    fun forceSaveFeeshDataToFileSync() {
+    fun forceSaveFeeshDataToFileSync(): Boolean {
         val snapshot = createFeeshDataSnapshot(requireDirty = false)
         if (snapshot == null) {
+            val state = getState(activeGameMode)
             synchronized(saveStateLock) {
-                isFeeshDataDirty = true
+                state.isDirty = true
             }
             FeeshMod.LOGGER.error("[Feesh] Failed to serialize Feesh data, skipped force saving.")
-            return
+            return false
         }
 
-        runWriteAndWait("Failed to force save Feesh data") {
+        return runWriteAndWait("Failed to force save Feesh data") {
             writeFeeshDataSnapshot(snapshot)
         }
     }
 
-    private fun createFeeshDataSnapshot(requireDirty: Boolean): JsonSnapshot? {
+    private fun createFeeshDataSnapshot(requireDirty: Boolean): FeeshDataSnapshot? {
+        val gameMode = activeGameMode
+        val state = getState(gameMode)
         val revision = synchronized(saveStateLock) {
-            if (requireDirty && !isFeeshDataDirty) return null
-            feeshDataRevision
+            if (requireDirty && !state.isDirty) return null
+            state.revision
         }
-        val json = serializeFeeshDataToJson() ?: return null
-        return JsonSnapshot(json, revision)
+        val json = serializeFeeshDataToJson(state.data) ?: return null
+        return FeeshDataSnapshot(gameMode, state, json, revision)
     }
 
-    private fun writeFeeshDataSnapshot(snapshot: JsonSnapshot): Boolean {
-        if (snapshot.json == lastSavedFeeshDataJson) {
-            markFeeshDataSaved(snapshot.revision)
+    private fun writeFeeshDataSnapshot(snapshot: FeeshDataSnapshot): Boolean {
+        if (snapshot.json == snapshot.state.lastSavedJson) {
+            markFeeshDataSaved(snapshot)
             return true
         }
 
-        val saved = FileUtils.saveJsonTextToFileSync(feeshDataFile, snapshot.json, saveLock, "Feesh data")
+        val logPrefix = "Feesh data (${snapshot.gameMode.fileName})"
+        val saved = FileUtils.saveJsonTextToFileSync(gameModeFile(snapshot.gameMode), snapshot.json, saveLock, logPrefix)
         if (saved) {
-            lastSavedFeeshDataJson = snapshot.json
-            markFeeshDataSaved(snapshot.revision)
+            snapshot.state.lastSavedJson = snapshot.json
+            markFeeshDataSaved(snapshot)
         } else {
             synchronized(saveStateLock) {
-                isFeeshDataDirty = true
+                snapshot.state.isDirty = true
             }
         }
         return saved
     }
 
-    private fun markFeeshDataSaved(revision: Long) {
+    private fun markFeeshDataSaved(snapshot: FeeshDataSnapshot) {
         synchronized(saveStateLock) {
-            if (feeshDataRevision == revision) {
-                isFeeshDataDirty = false
+            if (snapshot.state.revision == snapshot.revision) {
+                snapshot.state.isDirty = false
             }
         }
     }
@@ -347,9 +480,9 @@ object PersistentDataManager {
         }
     }
 
-    private fun serializeFeeshDataToJson(): String? {
+    private fun serializeFeeshDataToJson(data: FeeshData): String? {
         return try {
-            gson.toJson(feeshData)
+            gson.toJson(data)
         } catch (ex: ConcurrentModificationException) {
             FeeshMod.LOGGER.error("[Feesh] ConcurrentModificationException occurred while serializing Feesh data.", ex)
             null

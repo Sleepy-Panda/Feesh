@@ -12,7 +12,6 @@ import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.*
 import com.github.sleepypanda.feesh.events.EventBus
 import com.github.sleepypanda.feesh.events.models.ClientTickEvent
-import com.github.sleepypanda.feesh.events.models.GameClosedEvent
 import com.github.sleepypanda.feesh.events.models.OwnSeaCreatureCaughtEvent
 import com.github.sleepypanda.feesh.events.models.RareDropEvent
 import com.github.sleepypanda.feesh.utils.gui.FeeshGui
@@ -69,7 +68,6 @@ object LotusAtollTracker : IResettableTracker {
         EventBus.subscribe(OwnSeaCreatureCaughtEvent::class, ::onSeaCreature)
         EventBus.subscribe(ClientTickEvent::class, ::onClientTick)
         EventBus.subscribe(RareDropEvent::class, ::onRareDrop)
-        EventBus.subscribe(GameClosedEvent::class, ::onGameClosed)
     }
 
     override fun hasData(): Boolean {
@@ -163,12 +161,6 @@ object LotusAtollTracker : IResettableTracker {
 
         gui.setLines(lines)
         gui.setButtons(listOf(getResetGuiButton { requestReset(false) }))
-    }
-
-    private fun onGameClosed(@Suppress("UNUSED_PARAMETER") event: GameClosedEvent) {
-        if (Overlays.resetLotusAtollTrackerOnGameClosed) {
-            resetOnGameClosed()
-        }
     }
 
     fun setPrincesCrownJewels(count: Int, catchesSinceLast: Int, lastOn: Date?) {

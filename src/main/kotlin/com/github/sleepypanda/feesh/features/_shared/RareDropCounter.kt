@@ -5,7 +5,6 @@ import com.github.sleepypanda.feesh.events.EventBus
 import com.github.sleepypanda.feesh.events.models.RareDropEvent
 import com.github.sleepypanda.feesh.events.models.RareDropCountedEvent
 import com.github.sleepypanda.feesh.events.models.RareDropGamblingOutcome
-import com.github.sleepypanda.feesh.events.models.GameClosedEvent
 import com.github.sleepypanda.feesh.constants.RareDrops
 import com.github.sleepypanda.feesh.utils.CommonUtils
 import com.github.sleepypanda.feesh.utils.WorldUtils
@@ -26,7 +25,6 @@ object RareDropCounter {
 
     fun init() {
         EventBus.subscribe(RareDropEvent::class, ::onDrop)
-        EventBus.subscribe(GameClosedEvent::class, ::onGameClosed)
     }
 
     fun hasData(): Boolean =
@@ -56,7 +54,7 @@ object RareDropCounter {
         }
     }
 
-    private fun onGameClosed(@Suppress("UNUSED_PARAMETER") event: GameClosedEvent) {
+    fun resetOnGameClosed() {
         if (!hasData()) return
         reset(force = true)
         FeeshMod.LOGGER.info("[Feesh] Automatically reset $FEATURE_NAME on game closed.")

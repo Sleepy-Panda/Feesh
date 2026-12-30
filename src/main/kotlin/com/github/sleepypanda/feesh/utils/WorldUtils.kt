@@ -3,8 +3,10 @@ package com.github.sleepypanda.feesh.utils
 import com.github.sleepypanda.feesh.FeeshMod
 import com.github.sleepypanda.feesh.events.EventBus
 import com.github.sleepypanda.feesh.events.models.ClientTickEvent
+import com.github.sleepypanda.feesh.events.models.GameModeChangedEvent
 import com.github.sleepypanda.feesh.events.models.WorldChangedEvent
 import com.github.sleepypanda.feesh.utils.ChatUtils.getUnformattedString
+import com.github.sleepypanda.feesh.utils.enums.GameMode
 import net.minecraft.world.scores.DisplaySlot
 
 object WorldUtils {
@@ -109,6 +111,10 @@ object WorldUtils {
     private var cachedWorldName: String? = null
     private var cachedZoneName: String? = null
 
+    private var lastConfirmedGameMode: GameMode = GameMode.MAIN
+    private var worldChangedAtMs: Long = 0L
+
+    private const val MODE_UNKNOWN_AFTER_WORLD_CHANGE_MS = 3000L
     private const val TICKS_PER_UPDATE = 20
     private var tickCounter = 0
 
@@ -130,6 +136,7 @@ object WorldUtils {
 
     private fun onWorldChanged(@Suppress("UNUSED_PARAMETER") event: WorldChangedEvent) {
         tickCounter = TICKS_PER_UPDATE
+        worldChangedAtMs = System.currentTimeMillis()
         cachedIsInSkyblock = false
         cachedIsOnAlpha = false
         cachedIsOnBingo = false
@@ -157,8 +164,40 @@ object WorldUtils {
 
             cachedZoneName = if (cachedIsInSkyblock && !cachedWorldName.isNullOrEmpty()) {
                 readZoneName()
-            } else null        
+            } else null
+
+            publishGameModeChangeIfNeeded()
         }
+    }
+
+    private fun publishGameModeChangeIfNeeded() {
+        val confirmedMode = readConfirmedGameMode() ?: return
+        if (confirmedMode == lastConfirmedGameMode) return
+
+        lastConfirmedGameMode = confirmedMode
+        FeeshMod.LOGGER.info("[Feesh] Game mode changed to $confirmedMode.")
+        EventBus.publish(GameModeChangedEvent(confirmedMode))
+    }
+
+    /**
+     * Returns the current game mode only when it can be positively confirmed from the scoreboard,
+     * or null while the state is unknown (outside of Skyblock, or right after a world change
+     * while the scoreboard is not populated yet).
+     */
+    private fun readConfirmedGameMode(): GameMode? {
+        if (!cachedIsInSkyblock) return null
+        if (System.currentTimeMillis() - worldChangedAtMs < MODE_UNKNOWN_AFTER_WORLD_CHANGE_MS) return null
+
+        return when {
+            cachedIsOnBingo -> GameMode.BINGO
+            cachedIsOnAlpha -> GameMode.ALPHA
+            else -> GameMode.MAIN
+        }
+    }
+
+    /** Get the last confirmed game mode (Main / Alpha / Bingo). Defaults to Main before first confirmation. */
+    fun getGameMode(): GameMode {
+        return lastConfirmedGameMode
     }
     
     private fun readWorldName(): String? {

@@ -7,7 +7,6 @@ import com.github.sleepypanda.feesh.events.EventBus
 import com.github.sleepypanda.feesh.events.models.ClientTickEvent
 import com.github.sleepypanda.feesh.events.models.TreasureCatchType
 import com.github.sleepypanda.feesh.events.models.TreasureCatchEvent
-import com.github.sleepypanda.feesh.events.models.GameClosedEvent
 import com.github.sleepypanda.feesh.events.models.RareDropEvent
 import com.github.sleepypanda.feesh.events.models.WorldChangedEvent
 import com.github.sleepypanda.feesh.settings.categories.Overlays
@@ -104,7 +103,6 @@ object TreasureFishingTracker : IResettableViewModeTracker {
         EventBus.subscribe(ClientTickEvent::class, ::onClientTick)
         EventBus.subscribe(WorldChangedEvent::class, ::onWorldChanged)
         EventBus.subscribe(RareDropEvent::class, ::onRareDrop)
-        EventBus.subscribe(GameClosedEvent::class, ::onGameClosed)
     }
 
     override fun getCurrentViewMode(): TrackerViewMode {
@@ -166,12 +164,6 @@ object TreasureFishingTracker : IResettableViewModeTracker {
 
     private fun onWorldChanged(@Suppress("UNUSED_PARAMETER") event: WorldChangedEvent) {
         lastTreasureCaughtAt = null
-    }
-
-    private fun onGameClosed(@Suppress("UNUSED_PARAMETER") event: GameClosedEvent) {
-        if (Overlays.resetTreasureFishingTrackerSessionOnGameClosed) {
-            resetOnGameClosed()
-        }
     }
 
     private fun onRareDrop(event: RareDropEvent) {

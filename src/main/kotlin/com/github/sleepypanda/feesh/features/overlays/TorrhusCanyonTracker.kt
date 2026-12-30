@@ -10,7 +10,6 @@ import com.github.sleepypanda.feesh.utils.enums.ColorCodes.*
 import com.github.sleepypanda.feesh.utils.enums.FormattingCodes.*
 import com.github.sleepypanda.feesh.events.EventBus
 import com.github.sleepypanda.feesh.events.models.ClientTickEvent
-import com.github.sleepypanda.feesh.events.models.GameClosedEvent
 import com.github.sleepypanda.feesh.events.models.OwnSeaCreatureCaughtEvent
 import com.github.sleepypanda.feesh.utils.gui.FeeshGui
 import com.github.sleepypanda.feesh.utils.gui.LineInfo
@@ -59,7 +58,6 @@ object TorrhusCanyonTracker : IResettableTracker {
         registerResetCommand()
         EventBus.subscribe(OwnSeaCreatureCaughtEvent::class, ::onSeaCreature)
         EventBus.subscribe(ClientTickEvent::class, ::onClientTick)
-        EventBus.subscribe(GameClosedEvent::class, ::onGameClosed)
     }
 
     override fun hasData(): Boolean {
@@ -76,12 +74,6 @@ object TorrhusCanyonTracker : IResettableTracker {
         updateGuiLines()
     }
     
-    private fun onGameClosed(@Suppress("UNUSED_PARAMETER") event: GameClosedEvent) {
-        if (Overlays.resetTorrhusCanyonTrackerOnGameClosed) {
-            resetOnGameClosed()
-        }
-    }
-
     private fun onClientTick(@Suppress("UNUSED_PARAMETER") event: ClientTickEvent) {
         tickCounter++
         if (tickCounter < TICKS_PER_UPDATE) return

@@ -4,7 +4,6 @@ import com.github.sleepypanda.feesh.FeeshMod
 import com.github.sleepypanda.feesh.constants.SeaCreatures
 import com.github.sleepypanda.feesh.events.EventBus
 import com.github.sleepypanda.feesh.events.models.ClientTickEvent
-import com.github.sleepypanda.feesh.events.models.GameClosedEvent
 import com.github.sleepypanda.feesh.events.models.OwnSeaCreatureCaughtEvent
 import com.github.sleepypanda.feesh.events.models.SeaCreatureCocoonedByYouEvent
 import com.github.sleepypanda.feesh.settings.categories.Overlays
@@ -106,7 +105,6 @@ object SeaCreaturesTracker : IResettableViewModeTracker {
         EventBus.subscribe(OwnSeaCreatureCaughtEvent::class, ::onSeaCreatureCaught)
         EventBus.subscribe(SeaCreatureCocoonedByYouEvent::class, ::onSeaCreatureCocooned)
         EventBus.subscribe(ClientTickEvent::class, ::onClientTick)
-        EventBus.subscribe(GameClosedEvent::class, ::onGameClosed)
     }
 
     override fun getCurrentViewMode(): TrackerViewMode {
@@ -260,12 +258,6 @@ object SeaCreaturesTracker : IResettableViewModeTracker {
         }
 
         return getKnownSeaCreatureInfo(key) ?: getUnknownSeaCreatureInfo(key)
-    }
-
-    private fun onGameClosed(@Suppress("UNUSED_PARAMETER") event: GameClosedEvent) {
-        if (Overlays.resetSeaCreaturesTrackerSessionOnGameClosed) {
-            resetOnGameClosed()
-        }
     }
 
     private fun registerCommands() {
