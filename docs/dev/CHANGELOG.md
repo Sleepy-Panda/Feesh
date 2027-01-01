@@ -10,6 +10,7 @@ Released on: ???
 
 ## Bugfixes
 
+- Fixed Enchanted Cooked Pufferfish not being counted by Fishing profit tracker.
 - Changed the way how random message ID is created, to avoid generating random letters sequence that contains "prohibited" word. 
 - Hopefully fixed issues with mod data reset when PC crashed/power outage happened.
 - Fixed wrong rounding of "1B" number shown as "1000M".
