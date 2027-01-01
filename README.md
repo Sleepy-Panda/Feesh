@@ -110,8 +110,8 @@ Required Java version is 25+.
 - **Share Trophy Fish discovered** — Sends to PARTY chat when a new Trophy Fish is discovered.
 - **Hide Trophy Frog catch messages** — Hides Trophy Frog catch messages from chat for the selected rarities.
 - **Hide Trophy Fish catch messages** — Hides Trophy Fish catch messages from chat for the selected rarities.
-- **Hide lootshare messages when in Frozen Blaze** — Hides all LOOT SHARE chat messages while wearing a Frozen Blaze armor.
-- **Clean up High Class Archfiend Helmet spam** — Hides DOUBLED/DELETED messages by item rarity or name, with item exceptions.
+- **Hide lootshare messages (always / when in Frozen Blaze)** — Hides LOOT SHARE chat messages.
+- **Clean up High Class Archfiend Helmet spam** — Hides all DOUBLED/DELETED messages, or filters them by item rarity or name, with item exceptions.
 
 ### Overlays
 

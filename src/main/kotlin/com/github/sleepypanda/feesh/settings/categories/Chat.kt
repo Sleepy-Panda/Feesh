@@ -250,7 +250,13 @@ ${YELLOW}Make sure to enable ${YELLOW}Skyblock Settings -> Personal -> Fishing S
     var hideArchfiendHelmetSpam by boolean(false) {
         this.name = Translated("Clean up High Class Archfiend Helmet spam")
         this.description = Translated("Hides DOUBLED/DELETED chat messages for items matching the conditions below.")
-        this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0)
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_22_0)
+    }
+
+    var hideAllArchfiendHelmetSpam by boolean(false) {
+        this.name = Translated("Hide all High Class Archfiend Helmet messages")
+        this.description = Translated("Hides every DOUBLED/DELETED chat message regardless of item rarity or name. Exceptions still apply.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_22_0)
     }
 
     var hideArchfiendHelmetSpamRarities by select(
@@ -259,18 +265,18 @@ ${YELLOW}Make sure to enable ${YELLOW}Skyblock Settings -> Personal -> Fishing S
     ) {
         this.name = Translated("High Class Archfiend Helmet rarities to hide")
         this.description = Translated("Hides DOUBLED/DELETED messages for items with the selected item rarities.")
-        this.searchTerms = ArchfiendHelmetSpamRarity.entries.map { it.displayName } + ModVersionConstants.VERSION_1_21_0
+        this.searchTerms = ArchfiendHelmetSpamRarity.entries.map { it.displayName } + ModVersionConstants.VERSION_1_22_0
     }
 
     var hideArchfiendHelmetSpamItems by strings("") {
         this.name = Translated("High Class Archfiend Helmet items to hide")
         this.description = Translated("Comma-separated exact item names to hide regardless of rarity. Example: Enchanted Ice,White Gift.")
-        this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0)
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_22_0)
     }
 
     var hideArchfiendHelmetSpamExceptions by strings("") {
         this.name = Translated("High Class Archfiend Helmet cleanup exceptions")
         this.description = Translated("Comma-separated exact item names to keep visible even when their rarity or name matches the rules above.")
-        this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0)
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_22_0)
     }
 }

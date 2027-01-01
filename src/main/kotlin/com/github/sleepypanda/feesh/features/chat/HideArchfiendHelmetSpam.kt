@@ -27,6 +27,11 @@ object HideArchfiendHelmetSpam {
             val itemDisplayName = match.groups["item"]?.value ?: return@runWithCatching
             val itemName = itemDisplayName.removeFormatting()
             if (matchesConfiguredName(itemName, Chat.hideArchfiendHelmetSpamExceptions)) return@runWithCatching
+            
+            if (Chat.hideAllArchfiendHelmetSpam) {
+                event.isCancelled = true
+                return@runWithCatching
+            }
 
             val matchesItemName = matchesConfiguredName(itemName, Chat.hideArchfiendHelmetSpamItems)
             val rarity = COLOR_CODE_REGEX.find(itemDisplayName)?.value?.let(ArchfiendHelmetSpamRarity::fromColorCode)
