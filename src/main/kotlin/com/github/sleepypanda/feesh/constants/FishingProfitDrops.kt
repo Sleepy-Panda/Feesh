@@ -240,6 +240,13 @@ class FishingProfitDrops {
                 itemName = "Enchanted Pufferfish",
                 itemDisplayName = "${UNCOMMON}Enchanted Pufferfish",
                 npcPrice = 2_400.0,
+                compactedItemName = "Enchanted Cooked Pufferfish",
+            ),
+            FishingProfitDropInfo(
+                itemId = "ENCHANTED_COOKED_PUFFERFISH",
+                itemName = "Enchanted Cooked Pufferfish",
+                itemDisplayName = "${RARE}Enchanted Cooked Pufferfish",
+                npcPrice = 384_000.0,
             ),
             FishingProfitDropInfo(
                 itemId = "SPONGE",
