@@ -240,6 +240,12 @@ ${YELLOW}Make sure to enable ${YELLOW}Skyblock Settings -> Personal -> Fishing S
         }
     }
 
+    var hideLootshareMessages by boolean(false) {
+        this.name = Translated("Hide lootshare messages")
+        this.description = Translated("Hides LOOT SHARE chat messages (always).")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_22_0)
+    }
+
     var hideLootshareMessagesInFrozenBlaze by boolean(false) {
         this.name = Translated("Hide lootshare messages when in Frozen Blaze armor")
         this.description = Translated("Hides LOOT SHARE chat messages while wearing Frozen Blaze armor.")
