@@ -377,7 +377,7 @@ object FishingProfitTracker : IResettableViewModeTracker {
         sourceObj.profitTrackerItems.forEach { (key, value) ->
             val isMaxLevelPet = ItemUtils.isMaxedPet(key)
             if (isMaxLevelPet) {
-                if (priceMode == PricingModeWithNpc.NPC_SELL) {
+                if (priceMode == PricingModeWithNpc.NPC_SELL || !Overlays.fishingProfitTrackerIncludeMaxLevelPets) {
                     value.totalItemProfit = 0.0
                     return@forEach
                 }

@@ -26,7 +26,11 @@ public abstract class FluidStateModelSetMixin {
     @Inject(method = "get", at = @At("HEAD"), cancellable = true)
     private void feesh$replaceLavaModel(FluidState state, CallbackInfoReturnable<FluidModel> cir) {
         Fluid fluid = state.getType();
+        //#if MC >= 26.4
+        //$$ if (fluid != Fluids.LAVA) return;
+        //#else
         if (fluid != Fluids.LAVA && fluid != Fluids.FLOWING_LAVA) return;
+        //#endif
         if (!ReplaceAndTintLava.isLavaReplacementActive()) return;
 
         FluidModel replacement = ReplaceAndTintLava.getLavaReplacementModel();

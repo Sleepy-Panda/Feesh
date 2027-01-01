@@ -1,6 +1,23 @@
-# 1.21.0
+# 1.22.0
 
 Released on: ???
+
+## Features
+
+- Added 26.4.x support.
+- Added party chat command `!feesh sc <name>` / `!feesh sctotal <name>` to query how many of the specific sea creature was caught.
+- Added more aliases to different party chat commands (e.g. `profits` / `profit`, `totalprofit` / `profittotal`, etc.
+
+## Bugfixes
+
+- Fixed Enchanted Cooked Pufferfish not being counted by Fishing profit tracker.
+- Changed the way how random message ID is created, to avoid generating random letters sequence that contains "prohibited" word. 
+- Hopefully fixed issues with mod data reset when PC crashed/power outage happened.
+- Fixed wrong rounding of "1B" number shown as "1000M".
+
+# 1.21.0
+
+Released on: 2026-12-18
 
 ## Features
 
@@ -13,10 +30,13 @@ Released on: ???
   - No more editing `userCatchSounds.json` / `userDropSounds.json` files.
 - Added Hub tracker with Hub Guardian/Water Hydra catch statistics [disabled by default].
 - Added option to filter out useless hotspots by perk for "Hotspot spawned" alert/waypoint.
+- Added `Mute Dolphin's stunned sound` setting to mute sound of Dolphin pet stunning sea creatures [disabled by default].
+- Added integration with RFU pchat sea creature messages - they also trigger rare catch alert now.
 - Added `!f` as an alias to `!feesh` party chat command.
+- Added `!feesh dhc` party chat command (sends DH% from Sea creatures tracker [Session]).
+- Added "Include max level pets" toggle to Fishing profit tracker.
 - Added Frog Prince to "Share rare sea creatures location to the ALL chat" setting dropdown.
 - Added toggle to disable sound played when new sea creature appears in the HP tracker: `Play sound on new sea creature`.
-- Added `Mute Dolphin's stunned sound` setting to mute sound of Dolphin pet stunning sea creatures [disabled by default].
 
 ## Bugfixes
 

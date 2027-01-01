@@ -71,7 +71,11 @@ class MoveGuisScreen : Screen(Component.literal("Feesh Move Guis")) {
     private var lastDraggedGui: FeeshGui? = null
     private val color = Color(255, 255, 255, 255).rgb
     
+    //#if MC >= 26.4
+    //$$ override fun extractRenderState(context: GuiGraphics) {
+    //#else
     override fun extractRenderState(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
+    //#endif
         val mc = minecraft ?: return
         val textRenderer = mc.font
         
@@ -147,11 +151,10 @@ class MoveGuisScreen : Screen(Component.literal("Feesh Move Guis")) {
     }
     
     override fun keyPressed(keyEvent: KeyEvent): Boolean {
-        val mc = minecraft ?: return super.keyPressed(keyEvent)
         val keyCode = keyEvent.key()
         
         if (InputUtils.isEscapeKey(keyCode)) {
-            mc.setScreenCompat(null)
+            onClose()
             return true
         }
         

@@ -213,6 +213,7 @@ class FeeshMod : ClientModInitializer {
         BulkResetFishingSessionCommand.init()
 
         DataMigrations.runMigrations() // After PersistentDataManager and all features are initialized
+        PersistentDataManager.registerGameClosedHandler() // After all features that modify data on game close, so it triggers last
 
         LOGGER.info("$MOD_NAME loaded successfully!")
     }

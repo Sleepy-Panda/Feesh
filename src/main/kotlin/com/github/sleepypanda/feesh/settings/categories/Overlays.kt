@@ -294,6 +294,18 @@ ${GRAY}To pause: ${WHITE}/${FishingProfitTracker.PAUSE_COMMAND}
         }
     }
     
+    var fishingProfitTrackerIncludeMaxLevelPets by ObservableEntry(
+        boolean(true) {
+            this.name = Translated("Include max level pets")
+            this.description = Translated("Include max level pets in the Fishing profit tracker. If disabled, leveled pets are still tracked but counted as 0, so later you can re-enable this setting and see actual profit.")
+            this.searchTerms = listOf(ModVersionConstants.VERSION_1_21_0)
+        }
+    ) { prev, new ->
+        if (prev != new) {
+            FishingProfitTracker.refreshTotalItemsProfits()
+        }
+    }
+
     var priceModeForCrimsonIsleTrashGearDrops by ObservableEntry(
         enum(CrimsonIsleTrashGearDropsPriceMode.NPC_PRICE) {
             this.name = Translated("Price mode for Crimson Isle trash gear drops")
@@ -531,7 +543,7 @@ Hidden if you have no fishing rod in your hotbar!""".trimIndent())
 
     var fishingHookTimerMode by enum(FishingHookTimerMode.UNTIL_REEL_IN) {
         this.name = Translated("Fishing hook timer mode")
-        this.description = Translated("'Until reel in' shows countdown while fish is swimming towards the fishing hook. 'Since casted' shows the timer while the fishing hook is casted.")
+        this.description = Translated("'Until reel in' shows countdown while fish is swimming towards the fishing hook. 'Since casted' shows the timer for how long the fishing hook is casted, useful for Slugfish.")
     }
 
     var fishingHookFishArrivedTemplate by string("§c§l!!!") {

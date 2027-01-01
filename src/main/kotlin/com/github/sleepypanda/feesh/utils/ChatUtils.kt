@@ -9,6 +9,7 @@ import com.github.sleepypanda.feesh.events.models.ClientTickEvent
 import com.github.sleepypanda.feesh.events.models.WorldChangedEvent
 import net.minecraft.client.gui.components.ChatComponent
 import net.minecraft.network.chat.Style
+import net.minecraft.network.chat.FormattedText
 import net.minecraft.network.chat.TextColor
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.ClickEvent.OpenUrl
@@ -16,6 +17,7 @@ import net.minecraft.network.chat.ClickEvent.RunCommand
 import net.minecraft.network.chat.HoverEvent.ShowText
 import net.minecraft.ChatFormatting
 import java.util.*
+import net.minecraft.util.Unit as McUnit
 
 object ChatUtils {
     private val MOD_NAME_COLORS = intArrayOf(0x158AB7, 0x52CC9D)
@@ -172,22 +174,31 @@ object ChatUtils {
 
     /**
      * Get a string with color and formatting codes.
-     * Credits to SkyblockOverhaul
+     * Credits to SkyblockOverhaul (SBO)
      */
     fun Component?.getFormattedString(): String {
         if (this == null) return ""
 
         val builder = StringBuilder()
 
-        this.visit(
-            { style, str ->
-                builder.append(style.getFormatting())
-                builder.append(str)
-                Optional.empty<Any>()
-            },
-            Style.EMPTY
-        )
+        forEachStyledTextFragment { style, str ->
+            builder.append(style.getFormatting()) // e.g. §b§l
+            builder.append(str)
+        }
         return builder.toString()
+    }
+
+    private inline fun FormattedText.forEachStyledTextFragment(crossinline action: (Style, String) -> Unit) {
+        val visitor = FormattedText.StyledContentConsumer<McUnit> { style, str ->
+            action(style, str)
+            Optional.empty()
+        }
+        // Mojang changed the traversal API in 26.4
+        //#if MC >= 26.4
+        //$$ visitWithoutResult(visitor, Style.EMPTY)
+        //#else
+        visit(visitor, Style.EMPTY)
+        //#endif
     }
 
     /**
