@@ -2,7 +2,7 @@ package com.github.sleepypanda.feesh.settings.categories
 
 import com.github.sleepypanda.feesh.FeeshMod
 import com.github.sleepypanda.feesh.settings.models.AlertableSeaCreatureTypes
-import com.github.sleepypanda.feesh.settings.models.ArchfiendHelmetSpamRarity
+import com.github.sleepypanda.feesh.settings.models.HideArchfiendHelmetMessagesItemRarity
 import com.github.sleepypanda.feesh.settings.models.RareSeaCreatureTypesAllChat
 import com.github.sleepypanda.feesh.settings.models.TrophyRarityTypes
 import com.github.sleepypanda.feesh.constants.ModVersionConstants
@@ -253,36 +253,36 @@ ${YELLOW}Make sure to enable ${YELLOW}Skyblock Settings -> Personal -> Fishing S
         this.searchTerms = listOf(ModVersionConstants.VERSION_1_13_0)
     }
 
-    var hideArchfiendHelmetSpam by boolean(false) {
-        this.name = Translated("Clean up High Class Archfiend Helmet spam")
+    var hideArchfiendHelmetMessages by boolean(false) {
+        this.name = Translated("Hide High Class Archfiend Helmet messages")
         this.description = Translated("Hides DOUBLED/DELETED chat messages for items matching the conditions below.")
         this.searchTerms = listOf(ModVersionConstants.VERSION_1_22_0)
     }
 
-    var hideAllArchfiendHelmetSpam by boolean(false) {
-        this.name = Translated("Hide all High Class Archfiend Helmet messages")
-        this.description = Translated("Hides every DOUBLED/DELETED chat message regardless of item rarity or name. Exceptions still apply.")
-        this.searchTerms = listOf(ModVersionConstants.VERSION_1_22_0)
+    var hideAllArchfiendHelmetMessages by boolean(false) {
+        this.name = Translated("Hide all messages")
+        this.description = Translated("Hides every DOUBLED/DELETED chat message. Exceptions still apply.")
+        this.searchTerms = listOf("High Class Archfiend Helmet", ModVersionConstants.VERSION_1_22_0)
     }
 
-    var hideArchfiendHelmetSpamRarities by select(
-        ArchfiendHelmetSpamRarity.COMMON,
-        ArchfiendHelmetSpamRarity.UNCOMMON,
+    var hideArchfiendHelmetMessagesRarities by select(
+        HideArchfiendHelmetMessagesItemRarity.COMMON,
+        HideArchfiendHelmetMessagesItemRarity.UNCOMMON,
     ) {
-        this.name = Translated("High Class Archfiend Helmet rarities to hide")
-        this.description = Translated("Hides DOUBLED/DELETED messages for items with the selected item rarities.")
-        this.searchTerms = ArchfiendHelmetSpamRarity.entries.map { it.displayName } + ModVersionConstants.VERSION_1_22_0
+        this.name = Translated("Hide messages for item rarities")
+        this.description = Translated("Hides DOUBLED/DELETED messages for items with the selected rarities.")
+        this.searchTerms = HideArchfiendHelmetMessagesItemRarity.entries.map { it.displayName } + "High Class Archfiend Helmet" + ModVersionConstants.VERSION_1_22_0
     }
 
-    var hideArchfiendHelmetSpamItems by strings("") {
-        this.name = Translated("High Class Archfiend Helmet items to hide")
-        this.description = Translated("Comma-separated exact item names to hide regardless of rarity. Example: Enchanted Ice,White Gift.")
-        this.searchTerms = listOf(ModVersionConstants.VERSION_1_22_0)
+    var hideArchfiendHelmetMessagesItems by strings("") {
+        this.name = Translated("Hide messages for item names")
+        this.description = Translated("Comma-separated partial item names to hide regardless of rarity. Case-insensitive. Example: Enchanted Ice,White Gift.")
+        this.searchTerms = listOf("High Class Archfiend Helmet", ModVersionConstants.VERSION_1_22_0)
     }
 
-    var hideArchfiendHelmetSpamExceptions by strings("") {
-        this.name = Translated("High Class Archfiend Helmet cleanup exceptions")
-        this.description = Translated("Comma-separated exact item names to keep visible even when their rarity or name matches the rules above.")
-        this.searchTerms = listOf(ModVersionConstants.VERSION_1_22_0)
+    var hideArchfiendHelmetMessagesExceptions by strings("Dye") {
+        this.name = Translated("Hide messages exceptions")
+        this.description = Translated("Comma-separated partial item names to keep their DOUBLED/DELETED messages visible even when their rarity or name matches the rules above. Case-insensitive.")
+        this.searchTerms = listOf("High Class Archfiend Helmet", ModVersionConstants.VERSION_1_22_0)
     }
 }
