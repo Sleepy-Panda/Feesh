@@ -280,9 +280,9 @@ ${YELLOW}Make sure to enable ${YELLOW}Skyblock Settings -> Personal -> Fishing S
         this.searchTerms = listOf("High Class Archfiend Helmet", ModVersionConstants.VERSION_1_22_0)
     }
 
-    var hideArchfiendHelmetMessagesExceptions by strings("Dye") {
+    var hideArchfiendHelmetMessagesExceptions by strings("Dye,Enchanted Book") {
         this.name = Translated("Hide messages exceptions")
-        this.description = Translated("Comma-separated partial item names to keep their DOUBLED/DELETED messages visible even when their rarity or name matches the rules above. Case-insensitive.")
+        this.description = Translated("Comma-separated partial item names to keep their DOUBLED/DELETED messages visible even when their rarity or name matches the rules above. Case-insensitive. Example: Dye,Enchanted Book")
         this.searchTerms = listOf("High Class Archfiend Helmet", ModVersionConstants.VERSION_1_22_0)
     }
 }

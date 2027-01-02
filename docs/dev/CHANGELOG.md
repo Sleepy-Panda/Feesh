@@ -5,6 +5,8 @@ Released on: ???
 ## Features
 
 - Added 26.4.x support.
+- Added toggle to hide High Class Archfiend Helmet doubled/deleted messages [disabled by default].
+  - Can be enabled for all messages, for specific item rarities or item names.
 - Added toggle to hide all lootshare chat messages [disabled by default].
   - Same as existing toggle for Frozen Blaze armor, but new toggle hides messages always.
 - Added party chat command `!feesh sc <name>` / `!feesh sctotal <name>` to query how many of the specific sea creature was caught.
