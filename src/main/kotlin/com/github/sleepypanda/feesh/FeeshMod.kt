@@ -82,6 +82,7 @@ class FeeshMod : ClientModInitializer {
         TreasureCatchPublisher.init()
         CatchPublisher.init()
         SeaCreaturesCocoonPublisher.init()
+        DoubledOrDeletedChatPublisher.init()
         RareDropsPublisher.init()
         PartyChatPublisher.init()
         TrophyCatchPublisher.init()
@@ -146,6 +147,7 @@ class FeeshMod : ClientModInitializer {
         TrophyFishDiscoveredMessage.init()
         HideTrophyCatchMessages.init()
         HideLootshareMessages.init()
+        HideArchfiendHelmetMessages.init()
         PartyChatCommands.init()
 
         // PB

@@ -17,8 +17,10 @@ object HideLootshareMessages {
     }
 
     private fun onChat(event: ChatCancellableEvent) {
-        if (!Chat.hideLootshareMessagesInFrozenBlaze) return
-        if (!WorldUtils.isInSkyblock() || !PlayerUtils.isInFrozenBlaze()) return
+        if (!Chat.hideLootshareMessages && !Chat.hideLootshareMessagesInFrozenBlaze) return
+        if (!WorldUtils.isInSkyblock()) return
+        if (!Chat.hideLootshareMessages && !PlayerUtils.isInFrozenBlaze()) return
+        if (!event.unformattedText.startsWith("LOOT SHARE")) return
 
         CommonUtils.runWithCatching("Failed to hide lootshare chat message.") {
             if (LOOTSHARE_ASSIST_PATTERN.matches(event.unformattedText)) {

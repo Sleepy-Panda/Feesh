@@ -5,11 +5,16 @@ Released on: ???
 ## Features
 
 - Added 26.4.x support.
+- Added toggle to hide High Class Archfiend Helmet doubled/deleted messages [disabled by default].
+  - Can be enabled for all messages, for specific item rarities or item names.
+- Added toggle to hide all lootshare chat messages [disabled by default].
+  - Same as existing toggle for Frozen Blaze armor, but new toggle hides messages always.
 - Added party chat command `!feesh sc <name>` / `!feesh sctotal <name>` to query how many of the specific sea creature was caught.
 - Added more aliases to different party chat commands (e.g. `profits` / `profit`, `totalprofit` / `profittotal`, etc.
 
 ## Bugfixes
 
+- Fixed Enchanted Cooked Pufferfish not being counted by Fishing profit tracker.
 - Changed the way how random message ID is created, to avoid generating random letters sequence that contains "prohibited" word. 
 - Hopefully fixed issues with mod data reset when PC crashed/power outage happened.
 - Fixed wrong rounding of "1B" number shown as "1000M".
@@ -24,6 +29,7 @@ Released on: 2026-12-18
   - Alerts have new toggle, templates and custom sound for DELETED rare drops
   - There is separate counter in alert/pchat message for DELETED drops (how many deleted)
   - Counter for normal and DOUBLED drops now shows how many items you actually gained in the session
+  - Chat cleanup can hide DOUBLED/DELETED messages by item rarity or name, with item exceptions [disabled by default]
 - Custom sounds for sea creature catch alerts and rare drop alerts are now configured in the mod settings (`Alerts` -> `Sea creature sounds` / `Rare drop sounds`).
   - No more editing `userCatchSounds.json` / `userDropSounds.json` files.
 - Added Hub tracker with Hub Guardian/Water Hydra catch statistics [disabled by default].
