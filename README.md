@@ -111,7 +111,7 @@ Required Java version is 25+.
 - **Hide Trophy Frog catch messages** — Hides Trophy Frog catch messages from chat for the selected rarities.
 - **Hide Trophy Fish catch messages** — Hides Trophy Fish catch messages from chat for the selected rarities.
 - **Hide lootshare messages (always / when in Frozen Blaze)** — Hides LOOT SHARE chat messages.
-- **Clean up High Class Archfiend Helmet spam** — Hides all DOUBLED/DELETED messages, or filters them by item rarity or name, with item exceptions.
+- **Clean up High Class Archfiend Helmet messages** — Hides all DOUBLED/DELETED messages, or hides them conditionally by item rarity or name.
 
 ### Overlays
 
