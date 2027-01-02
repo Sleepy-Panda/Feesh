@@ -265,10 +265,7 @@ ${YELLOW}Make sure to enable ${YELLOW}Skyblock Settings -> Personal -> Fishing S
         this.searchTerms = listOf("High Class Archfiend Helmet", ModVersionConstants.VERSION_1_22_0)
     }
 
-    var hideArchfiendHelmetMessagesRarities by select(
-        HideArchfiendHelmetMessagesItemRarity.COMMON,
-        HideArchfiendHelmetMessagesItemRarity.UNCOMMON,
-    ) {
+    var hideArchfiendHelmetMessagesRarities by select<HideArchfiendHelmetMessagesItemRarity>() {
         this.name = Translated("Hide messages for item rarities")
         this.description = Translated("Hides DOUBLED/DELETED messages for items with the selected rarities.")
         this.searchTerms = HideArchfiendHelmetMessagesItemRarity.entries.map { it.displayName } + "High Class Archfiend Helmet" + ModVersionConstants.VERSION_1_22_0
