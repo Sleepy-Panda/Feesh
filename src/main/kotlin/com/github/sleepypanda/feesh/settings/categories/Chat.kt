@@ -2,6 +2,7 @@ package com.github.sleepypanda.feesh.settings.categories
 
 import com.github.sleepypanda.feesh.FeeshMod
 import com.github.sleepypanda.feesh.settings.models.AlertableSeaCreatureTypes
+import com.github.sleepypanda.feesh.settings.models.HideArchfiendHelmetMessagesItemRarity
 import com.github.sleepypanda.feesh.settings.models.RareSeaCreatureTypesAllChat
 import com.github.sleepypanda.feesh.settings.models.TrophyRarityTypes
 import com.github.sleepypanda.feesh.constants.ModVersionConstants
@@ -250,5 +251,35 @@ ${YELLOW}Make sure to enable ${YELLOW}Skyblock Settings -> Personal -> Fishing S
         this.name = Translated("Hide lootshare messages when in Frozen Blaze armor")
         this.description = Translated("Hides LOOT SHARE chat messages while wearing Frozen Blaze armor.")
         this.searchTerms = listOf(ModVersionConstants.VERSION_1_13_0)
+    }
+
+    var hideArchfiendHelmetMessages by boolean(false) {
+        this.name = Translated("Hide High Class Archfiend Helmet messages")
+        this.description = Translated("Hides DOUBLED/DELETED chat messages for items matching the conditions below.")
+        this.searchTerms = listOf(ModVersionConstants.VERSION_1_22_0)
+    }
+
+    var hideAllArchfiendHelmetMessages by boolean(false) {
+        this.name = Translated("Hide all messages")
+        this.description = Translated("Hides every DOUBLED/DELETED chat message. Exceptions still apply.")
+        this.searchTerms = listOf("High Class Archfiend Helmet", ModVersionConstants.VERSION_1_22_0)
+    }
+
+    var hideArchfiendHelmetMessagesRarities by select<HideArchfiendHelmetMessagesItemRarity>() {
+        this.name = Translated("Hide messages for item rarities")
+        this.description = Translated("Hides DOUBLED/DELETED messages for items with the selected rarities.")
+        this.searchTerms = HideArchfiendHelmetMessagesItemRarity.entries.map { it.displayName } + "High Class Archfiend Helmet" + ModVersionConstants.VERSION_1_22_0
+    }
+
+    var hideArchfiendHelmetMessagesItems by strings("") {
+        this.name = Translated("Hide messages for item names")
+        this.description = Translated("Comma-separated partial item names to hide regardless of rarity. Case-insensitive. Example: Enchanted Ice,White Gift.")
+        this.searchTerms = listOf("High Class Archfiend Helmet", ModVersionConstants.VERSION_1_22_0)
+    }
+
+    var hideArchfiendHelmetMessagesExceptions by strings("Dye,Enchanted Book") {
+        this.name = Translated("Hide messages exceptions")
+        this.description = Translated("Comma-separated partial item names to keep their DOUBLED/DELETED messages visible even when their rarity or name matches the rules above. Case-insensitive. Example: Dye,Enchanted Book")
+        this.searchTerms = listOf("High Class Archfiend Helmet", ModVersionConstants.VERSION_1_22_0)
     }
 }
